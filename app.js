@@ -1,6 +1,6 @@
 // Edit this list to add your own characters. Image paths can be local files in /assets/ or direct image URLs.
 const characters = [
-  {name:'Character One', category:'modern', label:'MODERN / ORIGINAL', description:'첫 번째 캐릭터의 간단한 소개를 적어주세요.', detail:'이곳에 캐릭터의 상세 설정과 이야기를 적을 수 있습니다.', image:''},
+  {name:'Character One', category:'modern', label:'MODERN / ORIGINAL', description:'첫 번째 캐릭터의 간단한 소개를 적어주세요.', detail:'이곳에 캐릭터의 상세 설정과 이야기를 적을 수 있습니다.', image:'assets/profile.png.png'},
   {name:'Character Two', category:'fantasy', label:'FANTASY / ORIGINAL', description:'두 번째 캐릭터의 간단한 소개를 적어주세요.', detail:'이곳에 캐릭터의 상세 설정과 이야기를 적을 수 있습니다.', image:''},
   {name:'Character Three', category:'other', label:'OTHER / ORIGINAL', description:'세 번째 캐릭터의 간단한 소개를 적어주세요.', detail:'이곳에 캐릭터의 상세 설정과 이야기를 적을 수 있습니다.', image:''}
 ];
