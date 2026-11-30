@@ -110,3 +110,101 @@ html,body{background:#f3f8fc!important;color:#34495d!important}
 .archive-section{background:linear-gradient(110deg,#e5f2fa,#f4f9fc)!important}
 .character-card,.world-card{background:rgba(255,255,255,.88)!important}
 dialog{background:#f9fcfe!important;color:#40586c!important}
+
+
+/* BLUE SKY WITH SOFT CLOUDS — Ciel's preferred daylight palette */
+:root{
+ --bg:#b9def4;
+ --panel:#d9edfa;
+ --line:rgba(74,128,170,.25);
+ --text:#35536d;
+ --muted:#66839a;
+ --accent:#75bde9;
+}
+html,body{background:#b9def4!important;color:#35536d!important}
+body{
+ background:linear-gradient(180deg,#8fc8ee 0%,#b7dcf3 32%,#d2e8f7 68%,#c0e0f4 100%)!important;
+}
+.topbar{
+ background:rgba(190,222,243,.88)!important;
+ border-color:rgba(74,128,170,.22)!important;
+}
+.brand,.nav a,.top-note,footer .brand{color:#385c78}
+.brand-mark,.eyebrow,.section-kicker{color:#438fbe!important}
+.hero{
+ background:
+ radial-gradient(ellipse 35% 15% at 18% 24%,rgba(255,255,255,.82) 0 35%,transparent 72%),
+ radial-gradient(ellipse 28% 13% at 78% 17%,rgba(255,255,255,.75) 0 38%,transparent 72%),
+ radial-gradient(ellipse 38% 17% at 82% 78%,rgba(255,255,255,.58) 0 35%,transparent 73%),
+ linear-gradient(180deg,#91c9ed 0%,#b6dcf4 54%,#d9edf9 100%)!important;
+ border-color:rgba(74,128,170,.22)!important;
+}
+.hero:before{
+ background:
+ radial-gradient(ellipse 27% 9% at 14% 76%,rgba(255,255,255,.76),transparent 72%),
+ radial-gradient(ellipse 25% 11% at 91% 46%,rgba(255,255,255,.7),transparent 72%),
+ radial-gradient(ellipse 20% 8% at 55% 10%,rgba(255,255,255,.48),transparent 75%)!important;
+}
+h1{color:#31516b!important}
+h1 em,.intro-line em{color:#397fae!important}
+.hero-desc,.intro-small,.section-head>p,.world-info>span,.archive-inner p{color:#5d7d95!important}
+.text-link,.archive-link{color:#376f98!important;border-color:#6caed6!important}
+.hero-art{
+ background:
+ radial-gradient(ellipse 45% 35% at 45% 50%,rgba(255,255,255,.92),rgba(255,255,255,.58) 56%,transparent 78%),
+ radial-gradient(ellipse 40% 32% at 70% 45%,rgba(232,247,255,.86),transparent 75%)!important;
+}
+.moon{background:linear-gradient(180deg,#fff 0%,#edf8ff 70%,#d7edfa 100%)!important;box-shadow:0 15px 42px rgba(59,121,164,.16)!important}
+.hero-caption{color:#477fa4!important}
+.section-wrap{position:relative}
+.intro{background:transparent!important}
+.section-head h2,.archive-inner h2,.intro-line{color:#35536d!important}
+.section-head h2 span,.archive-inner h2 span{color:#4d9dce!important}
+.filters{border-color:rgba(74,128,170,.25)!important}
+.filters button,.filters input{color:#52748d!important}
+.filters button.active,.filters button:hover{color:#286e9e!important}
+.character-card{
+ background:linear-gradient(145deg,rgba(231,245,253,.94),rgba(201,228,245,.94))!important;
+ border-color:rgba(91,151,190,.3)!important;
+ box-shadow:0 10px 26px rgba(61,117,157,.09)!important;
+}
+.character-cover{
+ background:
+ radial-gradient(ellipse at 50% 35%,#eaf8ff 0%,#b9def3 48%,#8fc1e2 100%)!important;
+}
+.character-cover:before{border-color:rgba(255,255,255,.82)!important}
+.character-cover:after{color:rgba(255,255,255,.9)!important}
+.character-info h3{color:#35536d!important}
+.character-info p{color:#66839a!important}
+.world-section{
+ background:linear-gradient(180deg,#a9d4ef 0%,#c6e3f5 100%)!important;
+ border-color:rgba(74,128,170,.22)!important;
+}
+.world-card{
+ background:rgba(220,239,250,.92)!important;
+ border-color:rgba(91,151,190,.3)!important;
+}
+.image-night{background:radial-gradient(ellipse at 50% 25%,#f5fbff 0%,#b6dcf3 42%,#7fb6dc 100%)!important}
+.image-fantasy{background:radial-gradient(ellipse at 50% 25%,#f3faff 0%,#c9e2f3 44%,#94c2e1 100%)!important}
+.image-archive{background:radial-gradient(ellipse at 50% 25%,#f4fbff 0%,#c1e0f3 44%,#8dbbdc 100%)!important}
+.world-info h3{color:#35536d!important}
+.relation-panel{
+ background:linear-gradient(110deg,rgba(224,241,251,.94),rgba(185,219,241,.92))!important;
+ border-color:rgba(74,128,170,.25)!important;
+}
+.relation-panel h3{color:#35536d!important}
+.relation-panel p:last-child{color:#66839a!important}
+.relation-symbol{border-color:#76b6dd!important;color:#438fbe!important}
+.archive-section{
+ background:linear-gradient(110deg,#a9d4ef,#cce6f6)!important;
+ border-color:rgba(74,128,170,.22)!important;
+}
+footer{border-color:rgba(74,128,170,.22)!important}
+dialog{background:#e3f2fb!important;color:#35536d!important;border-color:#91c5e5!important}
+#dialogContent h2{color:#35536d!important}
+#dialogContent p{color:#5d7d95!important}
+@media(max-width:760px){
+ .topbar{background:rgba(190,222,243,.96)!important}
+ .nav{background:#c5e3f6!important}
+ .hero{background:linear-gradient(180deg,#91c9ed,#d9edf9)!important}
+}
