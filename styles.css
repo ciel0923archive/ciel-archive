@@ -310,3 +310,60 @@ dialog{background:#f9fdff!important;color:#49657b!important;border-color:#b7dced
 @media(max-width:760px){
  .hero-art{width:330px!important;height:210px!important;right:-78px!important;top:105px!important;transform:none!important;opacity:1!important}
 }
+
+
+/* SOFT MORNING LIGHT — gentle glow, floating cloud and tiny glints */
+.hero-art{
+  position:absolute!important;
+  filter:drop-shadow(0 16px 18px rgba(86,151,190,.17))
+         drop-shadow(0 0 24px rgba(255,255,255,.48))!important;
+  animation:cloud-drift 9s ease-in-out infinite!important;
+  will-change:transform;
+}
+@keyframes cloud-drift{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-9px,0)}
+}
+/* Sunlight glints stay around the cloud, not over its silhouette */
+.hero-art:after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:-12px!important;
+  border:0!important;
+  border-radius:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(circle at 9% 36%,rgba(255,255,255,.95) 0 2px,transparent 3px),
+    radial-gradient(circle at 22% 13%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 82% 20%,rgba(255,255,255,.9) 0 2px,transparent 3px),
+    radial-gradient(circle at 94% 63%,rgba(255,255,255,.78) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 74% 91%,rgba(255,255,255,.75) 0 1px,transparent 2px)!important;
+  opacity:.8;
+  animation:glint-breathe 5s ease-in-out infinite alternate;
+}
+.hero-art:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:12% 8%!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:radial-gradient(ellipse,rgba(255,255,255,.28) 0%,rgba(255,255,255,.12) 42%,transparent 72%)!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+  z-index:-1!important;
+}
+@keyframes glint-breathe{
+  from{opacity:.45;transform:translateY(2px)}
+  to{opacity:.9;transform:translateY(-3px)}
+}
+@media(max-width:760px){
+  .hero-art{
+    animation:cloud-drift 9s ease-in-out infinite!important;
+    transform-origin:center center!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art,.hero-art:after{animation:none!important}
+}
