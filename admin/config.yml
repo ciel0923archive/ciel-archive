@@ -1,0 +1,36 @@
+backend:
+  name: turbo-github
+  turbo_site_id: REPLACE_WITH_YOUR_DECAP_TURBO_SITE_ID
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+locale: "ko"
+
+collections:
+  - name: "characters"
+    label: "캐릭터"
+    files:
+      - name: "character_list"
+        label: "캐릭터 목록"
+        file: "data/characters.json"
+        format: "json"
+        fields:
+          - label: "캐릭터"
+            name: "characters"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.label}}"
+            fields:
+              - { label: "이름", name: "name", widget: "string" }
+              - label: "분류"
+                name: "category"
+                widget: "select"
+                options:
+                  - { label: "현대", value: "modern" }
+                  - { label: "판타지", value: "fantasy" }
+                  - { label: "기타", value: "other" }
+              - { label: "표시 문구", name: "label", widget: "string" }
+              - { label: "짧은 소개", name: "description", widget: "text" }
+              - { label: "상세 설정", name: "detail", widget: "markdown" }
+              - { label: "프로필 이미지", name: "image", widget: "image", required: false }
