@@ -937,3 +937,23 @@ body::after{opacity:.65!important;background-image:
   .main-feature .main-feature-body{grid-template-columns:minmax(0,1fr)!important}
   .main-feature .main-portrait-wrap{width:100%!important;max-width:382px!important;aspect-ratio:382 / 640!important;margin:0 auto!important}
 }
+
+
+/* Restore the MAIN CHARACTER top banner to its original compact height */
+.main-character-section .main-feature-banner,
+.main-feature .main-feature-banner{
+  width:100%!important;
+  height:clamp(190px,30vw,350px)!important;
+  min-height:190px!important;
+  max-height:350px!important;
+  aspect-ratio:auto!important;
+}
+@media(max-width:760px){
+  .main-character-section .main-feature-banner,
+  .main-feature .main-feature-banner{
+    height:clamp(170px,42vw,260px)!important;
+    min-height:170px!important;
+    max-height:260px!important;
+    aspect-ratio:auto!important;
+  }
+}
