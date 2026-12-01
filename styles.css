@@ -1261,3 +1261,32 @@ body::after{opacity:.65!important;background-image:
   .profile-facts dt{font-size:10px!important}
   .profile-facts dd{font-size:15px!important}
 }
+
+
+/* Creator platform shortcuts in the profile */
+.profile-facts .profile-platform-row dd{min-height:34px!important}
+.platform-icon-list{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+.platform-icon-link{
+  display:inline-grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;flex:none!important;
+  border:1px solid rgba(88,139,174,.34)!important;border-radius:10px!important;
+  background:linear-gradient(145deg,#fff,#edf6fb)!important;
+  color:#477b9b!important;text-decoration:none!important;
+  box-shadow:0 2px 8px rgba(55,105,137,.08)!important;
+  font:700 15px/1 var(--sans)!important;letter-spacing:-.04em!important;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important;
+}
+.platform-icon-link:hover{
+  transform:translateY(-3px)!important;
+  background:#fff!important;
+  box-shadow:0 5px 13px rgba(55,105,137,.16)!important;
+}
+.platform-icon-link:focus-visible{outline:2px solid #6da9ce!important;outline-offset:3px!important}
+.platform-zeta{color:#477bb5!important}
+.platform-lity{color:#8b72b4!important}
+.platform-tikita{color:#398e9a!important}
+.platform-nuaroom{color:#647d9b!important}
+@media(max-width:760px){
+  .platform-icon-list{gap:8px!important}
+  .platform-icon-link{width:32px!important;height:32px!important;font-size:14px!important}
+}
