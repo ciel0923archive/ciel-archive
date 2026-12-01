@@ -117,12 +117,17 @@ function renderCollaborations(items = []) {
   const root = $('#collaborationsContent');
   root.innerHTML = items.length ? items.map((item, index) =>
     '<article class="collab-card">' +
-      '<div class="collab-image-wrap">' + (imageHTML(item.banner_image || item.image, item.title, 'collab-image') || '<div class="image-placeholder">COLLABORATION</div>') +
-      '<span class="collab-number">0' + (index + 1) + '</span></div>' +
+      '<div class="collab-image-wrap">' +
+        '<div class="collab-image-grid">' +
+          (imageHTML(item.banner_image || item.image, item.title, 'collab-image') || '<div class="image-placeholder">COLLABORATION 01</div>') +
+          (imageHTML(item.second_image, item.title, 'collab-image') || '<div class="image-placeholder">COLLABORATION 02</div>') +
+        '</div><span class="collab-number">0' + (index + 1) + '</span></div>' +
       '<div class="collab-copy"><p class="feature-label">' + escapeHTML(item.date || 'COLLABORATION') + '</p><h3>' + escapeHTML(item.title || 'Untitled Collaboration') + '</h3>' +
       '<p>' + escapeHTML(item.description || '') + '</p>' +
-      (item.link ? '<a class="detail-button link-button" href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener">VIEW PROJECT ↗</a>' : '') +
-      '</div></article>'
+      '<div class="collab-links">' +
+        (item.link ? '<a class="detail-button link-button" href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener noreferrer">VIEW PROJECT 01 ↗</a>' : '') +
+        (item.second_link ? '<a class="detail-button link-button" href="' + escapeHTML(item.second_link) + '" target="_blank" rel="noopener noreferrer">VIEW PROJECT 02 ↗</a>' : '') +
+      '</div></div></article>'
   ).join('') : '<p class="empty-note">함께한 합작이 생기면 관리자 페이지에서 목록을 추가해 주세요.</p>';
 }
 $('#dialogClose')?.addEventListener('click', () => $('#characterDialog').close());
