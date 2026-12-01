@@ -1250,3 +1250,14 @@ body::after{opacity:.65!important;background-image:
  .hero-copy:before{left:-18px!important;right:-18px!important;top:-26px!important;bottom:-28px!important;background:linear-gradient(90deg,rgba(5,12,24,.76),rgba(5,12,24,.54))!important}
  .main-character-tag{font-size:8px!important;padding:7px 10px!important;margin-bottom:14px!important}
 }
+
+
+/* Larger, clearer profile information */
+.profile-facts>div{padding:17px 18px!important}
+.profile-facts dt{font-size:11px!important;letter-spacing:.18em!important;margin-bottom:8px!important}
+.profile-facts dd{font-size:16px!important;font-weight:600!important;line-height:1.55!important}
+@media(max-width:760px){
+  .profile-facts>div{padding:14px 13px!important}
+  .profile-facts dt{font-size:10px!important}
+  .profile-facts dd{font-size:15px!important}
+}
