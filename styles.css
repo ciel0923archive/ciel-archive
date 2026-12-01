@@ -447,3 +447,21 @@ dialog{background:#f9fdff!important;color:#49657b!important;border-color:#b7dced
  .official-copy h3{font-size:26px}
  .favorite-card{grid-template-columns:36% 1fr}
 }
+
+
+/* COMPACT INTRO — reduce the welcome area and bring the archive closer */
+.intro.section-wrap{
+  padding-top:44px!important;
+  padding-bottom:46px!important;
+}
+.intro .section-kicker{margin-bottom:8px;font-size:8px}
+.intro .intro-line{
+  font-size:clamp(25px,3.2vw,38px)!important;
+  line-height:1.08!important;
+  margin:8px 0 9px!important;
+}
+.intro .intro-small{margin:0!important;font-size:10px!important;line-height:1.65!important}
+@media(max-width:760px){
+  .intro.section-wrap{padding-top:34px!important;padding-bottom:36px!important}
+  .intro .intro-line{font-size:27px!important}
+}
