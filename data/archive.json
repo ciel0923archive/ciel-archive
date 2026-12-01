@@ -1,0 +1,20 @@
+{
+  "main_character": {
+    "name": "",
+    "label": "THE MAIN CHARACTER",
+    "description": "",
+    "detail": "",
+    "profile_image": "",
+    "banner_image": ""
+  },
+  "official_character": {
+    "name": "",
+    "label": "MY OFFICIAL",
+    "description": "",
+    "detail": "",
+    "profile_image": "",
+    "banner_image": ""
+  },
+  "favorites": [],
+  "collaborations": []
+}
