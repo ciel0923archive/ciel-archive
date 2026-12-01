@@ -536,3 +536,11 @@ body::after{opacity:.65!important;background-image:
  radial-gradient(circle,rgba(130,200,245,.8) 0 1px,transparent 3px)!important;
  background-size:180px 210px,260px 280px,340px 320px,420px 390px!important;
  animation:sparkle-float 18s linear infinite!important}
+
+
+/* HERO: keep the haze strictly behind text, confined to left half */
+.hero.has-custom-background:before{display:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero.has-custom-background{background:var(--hero-photo) center center / cover no-repeat!important;position:relative!important}
+.hero.has-custom-background:after{content:"";position:absolute;inset:0 50% 0 0;pointer-events:none;background:linear-gradient(90deg,rgba(244,250,255,.92) 0%,rgba(244,250,255,.78) 65%,rgba(244,250,255,.25) 100%)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero.has-custom-background .hero-copy,.hero.has-custom-background .hero-bottom{position:relative;z-index:2}
+@media(max-width:760px){.hero.has-custom-background:after{inset:0 0 48% 0;background:linear-gradient(180deg,rgba(244,250,255,.92),rgba(244,250,255,.55))!important}}
