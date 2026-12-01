@@ -41,7 +41,7 @@ function renderMain(item = {}) {
       (galleryItems.length > 1 ? '<div class="main-gallery-controls"><button type="button" class="main-gallery-prev" aria-label="이전 그림">‹</button><button type="button" class="main-gallery-next" aria-label="다음 그림">›</button></div>' : '') +
       '</div><div class="main-gallery-viewport"><div class="main-gallery-track">' +
       galleryItems.map(image => '<figure class="main-gallery-item ' + image.kind + '">' + imageHTML(image.src, image.alt, 'main-gallery-image') + '</figure>').join('') +
-      '</div></div><p class="main-gallery-hint">← 버튼을 눌러 다른 그림도 감상해 보세요 →</p></section>'
+      '</div></div></section>'
     : '';
   root.innerHTML = '<article class="main-feature">' +
     '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
