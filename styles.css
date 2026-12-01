@@ -911,16 +911,16 @@ body::after{opacity:.65!important;background-image:
 }
 
 
-/* MAIN CHARACTER PORTRAIT — use the requested 640:382 landscape frame */
+/* MAIN CHARACTER PORTRAIT — portrait orientation: 382px wide × 640px high */
 .main-feature .main-feature-body{
-  grid-template-columns:minmax(0,640px) minmax(280px,1fr)!important;
+  grid-template-columns:minmax(0,382px) minmax(280px,1fr)!important;
   align-items:center!important;
 }
 .main-feature .main-portrait-wrap{
   width:100%!important;
-  max-width:640px!important;
+  max-width:382px!important;
   height:auto!important;
-  aspect-ratio:640 / 382!important;
+  aspect-ratio:382 / 640!important;
   margin:0!important;
   position:relative!important;
   top:auto!important;
@@ -935,5 +935,5 @@ body::after{opacity:.65!important;background-image:
 }
 @media(max-width:760px){
   .main-feature .main-feature-body{grid-template-columns:minmax(0,1fr)!important}
-  .main-feature .main-portrait-wrap{width:100%!important;max-width:640px!important;aspect-ratio:640 / 382!important;margin:0 auto!important}
+  .main-feature .main-portrait-wrap{width:100%!important;max-width:382px!important;aspect-ratio:382 / 640!important;margin:0 auto!important}
 }
