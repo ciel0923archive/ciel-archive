@@ -1022,3 +1022,16 @@ body::after{opacity:.65!important;background-image:
     padding:0 24px!important;
   }
 }
+
+
+/* MY OFFICIAL — icon-only shortcut to its dedicated page */
+.official-icon-link{
+  display:inline-grid;place-items:center;width:34px;height:34px;flex:none;
+  border:1px solid rgba(105,165,204,.42);border-radius:50%;
+  color:#5da6d4;font:24px/1 var(--serif);
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.official-icon-link:hover{background:rgba(255,255,255,.65);color:#347eae;transform:translateY(-2px)}
+@media(max-width:760px){
+  .official-icon-link{margin-left:auto;margin-right:18px;width:32px;height:32px;font-size:22px}
+}
