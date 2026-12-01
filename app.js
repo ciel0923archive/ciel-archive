@@ -139,9 +139,9 @@ function renderCollaborations(items = []) {
     const track = carousel.querySelector('.collab-track');
     const slides = [...carousel.querySelectorAll('.collab-slide')];
     const dots = [...carousel.querySelectorAll('.collab-dot')];
-    const moveTo = index => track.scrollTo({ left: slides[index].offsetLeft, behavior: 'smooth' });
-    carousel.querySelector('.collab-prev').addEventListener('click', () => moveTo(track.scrollLeft > slides[0].offsetLeft + 10 ? 0 : 1));
-    carousel.querySelector('.collab-next').addEventListener('click', () => moveTo(track.scrollLeft < slides[1].offsetLeft - 10 ? 1 : 0));
+    const moveTo = index => track.scrollTo({ left: track.clientWidth * index, behavior: 'smooth' });
+    carousel.querySelector('.collab-prev').addEventListener('click', () => moveTo(track.scrollLeft > track.clientWidth * 0.5 ? 0 : 1));
+    carousel.querySelector('.collab-next').addEventListener('click', () => moveTo(track.scrollLeft < track.clientWidth * 0.5 ? 1 : 0));
     dots.forEach((dot, index) => dot.addEventListener('click', () => moveTo(index)));
     let ticking = false;
     track.addEventListener('scroll', () => {
