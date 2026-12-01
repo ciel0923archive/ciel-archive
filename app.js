@@ -31,12 +31,12 @@ function renderMain(item = {}) {
   const description = (item.description || '').trim();
   root.innerHTML = '<article class="main-feature">' +
     '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
-      '<span class="feature-index">NO. 01</span><span class="feature-watermark">MAIN CHARACTER</span></div>' +
+      '<span class="feature-index">NO. 01</span><span class="feature-watermark">CIEL</span></div>' +
     '<div class="main-feature-body">' +
       '<div class="main-portrait-wrap">' + (imageHTML(item.profile_image, item.name, 'main-portrait') || '<div class="image-placeholder">YOUR<br>CHARACTER</div>') + '</div>' +
       '<div class="main-feature-copy"><p class="feature-label">' + escapeHTML(item.label || 'THE MAIN CHARACTER') + '</p>' +
       '<h3>' + escapeHTML(item.name || 'Main Character') + '</h3>' +
-      '<section class="character-description-panel"><div class="profile-panel-heading"><span class="profile-panel-icon">✦</span><div><span class="profile-panel-en">CHARACTER PROFILE</span><h4>PROFILE</h4></div></div>' +
+      '<section class="character-description-panel"><div class="profile-panel-heading"><span class="profile-panel-icon">✦</span><div><span class="profile-panel-en">CIEL’S PROFILE</span><h4>PROFILE</h4></div></div>' +
       '<div class="character-description-text">' + (description ? escapeHTML(description) : '<span class="profile-empty">관리자 페이지에서 캐릭터 설명을 입력해 주세요.</span>') + '</div></section>' +
       '<section class="prompt-disclosure"><button class="detail-button prompt-toggle" id="mainPromptToggle" type="button" aria-expanded="false"><span>✧</span> 프롬프트 보기 <b>＋</b></button>' +
       '<div class="prompt-content" id="mainPromptContent" hidden><div class="profile-panel-heading"><span class="profile-panel-icon">⌘</span><div><span class="profile-panel-en">COPY-READY TEXT</span><h4>캐릭터 프롬프트</h4></div></div>' +
