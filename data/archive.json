@@ -28,13 +28,17 @@
       "profile_image": "/ciel-archive/assets/uploads/from-pixai-2081948551139242288-3-1-.jpg",
       "name": "백이헌",
       "label": "십이지신 - 호랑이신",
-      "description": "캔비 업데이트중"
+      "description": "캔비 업데이트중",
+      "platform": "캔비",
+      "concept": "#십이지신 #호랑이 신 #바텐더 #현대 #집착"
     },
     {
       "name": "사헌",
       "label": "백귀야행 - 행동대장",
       "description": "출시 예정 플랫폼 미정",
-      "profile_image": "/ciel-archive/assets/uploads/from-pixai-2084482738662544448-0.jpg"
+      "profile_image": "/ciel-archive/assets/uploads/from-pixai-2084482738662544448-0.jpg",
+      "platform": "미정 - 출시예정",
+      "concept": "#백귀야행 #퇴마 #동양 #판타지"
     }
   ],
   "collaborations": []
