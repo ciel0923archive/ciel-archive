@@ -27,6 +27,8 @@ function openDetail(item, heading) {
 }
 function renderMain(item = {}) {
   const root = $('#mainCharacterContent');
+  const savedPrompt = localStorage.getItem('nocturne-main-character-prompt');
+  const initialPrompt = savedPrompt !== null ? savedPrompt : (item.detail || '');
   root.innerHTML = '<article class="main-feature">' +
     '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
       '<span class="feature-index">NO. 01</span><span class="feature-watermark">MAIN CHARACTER</span></div>' +
@@ -35,7 +37,10 @@ function renderMain(item = {}) {
       '<div class="main-feature-copy"><p class="feature-label">' + escapeHTML(item.label || 'THE MAIN CHARACTER') + '</p>' +
       '<h3>' + escapeHTML(item.name || 'Main Character') + '</h3>' +
       '<p class="feature-description">' + escapeHTML(item.description || '관리자 페이지에서 메인 캐릭터를 소개해 주세요.') + '</p>' +
-      (item.detail ? '<div class="prompt-disclosure"><button class="detail-button prompt-toggle" id="mainPromptToggle" type="button" aria-expanded="false">프롬프트 펼치기 ＋</button><div class="prompt-content" id="mainPromptContent" hidden><div class="prompt-text">' + escapeHTML(item.detail) + '</div><button class="prompt-copy-button" id="mainPromptCopy" type="button">프롬프트 복사</button></div></div>' : '') +
+      '<div class="prompt-disclosure"><button class="detail-button prompt-toggle" id="mainPromptToggle" type="button" aria-expanded="false">프롬프트 펼치기 ＋</button>' +
+      '<div class="prompt-content" id="mainPromptContent" hidden><label class="prompt-field-label" for="mainPromptInput">MAIN CHARACTER PROMPT</label>' +
+      '<textarea class="prompt-input" id="mainPromptInput" placeholder="메인 캐릭터 프롬프트를 여기에 입력하세요.\n입력한 내용은 이 브라우저에 자동 저장됩니다.">' + escapeHTML(initialPrompt) + '</textarea>' +
+      '<div class="prompt-actions"><button class="prompt-copy-button" id="mainPromptCopy" type="button">프롬프트 복사</button><span class="prompt-save-note" id="mainPromptSaveNote">자동 저장</span></div></div></div>' +
       '</div></div></article>';
   const promptToggle = $('#mainPromptToggle');
   const promptContent = $('#mainPromptContent');
@@ -45,22 +50,21 @@ function renderMain(item = {}) {
     promptToggle.textContent = expanded ? '프롬프트 펼치기 ＋' : '프롬프트 접기 −';
     promptContent.hidden = expanded;
   });
+  const promptInput = $('#mainPromptInput');
+  promptInput?.addEventListener('input', () => {
+    localStorage.setItem('nocturne-main-character-prompt', promptInput.value);
+    $('#mainPromptSaveNote').textContent = '저장됨';
+  });
   $('#mainPromptCopy')?.addEventListener('click', async () => {
-    const textToCopy = item.detail || '';
+    const textToCopy = promptInput?.value || '';
     try {
       await navigator.clipboard.writeText(textToCopy);
-      $('#mainPromptCopy').textContent = '복사 완료 ✓';
     } catch (error) {
-      const area = document.createElement('textarea');
-      area.value = textToCopy;
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
+      promptInput?.focus();
+      promptInput?.select();
       document.execCommand('copy');
-      area.remove();
-      $('#mainPromptCopy').textContent = '복사 완료 ✓';
     }
+    $('#mainPromptCopy').textContent = '복사 완료 ✓';
   });
 }
 function renderOfficial(item = {}) {
