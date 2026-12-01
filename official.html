@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf6fd"><meta name="description" content="NOCTURNE — My Official">
+  <title>MY OFFICIAL — NOCTURNE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=official-page-20261201">
+  <style>
+    .official-page{min-height:calc(100vh - 78px);padding:100px 24px 130px;background:linear-gradient(180deg,#d9effb 0%,#edf7fd 55%,#fff 100%)}
+    .official-page-inner{max-width:980px;margin:0 auto}
+    .official-page-heading{text-align:center;margin-bottom:55px}
+    .official-page-heading .section-kicker{letter-spacing:.24em}
+    .official-page-heading h1{font:400 clamp(54px,8vw,88px)/1 var(--serif);margin:20px 0 12px}
+    .official-page-heading p{font-size:11px;letter-spacing:.08em;color:#718da2}
+    .official-profile{overflow:hidden;border:1px solid rgba(119,169,202,.32);background:rgba(255,255,255,.76);box-shadow:0 20px 55px rgba(75,133,171,.1)}
+    .official-cover{height:310px;position:relative;overflow:hidden;background:linear-gradient(130deg,#9bcbe8,#e8f6fd)}
+    .official-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .official-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(45,88,119,.25),transparent 60%)}
+    .official-cover span{position:absolute;z-index:1;left:32px;bottom:24px;color:#fff;font:italic 20px var(--serif);letter-spacing:.2em;text-shadow:0 2px 12px rgba(40,80,110,.3)}
+    .official-profile-body{display:flex;align-items:flex-start;gap:36px;padding:0 42px 44px}
+    .official-avatar{width:220px;height:280px;flex:none;object-fit:cover;margin-top:-65px;position:relative;z-index:2;border:7px solid #fff;box-shadow:0 12px 30px rgba(65,120,157,.16);background:#d8edf9}
+    .official-avatar-placeholder{display:grid;place-items:center;color:#77afd2;font:italic 25px var(--serif)}
+    .official-profile-copy{padding-top:28px;min-width:0}
+    .official-profile-copy .feature-label{font-size:9px;letter-spacing:.2em;color:#70afd7}
+    .official-profile-copy h2{font:500 clamp(34px,5vw,52px)/1.1 var(--serif);color:#35566f;margin:12px 0 22px}
+    .official-description{font-size:13px;line-height:2.1;color:#718da2;white-space:pre-line}
+    .official-empty{color:#8aa3b5;font-size:12px}
+    .official-back{display:inline-flex;align-items:center;gap:12px;margin-top:42px;padding-bottom:10px;border-bottom:1px solid #9bcce9;color:#548fb5;font-size:9px;letter-spacing:.18em}
+    @media(max-width:650px){.official-page{padding:70px 18px 90px}.official-page-heading{margin-bottom:35px}.official-cover{height:210px}.official-profile-body{display:block;padding:0 22px 30px}.official-avatar{width:145px;height:185px;margin-top:-48px;border-width:5px}.official-profile-copy{padding-top:20px}.official-profile-copy h2{font-size:36px}.official-description{font-size:12px}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✧</span><span>NOCTURNE</span></a><nav class="nav"><a href="index.html">HOME</a></nav><a class="official-icon-link" href="index.html" aria-label="메인으로" title="HOME">⌂</a></header>
+  <main class="official-page">
+    <div class="official-page-inner">
+      <header class="official-page-heading"><div class="section-kicker">A PLACE ONLY FOR YOU</div><h1>My Official<span>.</span></h1><p>MY ONE AND ONLY — 나의 정실, 특별한 한 사람</p></header>
+      <div id="officialPageContent"><p class="official-empty">페이지를 불러오는 중...</p></div>
+      <a class="official-back" href="index.html">← BACK TO ARCHIVE</a>
+    </div>
+  </main>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">✧</span><span>NOCTURNE</span></a><span>DESIGNED AS A PERSONAL ARCHIVE</span><span>© 2026 CIEL</span></footer>
+  <script>
+    const BASE='/ciel-archive/';
+    const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const asset=path=>!path?'':(/^(https?:)?\\/\\//i.test(path)||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+path.replace(/^\\/+/,'')); 
+    fetch(BASE+'data/archive.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+      const item=data.official_character||{};
+      const portrait=item.profile_image?'<img class="official-avatar" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.name||'MY OFFICIAL')+'">':'<div class="official-avatar official-avatar-placeholder">MY<br>OFFICIAL</div>';
+      const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'';
+      const description=item.description?esc(item.description).replace(/\\n/g,'<br>'):'<span class="official-empty">관리자 페이지에서 정실 캐릭터의 소개를 입력해 주세요.</span>';
+      const detail=item.detail?'<div class="official-description" style="margin-top:22px">'+esc(item.detail).replace(/\\n/g,'<br>')+'</div>':'';
+      document.querySelector('#officialPageContent').innerHTML='<article class="official-profile"><div class="official-cover">'+banner+'<span>MY ONE AND ONLY</span></div><div class="official-profile-body">'+portrait+'<div class="official-profile-copy"><p class="feature-label">'+esc(item.label||'MY OFFICIAL')+'</p><h2>'+esc(item.name||'My Official')+'</h2><div class="official-description">'+description+'</div>'+detail+'</div></div></article>';
+    }).catch(()=>{document.querySelector('#officialPageContent').innerHTML='<p class="official-empty">정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
+  </script>
+</body></html>
