@@ -19,7 +19,7 @@
     "name": "지누",
     "label": "Love",
     "description": "",
-    "detail": "\\#사랑 #남편 #정실",
+    "detail": "\\\n\\\n#사랑 #남편 #정실",
     "profile_image": "/ciel-archive/assets/uploads/media_1795793250.png",
     "banner_image": "/ciel-archive/assets/uploads/asdsadsasaasda.png"
   },
@@ -56,13 +56,21 @@
     {
       "title": "헨젤과 그레텔",
       "description": "정기합작 - 크리스마스",
-      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2084488863214834618-0.png"
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2084488863214834618-0.png",
+      "second_image": "/ciel-archive/assets/uploads/from-pixai-2084504225628790579-0.png"
     },
     {
       "title": "진호연 / 하윤백",
       "description": "금란회",
       "link": "https://tikita.ai/ko/story/EJUGSJQ5",
-      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2082737843525960306-3.jpg"
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2082737843525960306-3.jpg",
+      "second_image": "/ciel-archive/assets/uploads/from-pixai-2083112967529251819-1.png",
+      "second_link": "https://tikita.ai/ko/story/I6BK6S6I"
+    },
+    {
+      "title": "무협",
+      "description": "무협,제작예정",
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2082655756760275459-3.png"
     }
   ]
 }
