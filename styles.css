@@ -731,3 +731,19 @@ body::after{opacity:.65!important;background-image:
 }
 .hero-copy .text-link{border-color:rgba(255,255,255,.65)!important}
 @media(max-width:760px){.hero,.hero.has-custom-background{height:72vh!important;min-height:500px!important;padding:0 24px!important}}
+
+
+/* Keep the complete hero image visible without cropping */
+.hero.has-custom-background{
+  background-size:contain!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-color:#182b3b!important;
+}
+@media(max-width:760px){
+  .hero.has-custom-background{
+    background-size:contain!important;
+    background-position:center center!important;
+    background-repeat:no-repeat!important;
+  }
+}
