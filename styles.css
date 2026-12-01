@@ -747,3 +747,15 @@ body::after{opacity:.65!important;background-image:
     background-repeat:no-repeat!important;
   }
 }
+
+
+/* Remove dark overlay from the hero banner */
+.hero.has-custom-background{
+  background-image:var(--hero-photo)!important;
+}
+.hero-copy .eyebrow,
+.hero-copy h1,
+.hero-copy .hero-desc,
+.hero-copy .text-link{
+  text-shadow:none!important;
+}
