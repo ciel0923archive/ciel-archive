@@ -23,6 +23,19 @@
     "profile_image": "",
     "banner_image": ""
   },
-  "favorites": [],
+  "favorites": [
+    {
+      "profile_image": "/ciel-archive/assets/uploads/from-pixai-2081948551139242288-3-1-.jpg",
+      "name": "백이헌",
+      "label": "십이지신 - 호랑이신",
+      "description": "캔비 업데이트중"
+    },
+    {
+      "name": "사헌",
+      "label": "백귀야행 - 행동대장",
+      "description": "출시 예정 플랫폼 미정",
+      "profile_image": "/ciel-archive/assets/uploads/from-pixai-2084482738662544448-0.jpg"
+    }
+  ],
   "collaborations": []
 }
