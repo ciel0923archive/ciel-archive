@@ -587,3 +587,14 @@ body::after{opacity:.65!important;background-image:
 .hero-copy{position:relative!important;z-index:5!important}
 .hero-art{z-index:2!important}
 @media(max-width:760px){.hero-chibi.chibi-left{left:0!important;top:4px!important;width:38vw!important;height:40vw!important}.hero-chibi.chibi-right{left:30vw!important;bottom:0!important;width:45vw!important;height:48vw!important}}
+
+/* LEFT HERO PHOTO: dark, blurred background behind readable copy */
+.hero:before,.hero.has-custom-background:before{display:none!important;content:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-left-photo{position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:53%!important;z-index:1!important;pointer-events:none!important;background-image:linear-gradient(90deg,rgba(5,9,22,.74) 0%,rgba(5,9,22,.68) 68%,rgba(5,9,22,.22) 92%,transparent 100%),url('/ciel-archive/hero-left-bg.webp')!important;background-size:100% 100%,cover!important;background-position:center,center!important;background-repeat:no-repeat!important}
+.hero-copy{position:relative!important;z-index:5!important}
+.hero.has-custom-background .hero-copy h1{color:#f1f6ff!important;text-shadow:0 2px 12px rgba(0,0,0,.35)!important}
+.hero.has-custom-background .hero-copy .hero-desc{color:rgba(239,245,255,.84)!important}
+.hero.has-custom-background .hero-copy .eyebrow{color:rgba(224,238,255,.68)!important}
+.hero.has-custom-background .hero-copy .text-link{color:#f0f5ff!important;border-color:rgba(240,245,255,.4)!important}
+.hero-chibi,.hero-chibis{display:none!important}
+@media(max-width:760px){.hero-left-photo{width:100%!important;background-image:linear-gradient(90deg,rgba(5,9,22,.76),rgba(5,9,22,.56)),url('/ciel-archive/hero-left-bg.webp')!important;background-size:100% 100%,cover!important}.hero.has-custom-background .hero-copy h1{font-size:clamp(40px,10vw,58px)!important}}
