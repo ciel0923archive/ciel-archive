@@ -774,3 +774,10 @@ body::after{opacity:.65!important;background-image:
 .prompt-text{white-space:pre-wrap;overflow-wrap:anywhere;color:#526f84;font:400 13px/1.85 var(--sans);user-select:text}
 .prompt-copy-button{margin-top:16px;padding:9px 15px;border:1px solid #a8c9dc;background:#f8fcff;color:#527f9d;font:500 10px var(--sans);letter-spacing:.08em;cursor:pointer}
 .prompt-copy-button:hover{background:#e8f4fb}
+
+.prompt-field-label{display:block;margin-bottom:9px;color:#6f91a8;font:500 9px var(--sans);letter-spacing:.16em}
+.prompt-input{display:block;width:100%;min-height:190px;box-sizing:border-box;padding:15px;border:1px solid rgba(119,169,202,.38);border-radius:3px;background:rgba(255,255,255,.82);color:#40596c;font:400 13px/1.8 var(--sans);resize:vertical;outline:none}
+.prompt-input:focus{border-color:#83b4d2;box-shadow:0 0 0 2px rgba(131,180,210,.12)}
+.prompt-input::placeholder{color:#9aabb7}
+.prompt-actions{display:flex;align-items:center;gap:14px}
+.prompt-save-note{color:#8a9eac;font:10px var(--sans)}
