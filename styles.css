@@ -696,3 +696,12 @@ body::after{opacity:.65!important;background-image:
 .hero-copy .text-link{color:#789db7!important;border-color:#9fc5d9!important}
 .hero-bottom{display:none!important}
 @media(max-width:760px){.hero{min-height:500px!important;height:auto!important;padding:100px 24px!important}.hero-copy{width:100%!important}}
+
+
+/* STRUCTURAL SINGLE HERO: removed split image panel elements from HTML */
+.hero,.hero.has-custom-background{display:block!important;position:relative!important;width:100%!important;box-sizing:border-box!important;min-height:600px!important;height:calc(100vh - 78px)!important;max-height:850px!important;padding:0 8vw!important;background:#edf8ff!important;background-image:none!important;grid-template-columns:none!important;grid-template-areas:none!important;overflow:hidden!important}
+.hero:before,.hero:after,.hero.has-custom-background:before,.hero.has-custom-background:after{display:none!important;content:none!important;background:none!important}
+.hero-art,.hero-left-photo,.hero-orbit,.hero-bottom{display:none!important}
+.hero-copy{position:absolute!important;left:8vw!important;right:8vw!important;top:50%!important;transform:translateY(-50%)!important;width:auto!important;max-width:none!important;margin:0!important;text-align:left!important;background:transparent!important;z-index:10!important}
+.hero-copy h1{color:#35546c!important}.hero-copy .hero-desc{color:#7894a9!important}
+@media(max-width:760px){.hero,.hero.has-custom-background{height:auto!important;min-height:500px!important;padding:0 24px!important}.hero-copy{left:24px!important;right:24px!important}}
