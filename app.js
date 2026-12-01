@@ -130,8 +130,8 @@ function renderCollaborations(items = []) {
       '<div class="collab-copy"><p class="feature-label">' + escapeHTML(item.date || 'COLLABORATION') + '</p><h3>' + escapeHTML(item.title || 'Untitled Collaboration') + '</h3>' +
       '<p>' + escapeHTML(item.description || '') + '</p>' +
       '<div class="collab-links">' +
-        (item.link ? '<a class="detail-button link-button" href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener noreferrer">VIEW PROJECT 01 ↗</a>' : '') +
-        (item.second_link ? '<a class="detail-button link-button" href="' + escapeHTML(item.second_link) + '" target="_blank" rel="noopener noreferrer">VIEW PROJECT 02 ↗</a>' : '') +
+        (item.link ? '<a class="detail-button link-button" href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener noreferrer">LINK 01 ↗</a>' : '') +
+        (item.second_link ? '<a class="detail-button link-button" href="' + escapeHTML(item.second_link) + '" target="_blank" rel="noopener noreferrer">LINK 02 ↗</a>' : '') +
       '</div></div></article>'
   ).join('') : '<p class="empty-note">함께한 합작이 생기면 관리자 페이지에서 목록을 추가해 주세요.</p>';
 
