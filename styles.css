@@ -980,21 +980,6 @@ body::after{opacity:.65!important;background-image:
 }
 
 
-/* COMPACT TOP HERO BANNER — prevent the banner from taking up 720px */
-.hero,.hero.has-custom-background{
-  height:382px!important;
-  min-height:382px!important;
-  max-height:382px!important;
-}
-@media(max-width:760px){
-  .hero,.hero.has-custom-background{
-    height:280px!important;
-    min-height:280px!important;
-    max-height:280px!important;
-    padding:0 24px!important;
-  }
-}
-
 
 /* ONLY the horizontal banner inside the MAIN CHARACTER card */
 .main-character-section .main-feature > .main-feature-banner,
@@ -1020,4 +1005,20 @@ body::after{opacity:.65!important;background-image:
    min-height:160px!important;
    max-height:160px!important;
  }
+}
+
+
+/* RESTORE TOP HERO — revert only the accidental height reduction */
+.hero,.hero.has-custom-background{
+  height:calc(100vh - 78px)!important;
+  min-height:600px!important;
+  max-height:850px!important;
+}
+@media(max-width:760px){
+  .hero,.hero.has-custom-background{
+    height:72vh!important;
+    min-height:500px!important;
+    max-height:none!important;
+    padding:0 24px!important;
+  }
 }
