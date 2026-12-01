@@ -517,3 +517,9 @@ body::after{
   100%{background-position:100px -210px,20px -290px,330px -250px,-120px -260px}
 }
 @media(prefers-reduced-motion:reduce){body::after{animation:none!important}}
+
+
+/* SOFTER HERO BLUR + SLIGHTLY SMALLER HERO TYPOGRAPHY */
+.hero.has-custom-background:before{backdrop-filter:blur(1px)!important;-webkit-backdrop-filter:blur(1px)!important}
+.hero.has-custom-background h1{font-size:clamp(48px,6vw,82px)!important}
+@media(max-width:760px){.hero.has-custom-background h1{font-size:clamp(42px,10vw,62px)!important}}
