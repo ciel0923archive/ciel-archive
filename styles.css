@@ -577,3 +577,13 @@ body::after{opacity:.65!important;background-image:
 .hero-chibis{position:absolute!important;left:2vw!important;bottom:0!important;width:31vw!important;max-width:520px!important;height:auto!important;object-fit:contain!important;object-position:left bottom!important;z-index:1!important;display:block!important;opacity:1!important;pointer-events:none!important}
 .hero.has-custom-background .hero-copy{position:relative!important;z-index:4!important}
 @media(max-width:760px){.hero-chibis{left:0!important;width:46vw!important;max-width:none!important;bottom:0!important}}
+
+
+/* Two individual chibis placed in the user's marked circles; preserve everything else */
+.hero:before,.hero.has-custom-background:before{display:none!important;content:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
+.hero-chibi{position:absolute!important;display:block!important;background-image:url('/ciel-archive/hero_chibis.webp')!important;background-repeat:no-repeat!important;background-size:200% 100%!important;height:250px!important;width:220px!important;opacity:1!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;z-index:1!important}
+.hero-chibi.chibi-left{left:0.5vw!important;top:0!important;background-position:left center!important}
+.hero-chibi.chibi-right{left:35vw!important;bottom:-8px!important;width:270px!important;height:300px!important;background-position:right center!important}
+.hero-copy{position:relative!important;z-index:5!important}
+.hero-art{z-index:2!important}
+@media(max-width:760px){.hero-chibi.chibi-left{left:0!important;top:4px!important;width:38vw!important;height:40vw!important}.hero-chibi.chibi-right{left:30vw!important;bottom:0!important;width:45vw!important;height:48vw!important}}
