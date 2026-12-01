@@ -40,7 +40,12 @@ function renderMain(item = {}) {
         '<div><dt>NAME</dt><dd>' + escapeHTML(item.name || '—') + '</dd></div>' +
         '<div><dt>AGE</dt><dd>' + escapeHTML(item.age || '—') + '</dd></div>' +
         '<div><dt>AI</dt><dd>' + escapeHTML(item.ai || '—') + '</dd></div>' +
-        '<div><dt>PLATFORM</dt><dd>' + escapeHTML(item.platform || '—') + '</dd></div>' +
+        '<div class="profile-platform-row"><dt>PLATFORM</dt><dd><div class="platform-icon-list">' +
+          '<a class="platform-icon-link platform-zeta" href="https://zeta-ai.io/@Blue_Ciels?share_id=x7syt04j" target="_blank" rel="noopener noreferrer" aria-label="제타" title="제타"><span>Z</span></a>' +
+          '<a class="platform-icon-link platform-lity" href="https://litychat.com/share/user/397eb275-00ff-45bb-bf3a-d7f101dbcf3a" target="_blank" rel="noopener noreferrer" aria-label="리핀" title="리핀"><span>L</span></a>' +
+          '<a class="platform-icon-link platform-tikita" href="https://tikita.ai/ko/creator/AE2BVE" target="_blank" rel="noopener noreferrer" aria-label="티키타" title="티키타"><span>T</span></a>' +
+          '<a class="platform-icon-link platform-nuaroom" href="https://www.nuaroom.io/creators/419322ac-b71f-46c5-be9a-1bc16a43dbdb" target="_blank" rel="noopener noreferrer" aria-label="누아룸" title="누아룸"><span>N</span></a>' +
+        '</div></dd></div>' +
       '</dl>' +
       '<div class="character-description-text">' + (description ? escapeHTML(description) : '<span class="profile-empty">아래 설명란에 자유롭게 소개를 작성해 주세요.</span>') + '</div></section>' +
       '<section class="prompt-disclosure"><button class="detail-button prompt-toggle" id="mainPromptToggle" type="button" aria-expanded="false"><span>✧</span> 프롬프트 보기 <b>＋</b></button>' +
