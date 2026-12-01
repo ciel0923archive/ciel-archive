@@ -2909,25 +2909,3 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
   margin-right:auto!important;
   background:linear-gradient(90deg,transparent,#245b91,rgba(107,159,204,.8),#245b91,transparent)!important;
 }
-
-/* FAVORITES — fit the two-card group to 768px and center it precisely */
-.favorites-section .favorites-grid{
-  width:100%!important;
-  max-width:768px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:18px!important;
-}
-.favorites-section .favorites-grid .favorite-card{
-  width:100%!important;
-  min-width:0!important;
-}
-@media(max-width:760px){
-  .favorites-section .favorites-grid{
-    max-width:100%!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:12px!important;
-  }
-}
-
