@@ -2160,3 +2160,31 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
  .collab-image-grid .collab-image,.collab-image-grid .image-placeholder{min-height:190px!important}
  .collab-copy{padding:19px!important}
 }
+
+
+/* COLLABORATION CARDS — keep the two-image layout horizontal on mobile too */
+@media(max-width:760px){
+  .collaborations-list{gap:16px!important}
+  .collab-card{
+    display:grid!important;
+    grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
+    min-height:220px!important;
+    border-radius:10px!important;
+  }
+  .collab-image-wrap{height:auto!important;min-height:220px!important}
+  .collab-image-grid{grid-template-columns:1fr 1fr!important}
+  .collab-image-grid .collab-image,
+  .collab-image-grid .image-placeholder{min-height:220px!important}
+  .collab-copy{padding:16px!important;min-width:0!important}
+  .collab-copy h3{font-size:clamp(17px,3.5vw,23px)!important;overflow-wrap:anywhere}
+  .collab-copy>p:not(.feature-label){font-size:11px!important;line-height:1.7!important}
+  .collab-links{gap:7px 10px!important}
+  .collab-links .detail-button{font-size:9px!important;padding:9px 10px!important}
+}
+@media(max-width:420px){
+  .collab-card{grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;min-height:205px!important}
+  .collab-image-wrap,.collab-image-grid .collab-image,.collab-image-grid .image-placeholder{min-height:205px!important}
+  .collab-copy{padding:12px!important}
+  .collab-copy h3{font-size:17px!important}
+  .collab-links{flex-direction:column;align-items:flex-start}
+}
