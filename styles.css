@@ -660,3 +660,18 @@ body::after{opacity:.65!important;background-image:
 .eyebrow,.text-link{color:#7898ae!important;text-shadow:none!important}
 .hero-bottom{display:none!important}
 @media(max-width:760px){.hero:before{right:0!important;bottom:48%!important}.hero:after{left:0!important;top:52%!important;bottom:0!important;background-position:center!important}.hero-copy{max-width:100%!important}}
+
+
+/* FINAL OVERRIDE: restore initial light left panel + right character photo */
+.hero{background:#edf8ff!important;background-image:none!important;color:#35546c!important}
+.hero:before,.hero:after{content:none!important;display:none!important;background:none!important}
+.hero-left-photo{display:none!important}
+.hero-copy{width:50%!important;max-width:50%!important;z-index:5!important;color:#35546c!important}
+.hero-copy .eyebrow{color:#94b5cc!important}
+.hero-copy h1{color:#35546c!important;text-shadow:none!important}
+.hero-copy .hero-desc{color:#7894a9!important;text-shadow:none!important}
+.hero-copy .text-link{color:#789db7!important;border-color:#9fc5d9!important}
+.hero-art{position:absolute!important;left:50%!important;right:0!important;top:0!important;bottom:0!important;width:50%!important;height:100%!important;border:0!important;border-radius:0!important;transform:none!important;background:var(--hero-photo) center center/cover no-repeat!important;z-index:1!important;overflow:hidden!important}
+.hero-art:before,.hero-art:after,.hero-art .moon,.hero-art .constellation,.hero-art .hero-caption{display:none!important;content:none!important}
+.hero-bottom{display:none!important}
+@media(max-width:760px){.hero{background:#edf8ff!important}.hero-copy{width:100%!important;max-width:100%!important}.hero-art{left:0!important;top:52%!important;width:100%!important;height:48%!important}}
