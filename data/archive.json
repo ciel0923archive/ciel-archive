@@ -16,12 +16,12 @@
     "age": "성인"
   },
   "official_character": {
-    "name": "",
-    "label": "MY OFFICIAL",
+    "name": "지누",
+    "label": "Love",
     "description": "",
-    "detail": "안녕",
-    "profile_image": "",
-    "banner_image": ""
+    "detail": "\\#사랑 #남편 #정실",
+    "profile_image": "/ciel-archive/assets/uploads/media_1795793250.png",
+    "banner_image": "/ciel-archive/assets/uploads/from-pixai-2084399066662184610-0.png"
   },
   "favorites": [
     {
@@ -42,5 +42,27 @@
       "detail": ""
     }
   ],
-  "collaborations": []
+  "collaborations": [
+    {
+      "title": "백이헌",
+      "description": "팀-십이지신",
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2080420800354725615-2.png"
+    },
+    {
+      "title": "에이트",
+      "description": "팀 도키도키",
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2080562202959076798.png"
+    },
+    {
+      "title": "헨젤과 그레텔",
+      "description": "정기합작 - 크리스마스",
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2084488863214834618-0.png"
+    },
+    {
+      "title": "진호연 / 하윤백",
+      "description": "금란회",
+      "link": "https://tikita.ai/ko/story/EJUGSJQ5",
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2082737843525960306-3.jpg"
+    }
+  ]
 }
