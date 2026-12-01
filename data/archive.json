@@ -46,12 +46,13 @@
     {
       "title": "백이헌",
       "description": "팀-십이지신",
-      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2080420800354725615-2.png"
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2079341930140668571-3.png",
+      "second_image": "/ciel-archive/assets/uploads/from-pixai-2081948551139242288-3-1-.jpg"
     },
     {
       "title": "에이트",
       "description": "팀 도키도키",
-      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2080562202959076798.png"
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2080556085258885480-0-1-.png"
     },
     {
       "title": "헨젤과 그레텔",
@@ -70,7 +71,8 @@
     {
       "title": "무협",
       "description": "무협,제작예정",
-      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2082655756760275459-3.png"
+      "banner_image": "/ciel-archive/assets/uploads/from-pixai-2082655756760275459-3.png",
+      "second_image": "/ciel-archive/assets/uploads/from-pixai-2082654825974415106-3.png"
     }
   ]
 }
