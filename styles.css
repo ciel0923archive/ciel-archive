@@ -1949,7 +1949,7 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
       linear-gradient(180deg,rgba(5,17,31,.48) 0%,rgba(5,17,31,.34) 48%,rgba(5,17,31,.58) 100%),
       var(--hero-photo)!important;
     background-size:100% 100%,cover!important;
-    background-position:center,73% center!important;
+    background-position:center,70% center!important;
     background-repeat:no-repeat!important;
   }
   .hero-copy{
