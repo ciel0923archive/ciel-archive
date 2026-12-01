@@ -87,6 +87,14 @@ document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click
 fetch(BASE_PATH + 'data/archive.json')
   .then(response => { if (!response.ok) throw new Error('아카이브 데이터를 불러오지 못했어요.'); return response.json(); })
   .then(data => {
+    const hero = data.hero || {};
+    const heroSection = $('.hero');
+    if (hero.title) $('#heroTitle').textContent = hero.title;
+    if (hero.description) $('#heroDescription').textContent = hero.description;
+    if (hero.background_image) {
+      heroSection.style.setProperty('--hero-photo', 'url("' + assetURL(hero.background_image).replace(/"/g, '%22') + '")');
+      heroSection.classList.add('has-custom-background');
+    }
     renderMain(data.main_character || {});
     renderOfficial(data.official_character || {});
     renderFavorites(Array.isArray(data.favorites) ? data.favorites : []);
