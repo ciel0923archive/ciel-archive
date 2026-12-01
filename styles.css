@@ -3391,24 +3391,17 @@ header.topbar:not(.official-header)>.menu-toggle{display:none!important}
 }
 
 
-/* MAIN PAGE — reduce additional gallery image size only; keep main portrait unchanged */
-.main-character-gallery .main-gallery-item{
-  flex:0 0 min(58%,560px)!important;
-  width:min(58%,560px)!important;
-  max-width:560px!important;
-}
+/* MAIN PAGE — compact additional gallery; portrait and landscape share the same width */
+.main-character-gallery .main-gallery-item,
 .main-character-gallery .main-gallery-item.landscape{
-  flex-basis:min(68%,680px)!important;
-  width:min(68%,680px)!important;
-  max-width:680px!important;
+  flex:0 0 min(48%,460px)!important;
+  width:min(48%,460px)!important;
+  max-width:460px!important;
 }
 @media(max-width:760px){
-  .main-character-gallery .main-gallery-item{
-    flex-basis:78%!important;
-    width:78%!important;
-  }
+  .main-character-gallery .main-gallery-item,
   .main-character-gallery .main-gallery-item.landscape{
-    flex-basis:86%!important;
-    width:86%!important;
+    flex-basis:72%!important;
+    width:72%!important;
   }
 }
