@@ -3080,3 +3080,72 @@ footer{
   .hero-copy{padding:0 8px!important}
   .hero-bottom{left:20px!important;right:20px!important;gap:14px!important}
 }
+
+
+/* IMAGE SIZE RESTORE — typography alignment must never shrink artwork */
+.collaborations-section{
+  width:calc(100vw - 64px)!important;
+  max-width:1800px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  left:auto!important;
+  transform:none!important;
+}
+.collaborations-list{
+  width:100%!important;
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  justify-content:stretch!important;
+  justify-items:stretch!important;
+  gap:28px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.collaborations-list .collab-card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+.collaborations-list .collab-image-wrap{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  aspect-ratio:1280 / 768!important;
+  overflow:hidden!important;
+}
+.collaborations-list .collab-carousel,
+.collaborations-list .collab-track,
+.collaborations-list .collab-slide{
+  width:100%!important;
+  height:100%!important;
+}
+.collaborations-list .collab-slide .collab-image,
+.collaborations-list .collab-image-grid .collab-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.collaborations-list .collab-copy{
+  width:100%!important;
+  min-height:300px!important;
+  flex:1 0 auto!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+@media(max-width:1050px){
+  .collaborations-section{width:calc(100vw - 40px)!important}
+  .collaborations-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
+}
+@media(max-width:560px){
+  .collaborations-section{width:calc(100vw - 24px)!important}
+  .collaborations-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .collaborations-list .collab-copy{min-height:220px!important;padding:16px 11px 18px!important}
+}
