@@ -37,7 +37,13 @@ function renderMain(item = {}) {
       '<div class="main-feature-copy"><p class="feature-label">' + escapeHTML(item.label || 'THE MAIN CHARACTER') + '</p>' +
       '<h3>' + escapeHTML(item.name || 'Main Character') + '</h3>' +
       '<section class="character-description-panel"><div class="profile-panel-heading"><span class="profile-panel-icon">✦</span><div><span class="profile-panel-en">CIEL’S PROFILE</span><h4>PROFILE</h4></div></div>' +
-      '<div class="character-description-text">' + (description ? escapeHTML(description) : '<span class="profile-empty">관리자 페이지에서 캐릭터 설명을 입력해 주세요.</span>') + '</div></section>' +
+      '<dl class="profile-facts">' +
+        '<div><dt>NAME</dt><dd>' + escapeHTML(item.name || '—') + '</dd></div>' +
+        '<div><dt>AGE</dt><dd>' + escapeHTML(item.age || '—') + '</dd></div>' +
+        '<div><dt>AI</dt><dd>' + escapeHTML(item.ai || '—') + '</dd></div>' +
+        '<div><dt>PLATFORM</dt><dd>' + escapeHTML(item.platform || '—') + '</dd></div>' +
+      '</dl>' +
+      '<div class="character-description-text">' + (description ? escapeHTML(description) : '<span class="profile-empty">아래 설명란에 자유롭게 소개를 작성해 주세요.</span>') + '</div></section>' +
       '<section class="prompt-disclosure"><button class="detail-button prompt-toggle" id="mainPromptToggle" type="button" aria-expanded="false"><span>✧</span> 프롬프트 보기 <b>＋</b></button>' +
       '<div class="prompt-content" id="mainPromptContent" hidden><div class="profile-panel-heading"><span class="profile-panel-icon">⌘</span><div><span class="profile-panel-en">COPY-READY TEXT</span><h4>캐릭터 프롬프트</h4></div></div>' +
       '<div class="prompt-display" id="mainPromptText">' + (prompt ? escapeHTML(prompt) : '<span class="profile-empty">관리자 페이지에서 캐릭터 프롬프트를 입력해 주세요.</span>') + '</div>' +
