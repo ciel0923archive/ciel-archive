@@ -2578,3 +2578,46 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
     text-align: center !important;
   }
 }
+
+/* COLLABORATION CARDS — restore full-width original row layout */
+.collaborations-list{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:24px!important;
+}
+.collaborations-list .collab-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,46%) minmax(0,1fr)!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  align-items:stretch!important;
+}
+.collaborations-list .collab-image-wrap{
+  position:relative!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:5 / 3!important;
+  align-self:stretch!important;
+}
+.collaborations-list .collab-carousel,
+.collaborations-list .collab-track,
+.collaborations-list .collab-slide{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+}
+.collaborations-list .collab-slide .collab-image,
+.collaborations-list .collab-image-grid .collab-image{
+  object-fit:cover!important;
+  object-position:center!important;
+}
+@media(max-width:760px){
+  .collaborations-list{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+  .collaborations-list .collab-card{grid-template-columns:minmax(0,1fr)!important}
+  .collaborations-list .collab-image-wrap{aspect-ratio:5 / 3!important;min-height:0!important}
+  .collaborations-list .collab-copy{padding:18px 20px!important}
+}
