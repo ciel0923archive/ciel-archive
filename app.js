@@ -94,9 +94,11 @@ function renderOfficial(item = {}) {
     { src: item.gallery_extra_3, kind: 'portrait', alt: '정실 갤러리 추가 사진 3' }
   ].filter(image => image.src);
   const galleryHTML = galleryItems.length
-    ? '<section class="official-gallery"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div><div class="official-gallery-grid">' +
+    ? '<section class="official-gallery"><div class="official-gallery-top"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div>' +
+      (galleryItems.length > 1 ? '<div class="official-gallery-controls"><button type="button" class="official-gallery-prev" aria-label="이전 그림">‹</button><button type="button" class="official-gallery-next" aria-label="다음 그림">›</button></div>' : '') +
+      '</div><div class="official-gallery-viewport"><div class="official-gallery-grid">' +
       galleryItems.map(image => '<figure class="official-gallery-item ' + image.kind + '">' + imageHTML(image.src, image.alt, 'official-gallery-image') + '</figure>').join('') +
-      '</div></section>'
+      '</div></div></section>'
     : '';
   root.innerHTML = '<article class="official-card">' +
     '<div class="official-banner">' + imageHTML(item.banner_image, '', 'official-banner-image') + '<span>MY ONE AND ONLY</span></div>' +
@@ -106,6 +108,14 @@ function renderOfficial(item = {}) {
     (item.detail ? '<button class="detail-button" id="officialDetailButton">MORE ABOUT ↗</button>' : '') +
     '</div></div>' + galleryHTML + '</article>';
   $('#officialDetailButton')?.addEventListener('click', () => openDetail(item, 'MY OFFICIAL'));
+  const galleryViewport = $('.official-gallery-viewport');
+  const galleryTrack = $('.official-gallery-grid');
+  const galleryStep = () => {
+    const firstItem = galleryTrack?.querySelector('.official-gallery-item');
+    return firstItem ? firstItem.getBoundingClientRect().width + 18 : galleryViewport?.clientWidth || 0;
+  };
+  $('.official-gallery-prev')?.addEventListener('click', () => galleryViewport?.scrollBy({ left: -galleryStep(), behavior: 'smooth' }));
+  $('.official-gallery-next')?.addEventListener('click', () => galleryViewport?.scrollBy({ left: galleryStep(), behavior: 'smooth' }));
 }
 function renderFavorites(items = []) {
   const root = $('#favoritesContent');
