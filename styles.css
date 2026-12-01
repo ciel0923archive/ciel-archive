@@ -2113,3 +2113,27 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
 @media(max-width:760px){
  .favorites-section .section-head>p{font-size:14px!important;padding:14px 18px!important;min-width:0!important;width:100%!important}
 }
+
+
+/* FAVORITES — enlarge the full character cards (image, name, profile, intro); restore section subtitle */
+.favorites-section .section-head>p{font-size:12px!important;line-height:2!important;padding:0!important;min-width:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#718da2!important}
+.favorites-grid .favorite-card{min-height:310px!important;grid-template-columns:minmax(170px,44%) minmax(0,1fr)!important}
+.favorites-grid .favorite-image-wrap{min-height:310px!important}
+.favorites-grid .favorite-copy{padding:28px!important}
+.favorites-grid .favorite-copy h3{font-size:32px!important;margin:12px 0 16px!important}
+.favorites-grid .favorite-copy .feature-label{font-size:12px!important;letter-spacing:.16em!important}
+.favorite-facts{margin:18px 0!important}
+.favorite-facts>div{padding:12px 0!important;grid-template-columns:64px minmax(0,1fr)!important;gap:12px!important}
+.favorite-facts dt{font-size:12px!important}
+.favorite-facts dd{font-size:14px!important;line-height:1.7!important}
+.favorite-intro{font-size:14px!important;line-height:1.85!important;margin-top:18px!important}
+@media(max-width:760px){
+ .favorites-grid .favorite-card{min-height:280px!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important}
+ .favorites-grid .favorite-image-wrap{min-height:280px!important}
+ .favorites-grid .favorite-copy{padding:18px!important}
+ .favorites-grid .favorite-copy h3{font-size:27px!important;margin:9px 0 12px!important}
+ .favorite-facts>div{grid-template-columns:52px minmax(0,1fr)!important;gap:8px!important;padding:10px 0!important}
+ .favorite-facts dt{font-size:11px!important}
+ .favorite-facts dd{font-size:12px!important}
+ .favorite-intro{font-size:12px!important;line-height:1.75!important}
+}
