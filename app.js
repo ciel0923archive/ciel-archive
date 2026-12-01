@@ -34,8 +34,7 @@ function renderMain(item = {}) {
       '<span class="feature-index">NO. 01</span><span class="feature-watermark">CIEL</span></div>' +
     '<div class="main-feature-body">' +
       '<div class="main-portrait-wrap">' + (imageHTML(item.profile_image, item.name, 'main-portrait') || '<div class="image-placeholder">YOUR<br>CHARACTER</div>') + '</div>' +
-      '<div class="main-feature-copy"><p class="feature-label">' + escapeHTML(item.label || 'THE MAIN CHARACTER') + '</p>' +
-      '<h3>' + escapeHTML(item.name || 'Main Character') + '</h3>' +
+      '<div class="main-feature-copy"><p class="feature-label main-character-tag">MAIN CHARACTER</p>' +
       '<section class="character-description-panel"><div class="profile-panel-heading"><span class="profile-panel-icon">✦</span><div><span class="profile-panel-en">CIEL’S PROFILE</span><h4>PROFILE</h4></div></div>' +
       '<dl class="profile-facts">' +
         '<div><dt>NAME</dt><dd>' + escapeHTML(item.name || '—') + '</dd></div>' +
