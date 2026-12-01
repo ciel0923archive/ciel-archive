@@ -3446,3 +3446,51 @@ header.topbar:not(.official-header)>.menu-toggle{display:none!important}
     height:96vw!important;
   }
 }
+
+
+/* MAIN GALLERY FINAL OVERRIDE — compact portraits, landscape twice as wide, centered arrows */
+.main-character-gallery .main-gallery-top{
+  position:relative!important;
+  display:flex!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  min-height:48px!important;
+}
+.main-character-gallery .main-gallery-controls{
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:0!important;
+  transform:translateX(-50%)!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  width:max-content!important;
+}
+.main-character-gallery .main-gallery-item{
+  flex:0 0 min(44%,420px)!important;
+  width:min(44%,420px)!important;
+  max-width:420px!important;
+  height:auto!important;
+  aspect-ratio:3 / 4!important;
+}
+.main-character-gallery .main-gallery-item.landscape{
+  flex:0 0 min(88%,840px)!important;
+  width:min(88%,840px)!important;
+  max-width:840px!important;
+  height:auto!important;
+  aspect-ratio:3 / 2!important;
+}
+@media(max-width:760px){
+  .main-character-gallery .main-gallery-top{min-height:42px!important}
+  .main-character-gallery .main-gallery-item{
+    flex-basis:72%!important;
+    width:72%!important;
+  }
+  .main-character-gallery .main-gallery-item.landscape{
+    flex-basis:96%!important;
+    width:96%!important;
+    max-width:96%!important;
+    aspect-ratio:3 / 2!important;
+  }
+}
