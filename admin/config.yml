@@ -17,6 +17,13 @@ collections:
         file: "data/archive.json"
         format: "json"
         fields:
+          - label: "메인 화면 (첫 화면)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "메인 제목", name: "title", widget: "string", required: false, default: "A little world, entirely my own." }
+              - { label: "소개 문구", name: "description", widget: "text", required: false, default: "기억하고 싶은 인물과 세계, 그 사이의 이야기들을 모아둔 작은 아카이브." }
+              - { label: "배경 이미지", name: "background_image", widget: "image", required: false }
           - label: "메인 캐릭터"
             name: "main_character"
             widget: "object"
