@@ -628,3 +628,9 @@ body::after{opacity:.65!important;background-image:
 .hero.has-custom-background:before,.hero.has-custom-background:after{display:none!important;content:none!important}
 .hero.has-custom-background .hero-copy{position:relative!important;z-index:5!important}
 @media(max-width:760px){.hero.has-custom-background{background-position:center center!important;background-size:cover!important}.hero.has-custom-background{background-image:linear-gradient(90deg,rgba(4,10,24,.62),rgba(4,10,24,.28)),url('/ciel-archive/assets/uploads/nocturne_banner.png')!important}}
+
+
+/* REMOVE the separately uploaded left portrait image completely; retain the single banner */
+.hero-left-photo,.hero-left-photo:before,.hero-left-photo:after{display:none!important;background:none!important;content:none!important}
+.hero.has-custom-background{background-image:url('/ciel-archive/assets/uploads/nocturne_banner.png')!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+@media(max-width:760px){.hero.has-custom-background{background-image:url('/ciel-archive/assets/uploads/nocturne_banner.png')!important;background-position:center center!important;background-size:cover!important}}
