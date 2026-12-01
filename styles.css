@@ -1177,3 +1177,34 @@ body::after{opacity:.65!important;background-image:
  .main-feature-banner .feature-watermark{font-size:16px!important;right:16px!important;bottom:13px!important}
  .character-description-panel{padding:21px!important}
 }
+
+
+/* Compact Ciel profile facts and smaller section title */
+.main-character-section .section-head h2{
+  font-size:clamp(32px,3.4vw,44px)!important;
+  letter-spacing:.045em!important;
+  line-height:1.08!important;
+}
+.main-character-section .main-feature-banner .feature-watermark{
+  font-size:clamp(14px,1.8vw,20px)!important;
+  letter-spacing:.2em!important;
+}
+.profile-facts{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:0!important;
+  margin:22px 0 24px!important;
+  padding:0!important;
+  border-top:1px solid rgba(114,163,192,.24)!important;
+  border-bottom:1px solid rgba(114,163,192,.24)!important;
+}
+.profile-facts>div{padding:13px 15px!important;min-width:0!important}
+.profile-facts>div:nth-child(odd){border-right:1px solid rgba(114,163,192,.18)!important}
+.profile-facts>div:nth-child(n+3){border-top:1px solid rgba(114,163,192,.18)!important}
+.profile-facts dt{font:600 9px var(--sans)!important;letter-spacing:.2em!important;color:#79a9c8!important;margin:0 0 6px!important}
+.profile-facts dd{font:500 13px/1.5 var(--sans)!important;color:#45647a!important;margin:0!important;overflow-wrap:anywhere!important}
+@media(max-width:760px){
+ .main-character-section .section-head h2{font-size:30px!important}
+ .main-character-section .main-feature-banner .feature-watermark{font-size:14px!important}
+ .profile-facts>div{padding:11px!important}
+}
