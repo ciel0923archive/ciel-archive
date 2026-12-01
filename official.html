@@ -46,14 +46,16 @@
     .official-copy-prompt:disabled{opacity:.5;cursor:default}
     .official-copy-status{display:inline-block;margin-left:0;color:#7d9db2;font-size:10px;letter-spacing:.04em}
     .official-back{display:inline-flex;align-items:center;gap:12px;margin-top:42px;padding-bottom:10px;border-bottom:1px solid #9bcce9;color:#548fb5;font-size:9px;letter-spacing:.18em}
-    .official-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:34px 0 0;padding:0 42px 44px;max-width:none;width:100%}
+    .official-gallery{display:flex;flex-direction:column;gap:28px;margin:34px 0 0;padding:0 42px 44px;width:100%}
+    .official-gallery-row{display:grid;gap:18px;width:100%}
+    .official-gallery-row.portraits{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .official-gallery-row.landscapes{grid-template-columns:repeat(2,minmax(0,1fr))}
     .official-gallery-item{display:block;min-width:0;overflow:hidden;background:#e5f2fa;border:1px solid rgba(119,169,202,.25);aspect-ratio:3/4}
-    .official-gallery-item.portrait{grid-column:auto;aspect-ratio:3/4}
-    .official-gallery-item.landscape{grid-column:1/-1;aspect-ratio:16/9}
+    .official-gallery-row.landscapes .official-gallery-item{aspect-ratio:16/9}
     .official-gallery-item img{display:block;width:100%;height:100%;object-fit:contain;background:#e5f2fa;transition:transform .35s}
     .official-gallery-item:hover img{transform:scale(1.025)}
 
-    @media(max-width:650px){.official-gallery{grid-template-columns:1fr;gap:16px;margin-top:24px;padding:0 18px 30px}.official-gallery-item.landscape{grid-column:auto;aspect-ratio:4/3}.official-page{padding:70px 18px 90px}.official-page-heading{margin-bottom:35px}.official-cover{height:210px}.official-profile-body{display:block;padding:0 22px 30px}.official-avatar{width:145px;height:185px;margin-top:-48px;border-width:5px}.official-profile-copy{padding-top:20px}.official-profile-copy h2{font-size:36px}.official-description{font-size:12px}}
+    @media(max-width:650px){.official-gallery{gap:18px;margin-top:24px;padding:0 18px 30px}.official-gallery-row{gap:12px}.official-gallery-row.portraits{grid-template-columns:repeat(2,minmax(0,1fr))}.official-gallery-row.landscapes{grid-template-columns:1fr}.official-gallery-row.landscapes .official-gallery-item{aspect-ratio:4/3}.official-page{padding:70px 18px 90px}.official-page-heading{margin-bottom:35px}.official-cover{height:210px}.official-profile-body{display:block;padding:0 22px 30px}.official-avatar{width:145px;height:185px;margin-top:-48px;border-width:5px}.official-profile-copy{padding-top:20px}.official-profile-copy h2{font-size:36px}.official-description{font-size:12px}}
   </style>
 </head>
 <body>
@@ -75,11 +77,10 @@
       const item=data.official_character||{};
       const portrait=item.profile_image?'<img class="official-avatar" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.name||'MY OFFICIAL')+'">':'<div class="official-avatar official-avatar-placeholder">MY<br>OFFICIAL</div>';
       const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'';
-      const galleryItems=[
-        ['gallery_portrait_1','portrait'],['gallery_portrait_2','portrait'],['gallery_portrait_3','portrait'],
-        ['gallery_landscape_1','landscape'],['gallery_landscape_2','landscape']
-      ].filter(([key])=>item[key]).map(([key,kind])=>'<a class="official-gallery-item '+kind+'" href="'+esc(asset(item[key]))+'" target="_blank" rel="noopener"><img src="'+esc(asset(item[key]))+'" alt="'+esc(item.name||'정실 캐릭터')+' 갤러리 이미지" loading="lazy"></a>').join('');
-      const gallery=galleryItems?'<div class="official-gallery">'+galleryItems+'</div>':'';
+      const makeGalleryRow=(keys,kind)=>keys.filter(key=>item[key]).map(key=>'<a class="official-gallery-item" href="'+esc(asset(item[key]))+'" target="_blank" rel="noopener"><img src="'+esc(asset(item[key]))+'" alt="'+esc(item.name||'정실 캐릭터')+' 갤러리 이미지" loading="lazy"></a>').join('');
+      const portraitItems=makeGalleryRow(['gallery_portrait_1','gallery_portrait_2','gallery_portrait_3'],'portrait');
+      const landscapeItems=makeGalleryRow(['gallery_landscape_1','gallery_landscape_2'],'landscape');
+      const gallery=(portraitItems||landscapeItems)?'<div class="official-gallery">'+(portraitItems?'<div class="official-gallery-row portraits">'+portraitItems+'</div>':'')+(landscapeItems?'<div class="official-gallery-row landscapes">'+landscapeItems+'</div>':'')+'</div>':'';
 
       const description=item.description?esc(item.description).split(String.fromCharCode(10)).join('<br>'):'<span class="official-empty">관리자 페이지에서 정실 캐릭터의 소개를 입력해 주세요.</span>';
       const detail=item.detail?'<details class="official-detail-disclosure"><summary>캐릭터 프롬프트 보기</summary><div class="official-detail-panel"><div class="official-description">'+esc(item.detail).split(String.fromCharCode(10)).join('<br>')+'</div><div class="official-detail-actions"><button class="official-copy-prompt" type="button">프롬프트 복사 ↗</button><span class="official-copy-status" aria-live="polite"></span></div></div></details>':'';
