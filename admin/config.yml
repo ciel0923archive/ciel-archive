@@ -37,14 +37,6 @@ collections:
               - { label: "캐릭터 프롬프트", name: "detail", widget: "text", required: false, hint: "완성된 캐릭터 프롬프트를 붙여넣으세요. 사이트에서는 읽기 전용으로 표시되며 복사 버튼을 제공합니다." }
               - { label: "프로필 이미지 (세로)", name: "profile_image", widget: "image", required: false }
               - { label: "가로 배너 이미지", name: "banner_image", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 1", name: "gallery_portrait_1", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 2", name: "gallery_portrait_2", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 3", name: "gallery_portrait_3", widget: "image", required: false }
-              - { label: "갤러리 가로 사진 1", name: "gallery_landscape_1", widget: "image", required: false }
-              - { label: "갤러리 가로 사진 2", name: "gallery_landscape_2", widget: "image", required: false }
-              - { label: "추가 갤러리 사진 1", name: "gallery_extra_1", widget: "image", required: false }
-              - { label: "추가 갤러리 사진 2", name: "gallery_extra_2", widget: "image", required: false }
-              - { label: "추가 갤러리 사진 3", name: "gallery_extra_3", widget: "image", required: false }
           - label: "정실 캐릭터"
             name: "official_character"
             widget: "object"
@@ -60,6 +52,9 @@ collections:
               - { label: "갤러리 세로 사진 3", name: "gallery_portrait_3", widget: "image", required: false }
               - { label: "갤러리 가로 사진 1", name: "gallery_landscape_1", widget: "image", required: false }
               - { label: "갤러리 가로 사진 2", name: "gallery_landscape_2", widget: "image", required: false }
+              - { label: "추가 갤러리 사진 1", name: "gallery_extra_1", widget: "image", required: false }
+              - { label: "추가 갤러리 사진 2", name: "gallery_extra_2", widget: "image", required: false }
+              - { label: "추가 갤러리 사진 3", name: "gallery_extra_3", widget: "image", required: false }
           - label: "최애 캐릭터"
             name: "favorites"
             widget: "list"
