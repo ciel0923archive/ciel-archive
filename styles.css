@@ -2825,3 +2825,52 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
   .collaborations-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
   .collaborations-list .collab-copy{padding:13px 12px 15px!important}
 }
+
+
+/* FINAL FIX — make collaboration cards visibly taller, not just wider */
+.collaborations-list .collab-card{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:680px!important;
+  height:100%!important;
+}
+.collaborations-list .collab-image-wrap{
+  height:440px!important;
+  min-height:440px!important;
+  aspect-ratio:auto!important;
+  flex:0 0 440px!important;
+  overflow:hidden!important;
+}
+.collaborations-list .collab-carousel,
+.collaborations-list .collab-track,
+.collaborations-list .collab-slide{
+  height:100%!important;
+}
+.collaborations-list .collab-slide .collab-image,
+.collaborations-list .collab-image-grid .collab-image{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.collaborations-list .collab-copy{
+  flex:1 0 auto!important;
+  min-height:220px!important;
+}
+@media(max-width:1050px){
+  .collaborations-list .collab-card{min-height:600px!important}
+  .collaborations-list .collab-image-wrap{
+    height:380px!important;
+    min-height:380px!important;
+    flex-basis:380px!important;
+  }
+}
+@media(max-width:560px){
+  .collaborations-list .collab-card{min-height:0!important}
+  .collaborations-list .collab-image-wrap{
+    height:250px!important;
+    min-height:250px!important;
+    flex-basis:250px!important;
+  }
+  .collaborations-list .collab-copy{min-height:170px!important}
+}
