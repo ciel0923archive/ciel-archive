@@ -55,6 +55,8 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { label: "이름", name: "name", widget: "string" }
+              - { label: "플랫폼", name: "platform", widget: "string", required: false, hint: "캐릭터가 활동하는 플랫폼을 입력하세요." }
+              - { label: "컨셉", name: "concept", widget: "string", required: false, hint: "캐릭터의 세계관이나 핵심 컨셉을 입력하세요." }
               - { label: "표시 문구", name: "label", widget: "string", required: false }
               - { label: "짧은 소개", name: "description", widget: "text", required: false }
               - { label: "상세 설정", name: "detail", widget: "markdown", required: false }
