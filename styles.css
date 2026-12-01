@@ -1802,3 +1802,90 @@ footer .brand-mark{color:#b88b50!important;text-shadow:0 0 12px rgba(184,139,80,
   }
   .hero-copy .text-link{font-size:10px!important;padding:10px 13px!important}
 }
+
+
+/* NOCTURNE — deep sapphire details + softer hero edges */
+:root{
+  --ornate-gold:#b88b50;
+  --ornate-ink:#173d63;
+  --ornate-blue:#245b91;
+}
+.section-head:before{color:rgba(35,91,145,.82)!important}
+.section-head:after{
+  background:linear-gradient(90deg,#214f7e,rgba(107,159,204,.8),rgba(255,255,255,.85),transparent)!important;
+  box-shadow:0 0 12px rgba(35,91,145,.2)!important;
+}
+.section-kicker,.favorites-copy .feature-label,.favorite-facts dt{color:#315f8b!important}
+.main-feature,.main-feature:before,.main-feature-banner,
+.main-feature .main-portrait-wrap,.character-description-panel,
+.profile-facts>div,.profile-panel-icon,.platform-icon-link,.main-character-tag,
+.prompt-toggle,.prompt-copy-button,.detail-button,
+.favorites-section,.favorites-grid .favorite-card,.favorites-grid .favorite-card:before,
+.favorite-facts,.favorite-facts>div,.collab-card,footer,dialog,dialog:before{
+  border-color:rgba(35,91,145,.48)!important;
+}
+.main-feature:before,.favorites-grid .favorite-card:before,dialog:before{
+  border-color:rgba(35,91,145,.42)!important;
+}
+.main-feature{
+  box-shadow:0 26px 70px rgba(25,65,105,.2),0 0 0 5px rgba(255,255,255,.58),inset 0 1px 0 #fff!important;
+}
+.main-feature-banner{border-bottom:1px solid rgba(35,91,145,.28)!important}
+.main-feature .main-portrait-wrap{
+  outline:1px solid rgba(35,91,145,.72)!important;
+  box-shadow:0 18px 42px rgba(25,65,105,.22),0 0 0 8px rgba(35,91,145,.1),0 0 0 12px rgba(255,255,255,.72)!important;
+}
+.character-description-panel{border-left-color:#245b91!important}
+.profile-panel-icon,.platform-icon-link,.main-character-tag{
+  box-shadow:0 0 0 3px rgba(255,255,255,.68),0 7px 17px rgba(35,91,145,.12)!important;
+}
+.prompt-toggle,.prompt-copy-button,.detail-button{
+  box-shadow:0 0 0 3px rgba(255,255,255,.72),0 8px 18px rgba(35,91,145,.13)!important;
+}
+.favorites-grid .favorite-card{
+  box-shadow:0 18px 42px rgba(25,65,105,.16),0 0 0 4px rgba(255,255,255,.68),inset 0 1px 0 #fff!important;
+}
+.favorites-grid .favorite-card:after{color:#b8d6f1!important;text-shadow:0 2px 12px rgba(35,91,145,.45)!important}
+.collab-card{box-shadow:0 16px 40px rgba(25,65,105,.14),0 0 0 4px rgba(255,255,255,.68)!important}
+footer{border-top:1px solid rgba(35,91,145,.35)!important}
+footer .brand-mark{color:#315f8b!important;text-shadow:0 0 12px rgba(35,91,145,.28)!important}
+dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255,.7)!important}
+
+/* Remove the framed panel behind the hero typography; fade its edge instead */
+.hero-copy{filter:none!important;isolation:isolate!important}
+.hero-copy:before{
+  border:0!important;
+  border-radius:0!important;
+  background:linear-gradient(90deg,rgba(5,18,34,.58) 0%,rgba(5,18,34,.34) 62%,rgba(5,18,34,0) 100%)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 52%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 52%,transparent 100%);
+}
+@media(max-width:760px){
+  .hero,.hero.has-custom-background{
+    min-height:100svh!important;
+    height:auto!important;
+    padding:26px 18px 0!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    background-size:100% 100%,100% auto!important;
+    background-position:center,center bottom!important;
+    background-repeat:no-repeat!important;
+  }
+  .hero-copy{
+    padding:16px 8px 18px!important;
+    max-width:100%!important;
+    width:100%!important;
+  }
+  .hero-copy:before{
+    left:-18px!important;right:-18px!important;top:0!important;bottom:0!important;
+    border:0!important;
+    background:linear-gradient(90deg,rgba(5,18,34,.6),rgba(5,18,34,.32) 65%,transparent)!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.9) 58%,transparent 100%)!important;
+    mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.9) 58%,transparent 100%)!important;
+    -webkit-backdrop-filter:blur(7px)!important;
+    backdrop-filter:blur(7px)!important;
+  }
+}
