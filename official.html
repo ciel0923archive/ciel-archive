@@ -6,8 +6,15 @@
   <title>MY OFFICIAL — NOCTURNE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=official-detail-toggle-copy-20261202">
+  <link rel="stylesheet" href="styles.css?v=collab-full-row-official-details-native-20261202">
   <style>
+
+    .official-detail-disclosure{max-width:680px;margin-top:24px}
+    .official-detail-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:15px 17px;border:1px solid #9bcce9;background:rgba(230,245,253,.72);color:#548fb5;font:500 10px "DM Sans","Noto Sans KR",sans-serif;letter-spacing:.12em;cursor:pointer;list-style:none}
+    .official-detail-disclosure>summary::-webkit-details-marker{display:none}
+    .official-detail-disclosure>summary:after{content:"＋";font-size:17px;font-weight:400}
+    .official-detail-disclosure[open]>summary:after{content:"－"}
+    .official-detail-disclosure .official-detail-panel{max-width:none;margin-top:12px}
     .official-page{min-height:calc(100vh - 78px);padding:100px 24px 130px;background:linear-gradient(180deg,#d9effb 0%,#edf7fd 55%,#fff 100%)}
     .official-page-inner{max-width:980px;margin:0 auto}
     .official-page-heading{text-align:center;margin-bottom:55px}
@@ -62,17 +69,8 @@
       const portrait=item.profile_image?'<img class="official-avatar" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.name||'MY OFFICIAL')+'">':'<div class="official-avatar official-avatar-placeholder">MY<br>OFFICIAL</div>';
       const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'';
       const description=item.description?esc(item.description).split(String.fromCharCode(10)).join('<br>'):'<span class="official-empty">관리자 페이지에서 정실 캐릭터의 소개를 입력해 주세요.</span>';
-      const detail=item.detail?'<button class="official-detail-toggle" type="button" id="officialDetailToggle" aria-expanded="false" aria-controls="officialDetailPanel"><span>상세 설명 보기</span><b aria-hidden="true">＋</b></button><section class="official-detail-panel" id="officialDetailPanel" hidden><div class="official-description">'+esc(item.detail).split(String.fromCharCode(10)).join('<br>')+'</div><div class="official-detail-actions"><button class="official-copy-prompt" type="button">상세 설명 복사 ↗</button><span class="official-copy-status" aria-live="polite"></span></div></section>':'';
+      const detail=item.detail?'<details class="official-detail-disclosure"><summary>상세 설명 보기</summary><div class="official-detail-panel"><div class="official-description">'+esc(item.detail).split(String.fromCharCode(10)).join('<br>')+'</div><div class="official-detail-actions"><button class="official-copy-prompt" type="button">상세 설명 복사 ↗</button><span class="official-copy-status" aria-live="polite"></span></div></div></details>':'';
       document.querySelector('#officialPageContent').innerHTML='<article class="official-profile"><div class="official-cover">'+banner+'<span>MY ONE AND ONLY</span></div><div class="official-profile-body">'+portrait+'<div class="official-profile-copy"><p class="feature-label">'+esc(item.label||'MY OFFICIAL')+'</p><h2>'+esc(item.name||'My Official')+'</h2><div class="official-description">'+description+'</div>'+detail+'</div></div></article>';
-      const detailToggle=document.querySelector('#officialDetailToggle');
-      const detailPanel=document.querySelector('#officialDetailPanel');
-      if(detailToggle&&detailPanel) detailToggle.addEventListener('click',()=>{
-        const expanded=detailToggle.getAttribute('aria-expanded')==='true';
-        detailToggle.setAttribute('aria-expanded',String(!expanded));
-        detailPanel.hidden=expanded;
-        detailToggle.querySelector('span').textContent=expanded?'상세 설명 보기':'상세 설명 접기';
-        detailToggle.querySelector('b').textContent=expanded?'＋':'－';
-      });
       const copyPromptButton=document.querySelector('.official-copy-prompt');
       if(copyPromptButton) copyPromptButton.addEventListener('click',async()=>{
         const status=document.querySelector('.official-copy-status');
@@ -80,8 +78,16 @@
           await navigator.clipboard.writeText(item.detail||'');
           status.textContent='복사 완료';
         }catch(error){
-          const field=document.createElement('textarea');field.value=item.detail||'';field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
-          const copied=document.execCommand('copy');field.remove();status.textContent=copied?'복사 완료':'복사에 실패했어요';
+          const field=document.createElement('textarea');
+          field.value=item.detail||'';
+          field.style.position='fixed';
+          field.style.left='-9999px';
+          document.body.appendChild(field);
+          field.focus();
+          field.select();
+          const copied=document.execCommand('copy');
+          field.remove();
+          status.textContent=copied?'복사 완료':'복사에 실패했어요';
         }
       });
     }).catch(()=>{document.querySelector('#officialPageContent').innerHTML='<p class="official-empty">정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
