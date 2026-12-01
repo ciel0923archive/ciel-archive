@@ -2137,3 +2137,11 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
  .favorite-facts dd{font-size:12px!important}
  .favorite-intro{font-size:12px!important;line-height:1.75!important}
 }
+
+/* FAVORITES — make portrait images larger as requested */
+.favorites-grid .favorite-card{grid-template-columns:minmax(210px,50%) minmax(0,1fr)!important;min-height:360px!important}
+.favorites-grid .favorite-image-wrap{min-height:360px!important}
+@media(max-width:760px){
+ .favorites-grid .favorite-card{grid-template-columns:minmax(0,46%) minmax(0,1fr)!important;min-height:330px!important}
+ .favorites-grid .favorite-image-wrap{min-height:330px!important}
+}
