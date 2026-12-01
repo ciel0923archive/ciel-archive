@@ -2448,3 +2448,21 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
   justify-content:flex-start!important;
   align-items:flex-start!important;
 }
+
+
+/* COLLABORATION IMAGES — show the complete 1280×768 artwork without cropping */
+.collaborations-list .collab-image-wrap{
+  aspect-ratio:5 / 3!important;
+  height:auto!important;
+  min-height:0!important;
+  background:#e5f2fa!important;
+}
+.collaborations-list .collab-slide .collab-image,
+.collaborations-list .collab-image-grid .collab-image{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#e5f2fa!important;
+}
+@media(max-width:760px){
+  .collaborations-list .collab-image-wrap{aspect-ratio:5 / 3!important}
+}
