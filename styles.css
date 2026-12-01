@@ -705,3 +705,29 @@ body::after{opacity:.65!important;background-image:
 .hero-copy{position:absolute!important;left:8vw!important;right:8vw!important;top:50%!important;transform:translateY(-50%)!important;width:auto!important;max-width:none!important;margin:0!important;text-align:left!important;background:transparent!important;z-index:10!important}
 .hero-copy h1{color:#35546c!important}.hero-copy .hero-desc{color:#7894a9!important}
 @media(max-width:760px){.hero,.hero.has-custom-background{height:auto!important;min-height:500px!important;padding:0 24px!important}.hero-copy{left:24px!important;right:24px!important}}
+
+
+/* ONE FULL-WIDTH HERO IMAGE — no blank left panel */
+.hero,.hero.has-custom-background{
+ display:flex!important;position:relative!important;width:100%!important;
+ height:calc(100vh - 78px)!important;min-height:600px!important;max-height:850px!important;
+ box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+ padding:0 8vw!important;overflow:hidden!important;
+ background-color:#182b3b!important;
+ background-image:linear-gradient(rgba(10,24,38,.20),rgba(10,24,38,.20)),var(--hero-photo)!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ grid-template-columns:1fr!important;grid-template-areas:none!important
+}
+.hero:before,.hero:after,.hero-art,.hero-left-photo,.hero-orbit,.hero-bottom{
+ display:none!important;content:none!important
+}
+.hero-copy{
+ position:relative!important;inset:auto!important;transform:none!important;
+ width:100%!important;max-width:100%!important;margin:0!important;
+ text-align:center!important;z-index:2!important;background:transparent!important
+}
+.hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-desc,.hero-copy .text-link{
+ color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.55)!important
+}
+.hero-copy .text-link{border-color:rgba(255,255,255,.65)!important}
+@media(max-width:760px){.hero,.hero.has-custom-background{height:72vh!important;min-height:500px!important;padding:0 24px!important}}
