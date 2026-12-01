@@ -77,7 +77,7 @@
       const item=data.official_character||{};
       const portrait=item.profile_image?'<img class="official-avatar" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.name||'MY OFFICIAL')+'">':'<div class="official-avatar official-avatar-placeholder">MY<br>OFFICIAL</div>';
       const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'';
-      const makeGalleryRow=(keys,kind)=>keys.filter(key=>item[key]).map(key=>'<a class="official-gallery-item" href="'+esc(asset(item[key]))+'" target="_blank" rel="noopener"><img src="'+esc(asset(item[key]))+'" alt="'+esc(item.name||'정실 캐릭터')+' 갤러리 이미지" loading="lazy"></a>').join('');
+      const makeGalleryRow=(keys,kind)=>keys.filter(key=>item[key]).map(key=>'<div class="official-gallery-item"><img src="'+esc(asset(item[key]))+'" alt="'+esc(item.name||'정실 캐릭터')+' 갤러리 이미지" loading="lazy"></div>').join('');
       const portraitItems=makeGalleryRow(['gallery_portrait_1','gallery_portrait_2','gallery_portrait_3'],'portrait');
       const landscapeItems=makeGalleryRow(['gallery_landscape_1','gallery_landscape_2'],'landscape');
       const gallery=(portraitItems||landscapeItems)?'<div class="official-gallery">'+(portraitItems?'<div class="official-gallery-row portraits">'+portraitItems+'</div>':'')+(landscapeItems?'<div class="official-gallery-row landscapes">'+landscapeItems+'</div>':'')+'</div>':'';
