@@ -465,3 +465,36 @@ dialog{background:#f9fdff!important;color:#49657b!important;border-color:#b7dced
   .intro.section-wrap{padding-top:34px!important;padding-bottom:36px!important}
   .intro .intro-line{font-size:27px!important}
 }
+
+
+/* EDITABLE HERO BACKGROUND — image is managed from the admin page */
+.hero.has-custom-background{
+  background:
+    linear-gradient(90deg,rgba(244,250,255,.93) 0%,rgba(244,250,255,.82) 34%,rgba(244,250,255,.30) 67%,rgba(244,250,255,.08) 100%),
+    var(--hero-photo) center center / cover no-repeat!important;
+}
+.hero.has-custom-background:before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.50) 0%,rgba(255,255,255,.32) 36%,rgba(255,255,255,.04) 70%,transparent 100%)!important;
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+.hero.has-custom-background .hero-copy{
+  padding:34px 40px 38px 0;
+  max-width:760px;
+  text-shadow:0 1px 14px rgba(255,255,255,.32);
+}
+.hero.has-custom-background h1{color:#31516b!important}
+.hero.has-custom-background h1 em{color:#4e91ba!important}
+.hero.has-custom-background .hero-desc{color:#496b83!important}
+@media(max-width:760px){
+  .hero.has-custom-background{
+    background:
+      linear-gradient(180deg,rgba(244,250,255,.86) 0%,rgba(244,250,255,.72) 48%,rgba(244,250,255,.24) 100%),
+      var(--hero-photo) center center / cover no-repeat!important;
+  }
+  .hero.has-custom-background .hero-copy{padding:24px 0;max-width:100%}
+}
