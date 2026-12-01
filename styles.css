@@ -781,3 +781,12 @@ body::after{opacity:.65!important;background-image:
 .prompt-input::placeholder{color:#9aabb7}
 .prompt-actions{display:flex;align-items:center;gap:14px}
 .prompt-save-note{color:#8a9eac;font:10px var(--sans)}
+
+/* Tighten the welcome panel and move the main profile upward */
+.intro .intro-small{display:none!important}
+.intro.section-wrap{padding-top:42px!important;padding-bottom:28px!important}
+.main-character-section .section-wrap{padding-top:48px!important}
+@media(max-width:760px){
+  .intro.section-wrap{padding-top:30px!important;padding-bottom:22px!important}
+  .main-character-section .section-wrap{padding-top:34px!important}
+}
