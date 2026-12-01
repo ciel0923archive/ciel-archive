@@ -6,7 +6,7 @@
   <title>MY OFFICIAL — NOCTURNE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=official-page-20261201">
+  <link rel="stylesheet" href="styles.css?v=official-prompt-copy-20261202">
   <style>
     .official-page{min-height:calc(100vh - 78px);padding:100px 24px 130px;background:linear-gradient(180deg,#d9effb 0%,#edf7fd 55%,#fff 100%)}
     .official-page-inner{max-width:980px;margin:0 auto}
@@ -27,6 +27,10 @@
     .official-profile-copy h2{font:500 clamp(34px,5vw,52px)/1.1 var(--serif);color:#35566f;margin:12px 0 22px}
     .official-description{font-size:13px;line-height:2.1;color:#718da2;white-space:pre-line}
     .official-empty{color:#8aa3b5;font-size:12px}
+    .official-copy-prompt{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;padding:11px 17px;border:1px solid #9bcce9;background:rgba(230,245,253,.72);color:#548fb5;font:500 9px "DM Sans",sans-serif;letter-spacing:.16em;cursor:pointer;transition:background .2s,color .2s}
+    .official-copy-prompt:hover{background:#d9effb;color:#35566f}
+    .official-copy-prompt:disabled{opacity:.5;cursor:default}
+    .official-copy-status{display:inline-block;margin-left:10px;color:#7d9db2;font-size:10px;letter-spacing:.04em}
     .official-back{display:inline-flex;align-items:center;gap:12px;margin-top:42px;padding-bottom:10px;border-bottom:1px solid #9bcce9;color:#548fb5;font-size:9px;letter-spacing:.18em}
     @media(max-width:650px){.official-page{padding:70px 18px 90px}.official-page-heading{margin-bottom:35px}.official-cover{height:210px}.official-profile-body{display:block;padding:0 22px 30px}.official-avatar{width:145px;height:185px;margin-top:-48px;border-width:5px}.official-profile-copy{padding-top:20px}.official-profile-copy h2{font-size:36px}.official-description{font-size:12px}}
   </style>
@@ -52,7 +56,19 @@
       const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'';
       const description=item.description?esc(item.description).split(String.fromCharCode(10)).join('<br>'):'<span class="official-empty">관리자 페이지에서 정실 캐릭터의 소개를 입력해 주세요.</span>';
       const detail=item.detail?'<div class="official-description" style="margin-top:22px">'+esc(item.detail).split(String.fromCharCode(10)).join('<br>')+'</div>':'';
-      document.querySelector('#officialPageContent').innerHTML='<article class="official-profile"><div class="official-cover">'+banner+'<span>MY ONE AND ONLY</span></div><div class="official-profile-body">'+portrait+'<div class="official-profile-copy"><p class="feature-label">'+esc(item.label||'MY OFFICIAL')+'</p><h2>'+esc(item.name||'My Official')+'</h2><div class="official-description">'+description+'</div>'+detail+'</div></div></article>';
+      const copyButton=item.detail?'<button class="official-copy-prompt" type="button">COPY PROMPT ↗</button><span class="official-copy-status" aria-live="polite"></span>':'';
+      document.querySelector('#officialPageContent').innerHTML='<article class="official-profile"><div class="official-cover">'+banner+'<span>MY ONE AND ONLY</span></div><div class="official-profile-body">'+portrait+'<div class="official-profile-copy"><p class="feature-label">'+esc(item.label||'MY OFFICIAL')+'</p><h2>'+esc(item.name||'My Official')+'</h2><div class="official-description">'+description+'</div>'+detail+copyButton+'</div></div></article>';
+      const copyPromptButton=document.querySelector('.official-copy-prompt');
+      if(copyPromptButton) copyPromptButton.addEventListener('click',async()=>{
+        const status=document.querySelector('.official-copy-status');
+        try{
+          await navigator.clipboard.writeText(item.detail||'');
+          status.textContent='복사 완료';
+        }catch(error){
+          const field=document.createElement('textarea');field.value=item.detail||'';field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+          const copied=document.execCommand('copy');field.remove();status.textContent=copied?'복사 완료':'복사에 실패했어요';
+        }
+      });
     }).catch(()=>{document.querySelector('#officialPageContent').innerHTML='<p class="official-empty">정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
   </script>
 </body></html>
