@@ -56,6 +56,12 @@
     .official-gallery-item:hover img{transform:scale(1.025)}
 
     @media(max-width:650px){.official-gallery{gap:18px;margin-top:24px;padding:0 18px 30px}.official-gallery-row{gap:12px}.official-gallery-row.portraits{grid-template-columns:repeat(2,minmax(0,1fr))}.official-gallery-row.landscapes{grid-template-columns:1fr}.official-gallery-row.landscapes .official-gallery-item{aspect-ratio:4/3}.official-page{padding:70px 18px 90px}.official-page-heading{margin-bottom:35px}.official-cover{height:210px}.official-profile-body{display:block;padding:0 22px 30px}.official-avatar{width:145px;height:185px;margin-top:-48px;border-width:5px}.official-profile-copy{padding-top:20px}.official-profile-copy h2{font-size:36px}.official-description{font-size:12px}}
+
+    /* OFFICIAL GALLERY — slightly larger images, preserve column counts */
+    .official-gallery{padding-left:26px!important;padding-right:26px!important}
+    @media(max-width:650px){
+      .official-gallery{padding-left:14px!important;padding-right:14px!important}
+    }
   </style>
 </head>
 <body>
