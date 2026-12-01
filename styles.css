@@ -2208,3 +2208,61 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
  .collab-slide{min-height:100%!important}
  .collab-arrow{width:27px;height:27px;font-size:21px}
 }
+
+
+/* COLLABORATIONS — tall domino-style portrait cards */
+.collaborations-list{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:22px!important;
+}
+.collab-card{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,rgba(245,251,255,.96),rgba(218,237,249,.96))!important;
+}
+.collab-image-wrap{
+  position:relative!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:3/4!important;
+  flex:0 0 auto!important;
+  overflow:hidden!important;
+}
+.collab-carousel{position:absolute!important;inset:0!important}
+.collab-slide{height:100%!important;min-height:100%!important}
+.collab-copy{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  min-width:0!important;
+  padding:20px!important;
+}
+.collab-copy h3{font-size:25px!important;line-height:1.2!important}
+.collab-copy>p:not(.feature-label){line-height:1.8!important}
+.collab-links{margin-top:auto!important;padding-top:18px!important;gap:8px 10px!important}
+@media(max-width:760px){
+  .collaborations-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:14px!important;
+  }
+  .collab-card{border-radius:11px!important}
+  .collab-image-wrap{aspect-ratio:3/4!important}
+  .collab-copy{padding:13px!important}
+  .collab-copy h3{font-size:19px!important}
+  .collab-copy>p:not(.feature-label){font-size:10px!important;line-height:1.65!important}
+  .collab-links{flex-direction:column!important;align-items:flex-start!important;padding-top:12px!important}
+  .collab-links .detail-button{font-size:9px!important;padding:8px 9px!important}
+}
+@media(max-width:380px){
+  .collaborations-list{gap:10px!important}
+  .collab-copy{padding:10px!important}
+  .collab-copy h3{font-size:17px!important}
+}
