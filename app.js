@@ -27,8 +27,8 @@ function openDetail(item, heading) {
 }
 function renderMain(item = {}) {
   const root = $('#mainCharacterContent');
-  const savedPrompt = localStorage.getItem('nocturne-main-character-prompt');
-  const initialPrompt = savedPrompt !== null ? savedPrompt : (item.detail || '');
+  const prompt = (item.detail || '').trim();
+  const description = (item.description || '').trim();
   root.innerHTML = '<article class="main-feature">' +
     '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
       '<span class="feature-index">NO. 01</span><span class="feature-watermark">MAIN CHARACTER</span></div>' +
@@ -36,35 +36,39 @@ function renderMain(item = {}) {
       '<div class="main-portrait-wrap">' + (imageHTML(item.profile_image, item.name, 'main-portrait') || '<div class="image-placeholder">YOUR<br>CHARACTER</div>') + '</div>' +
       '<div class="main-feature-copy"><p class="feature-label">' + escapeHTML(item.label || 'THE MAIN CHARACTER') + '</p>' +
       '<h3>' + escapeHTML(item.name || 'Main Character') + '</h3>' +
-      '<p class="feature-description">' + escapeHTML(item.description || '관리자 페이지에서 메인 캐릭터를 소개해 주세요.') + '</p>' +
-      '<div class="prompt-disclosure"><button class="detail-button prompt-toggle" id="mainPromptToggle" type="button" aria-expanded="false">프롬프트 펼치기 ＋</button>' +
-      '<div class="prompt-content" id="mainPromptContent" hidden><label class="prompt-field-label" for="mainPromptInput">MAIN CHARACTER PROMPT</label>' +
-      '<textarea class="prompt-input" id="mainPromptInput" placeholder="메인 캐릭터 프롬프트를 여기에 입력하세요.\n입력한 내용은 이 브라우저에 자동 저장됩니다.">' + escapeHTML(initialPrompt) + '</textarea>' +
-      '<div class="prompt-actions"><button class="prompt-copy-button" id="mainPromptCopy" type="button">프롬프트 복사</button><span class="prompt-save-note" id="mainPromptSaveNote">자동 저장</span></div></div></div>' +
+      '<section class="character-description-panel"><div class="profile-panel-heading"><span class="profile-panel-icon">✦</span><div><span class="profile-panel-en">CHARACTER PROFILE</span><h4>캐릭터 설명</h4></div></div>' +
+      '<div class="character-description-text">' + (description ? escapeHTML(description) : '<span class="profile-empty">관리자 페이지에서 캐릭터 설명을 입력해 주세요.</span>') + '</div></section>' +
+      '<section class="prompt-disclosure"><button class="detail-button prompt-toggle" id="mainPromptToggle" type="button" aria-expanded="false"><span>✧</span> 프롬프트 보기 <b>＋</b></button>' +
+      '<div class="prompt-content" id="mainPromptContent" hidden><div class="profile-panel-heading"><span class="profile-panel-icon">⌘</span><div><span class="profile-panel-en">COPY-READY TEXT</span><h4>캐릭터 프롬프트</h4></div></div>' +
+      '<div class="prompt-display" id="mainPromptText">' + (prompt ? escapeHTML(prompt) : '<span class="profile-empty">관리자 페이지에서 캐릭터 프롬프트를 입력해 주세요.</span>') + '</div>' +
+      '<div class="prompt-actions"><button class="prompt-copy-button" id="mainPromptCopy" type="button" ' + (prompt ? '' : 'disabled') + '><span>▣</span> 프롬프트 복사</button><span class="prompt-copy-note" id="mainPromptCopyNote">클릭하면 전체 프롬프트가 복사됩니다.</span></div></div></section>' +
       '</div></div></article>';
   const promptToggle = $('#mainPromptToggle');
   const promptContent = $('#mainPromptContent');
   promptToggle?.addEventListener('click', () => {
     const expanded = promptToggle.getAttribute('aria-expanded') === 'true';
     promptToggle.setAttribute('aria-expanded', String(!expanded));
-    promptToggle.textContent = expanded ? '프롬프트 펼치기 ＋' : '프롬프트 접기 −';
+    promptToggle.querySelector('b').textContent = expanded ? '＋' : '−';
+    promptToggle.innerHTML = '<span>✧</span> 프롬프트 ' + (expanded ? '보기' : '접기') + ' <b>' + (expanded ? '＋' : '−') + '</b>';
     promptContent.hidden = expanded;
   });
-  const promptInput = $('#mainPromptInput');
-  promptInput?.addEventListener('input', () => {
-    localStorage.setItem('nocturne-main-character-prompt', promptInput.value);
-    $('#mainPromptSaveNote').textContent = '저장됨';
-  });
   $('#mainPromptCopy')?.addEventListener('click', async () => {
-    const textToCopy = promptInput?.value || '';
+    if (!prompt) return;
+    const button = $('#mainPromptCopy');
     try {
-      await navigator.clipboard.writeText(textToCopy);
+      await navigator.clipboard.writeText(prompt);
     } catch (error) {
-      promptInput?.focus();
-      promptInput?.select();
+      const helper = document.createElement('textarea');
+      helper.value = prompt;
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
       document.execCommand('copy');
+      helper.remove();
     }
-    $('#mainPromptCopy').textContent = '복사 완료 ✓';
+    button.innerHTML = '<span>✓</span> 복사 완료';
+    $('#mainPromptCopyNote').textContent = '프롬프트 전체를 복사했어요.';
   });
 }
 function renderOfficial(item = {}) {
