@@ -3494,3 +3494,29 @@ header.topbar:not(.official-header)>.menu-toggle{display:none!important}
     aspect-ratio:3 / 2!important;
   }
 }
+
+
+/* MAIN PROFILE — Luv3r platform link below prompt toggle */
+.main-luv3r-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  margin-top:14px!important;
+  padding:10px 16px!important;
+  border:1px solid rgba(190,133,169,.42)!important;
+  border-radius:999px!important;
+  background:rgba(255,242,249,.72)!important;
+  color:#a76588!important;
+  font:500 11px/1.2 var(--sans)!important;
+  letter-spacing:.12em!important;
+  text-decoration:none!important;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+.main-luv3r-link:hover{
+  background:#fff0f7!important;
+  border-color:rgba(190,133,169,.75)!important;
+  transform:translateY(-2px)!important;
+}
+.main-luv3r-icon{font-size:15px!important;line-height:1!important}
+.main-luv3r-arrow{font-size:12px!important;opacity:.72!important}
