@@ -899,3 +899,13 @@ body::after{opacity:.65!important;background-image:
    width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:640 / 382!important;
  }
 }
+
+
+/* Remove the welcome block below the hero and tighten the main section spacing */
+.intro.section-wrap{display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important}
+.main-character-section .section-wrap{padding-top:26px!important;padding-bottom:76px!important}
+.main-character-section .section-head{margin-bottom:22px!important}
+@media(max-width:760px){
+ .main-character-section .section-wrap{padding:22px 18px 54px!important}
+ .main-character-section .section-head{margin-bottom:18px!important}
+}
