@@ -4,33 +4,59 @@ backend:
   branch: main
 
 media_folder: "assets/uploads"
-public_folder: "/assets/uploads"
+public_folder: "/ciel-archive/assets/uploads"
 
 locale: "ko"
 
 collections:
-  - name: "characters"
-    label: "캐릭터"
+  - name: "archive"
+    label: "아카이브 관리"
     files:
-      - name: "character_list"
-        label: "캐릭터 목록"
-        file: "data/characters.json"
+      - name: "archive_content"
+        label: "메인 · 정실 · 최애 · 합작"
+        file: "data/archive.json"
         format: "json"
         fields:
-          - label: "캐릭터"
-            name: "characters"
+          - label: "메인 캐릭터"
+            name: "main_character"
+            widget: "object"
+            fields:
+              - { label: "이름", name: "name", widget: "string", required: false }
+              - { label: "표시 문구", name: "label", widget: "string", required: false, default: "THE MAIN CHARACTER" }
+              - { label: "짧은 소개", name: "description", widget: "text", required: false }
+              - { label: "상세 설정", name: "detail", widget: "markdown", required: false }
+              - { label: "프로필 이미지 (세로)", name: "profile_image", widget: "image", required: false }
+              - { label: "가로 배너 이미지", name: "banner_image", widget: "image", required: false }
+          - label: "정실 캐릭터"
+            name: "official_character"
+            widget: "object"
+            fields:
+              - { label: "이름", name: "name", widget: "string", required: false }
+              - { label: "표시 문구", name: "label", widget: "string", required: false, default: "MY OFFICIAL" }
+              - { label: "짧은 소개", name: "description", widget: "text", required: false }
+              - { label: "상세 설정", name: "detail", widget: "markdown", required: false }
+              - { label: "프로필 이미지 (세로)", name: "profile_image", widget: "image", required: false }
+              - { label: "가로 배너 이미지", name: "banner_image", widget: "image", required: false }
+          - label: "최애 캐릭터"
+            name: "favorites"
             widget: "list"
-            summary: "{{fields.name}} — {{fields.label}}"
+            min: 0
+            max: 2
+            summary: "{{fields.name}}"
             fields:
               - { label: "이름", name: "name", widget: "string" }
-              - label: "분류"
-                name: "category"
-                widget: "select"
-                options:
-                  - { label: "현대", value: "modern" }
-                  - { label: "판타지", value: "fantasy" }
-                  - { label: "기타", value: "other" }
-              - { label: "표시 문구", name: "label", widget: "string" }
-              - { label: "짧은 소개", name: "description", widget: "text" }
-              - { label: "상세 설정", name: "detail", widget: "markdown" }
-              - { label: "프로필 이미지", name: "image", widget: "image", required: false }
+              - { label: "표시 문구", name: "label", widget: "string", required: false }
+              - { label: "짧은 소개", name: "description", widget: "text", required: false }
+              - { label: "상세 설정", name: "detail", widget: "markdown", required: false }
+              - { label: "프로필 이미지", name: "profile_image", widget: "image", required: false }
+          - label: "합작 참여 목록"
+            name: "collaborations"
+            widget: "list"
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "합작 이름", name: "title", widget: "string" }
+              - { label: "참여 날짜 / 분류", name: "date", widget: "string", required: false }
+              - { label: "소개", name: "description", widget: "text", required: false }
+              - { label: "가로 이미지", name: "banner_image", widget: "image", required: false }
+              - { label: "합작 링크", name: "link", widget: "string", required: false }
