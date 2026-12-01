@@ -118,9 +118,14 @@ function renderCollaborations(items = []) {
   root.innerHTML = items.length ? items.map((item, index) =>
     '<article class="collab-card">' +
       '<div class="collab-image-wrap">' +
-        '<div class="collab-image-grid">' +
-          (imageHTML(item.banner_image || item.image, item.title, 'collab-image') || '<div class="image-placeholder">COLLABORATION 01</div>') +
-          (imageHTML(item.second_image, item.title, 'collab-image') || '<div class="image-placeholder">COLLABORATION 02</div>') +
+        '<div class="collab-carousel" aria-label="합작 이미지 슬라이드">' +
+          '<div class="collab-track">' +
+            '<div class="collab-slide">' + (imageHTML(item.banner_image || item.image, item.title, 'collab-image') || '<div class="image-placeholder">COLLABORATION 01</div>') + '</div>' +
+            '<div class="collab-slide">' + (imageHTML(item.second_image, item.title, 'collab-image') || '<div class="image-placeholder">COLLABORATION 02</div>') + '</div>' +
+          '</div>' +
+          '<button class="collab-arrow collab-prev" type="button" aria-label="이전 이미지">‹</button>' +
+          '<button class="collab-arrow collab-next" type="button" aria-label="다음 이미지">›</button>' +
+          '<div class="collab-dots"><button class="collab-dot is-active" type="button" aria-label="첫 번째 이미지"></button><button class="collab-dot" type="button" aria-label="두 번째 이미지"></button></div>' +
         '</div><span class="collab-number">0' + (index + 1) + '</span></div>' +
       '<div class="collab-copy"><p class="feature-label">' + escapeHTML(item.date || 'COLLABORATION') + '</p><h3>' + escapeHTML(item.title || 'Untitled Collaboration') + '</h3>' +
       '<p>' + escapeHTML(item.description || '') + '</p>' +
@@ -129,6 +134,26 @@ function renderCollaborations(items = []) {
         (item.second_link ? '<a class="detail-button link-button" href="' + escapeHTML(item.second_link) + '" target="_blank" rel="noopener noreferrer">VIEW PROJECT 02 ↗</a>' : '') +
       '</div></div></article>'
   ).join('') : '<p class="empty-note">함께한 합작이 생기면 관리자 페이지에서 목록을 추가해 주세요.</p>';
+
+  root.querySelectorAll('.collab-carousel').forEach(carousel => {
+    const track = carousel.querySelector('.collab-track');
+    const slides = [...carousel.querySelectorAll('.collab-slide')];
+    const dots = [...carousel.querySelectorAll('.collab-dot')];
+    const moveTo = index => track.scrollTo({ left: slides[index].offsetLeft, behavior: 'smooth' });
+    carousel.querySelector('.collab-prev').addEventListener('click', () => moveTo(track.scrollLeft > slides[0].offsetLeft + 10 ? 0 : 1));
+    carousel.querySelector('.collab-next').addEventListener('click', () => moveTo(track.scrollLeft < slides[1].offsetLeft - 10 ? 1 : 0));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => moveTo(index)));
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const active = track.scrollLeft >= slides[1].offsetLeft - track.clientWidth * .35 ? 1 : 0;
+        dots.forEach((dot, index) => dot.classList.toggle('is-active', index === active));
+        ticking = false;
+      });
+    }, { passive: true });
+  });
 }
 $('#dialogClose')?.addEventListener('click', () => $('#characterDialog').close());
 $('.dialog-close').addEventListener('click', () => $('#characterDialog').close());
