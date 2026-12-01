@@ -1912,3 +1912,154 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
 }
 .main-character-section .section-kicker{color:#315f8b!important}
 .main-character-section .section-head h2{color:#173d63!important}
+
+
+/* MOBILE REDESIGN — dedicated narrow-screen layout */
+@media (max-width:760px){
+  html{scroll-padding-top:68px}
+  body{overflow-x:hidden}
+  .topbar{
+    height:64px!important;
+    padding:0 18px!important;
+    gap:12px!important;
+  }
+  .topbar .brand{font-size:12px!important;letter-spacing:.18em!important}
+  .topbar .nav{
+    top:64px!important;
+    left:12px!important;right:12px!important;
+    padding:18px!important;
+    border:1px solid rgba(35,91,145,.22)!important;
+    border-radius:14px!important;
+    gap:18px!important;
+  }
+  .topbar .nav a{font-size:10px!important}
+  .topbar .top-note{display:none!important}
+  .hero,.hero.has-custom-background{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    padding:28px 20px 0!important;
+    overflow:hidden!important;
+    background-color:#dceefa!important;
+    background-image:
+      linear-gradient(180deg,rgba(8,27,46,.58) 0%,rgba(8,27,46,.28) 42%,rgba(8,27,46,0) 75%),
+      var(--hero-photo)!important;
+    background-size:100% 100%,100% auto!important;
+    background-position:center,center bottom!important;
+    background-repeat:no-repeat!important;
+    padding-bottom:58vw!important;
+  }
+  .hero-copy{
+    width:100%!important;max-width:100%!important;
+    margin:0!important;padding:12px 0 18px!important;
+    text-align:left!important;
+  }
+  .hero-copy:before{display:none!important}
+  .hero-copy .eyebrow{font-size:8px!important;letter-spacing:.14em!important}
+  .hero-copy h1{
+    max-width:100%!important;
+    margin:22px 0 16px!important;
+    font-size:clamp(35px,10vw,48px)!important;
+    line-height:1.02!important;
+    letter-spacing:-.045em!important;
+    overflow-wrap:anywhere;
+  }
+  .hero-copy .hero-desc{
+    max-width:290px!important;
+    margin:0 0 22px!important;
+    font-size:11px!important;line-height:1.8!important;
+  }
+  .hero-copy .text-link{font-size:9px!important;gap:16px!important;padding-bottom:9px!important}
+  .section-wrap{padding:76px 19px!important}
+  .section-head{
+    display:flex!important;flex-direction:column!important;
+    align-items:flex-start!important;gap:10px!important;
+    margin-bottom:25px!important;text-align:left!important;
+  }
+  .section-head>div{width:100%!important;text-align:left!important}
+  .section-head h2{font-size:clamp(42px,12vw,56px)!important;margin-top:10px!important}
+  .section-head>p{font-size:10px!important;line-height:1.7!important}
+  .section-head:after{width:135px!important}
+  .main-character-section .section-wrap{padding-top:62px!important;padding-bottom:76px!important}
+  .main-feature{
+    border-radius:14px!important;
+    overflow:hidden!important;
+    box-shadow:0 14px 34px rgba(25,65,105,.13)!important;
+  }
+  .main-feature:before{display:none!important}
+  .main-feature:after{right:18px!important;top:15px!important;font-size:18px!important}
+  .main-feature-banner{
+    height:clamp(135px,42vw,190px)!important;
+  }
+  .feature-banner-image{object-fit:cover!important;object-position:center!important}
+  .main-feature-body{
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;gap:22px!important;
+    padding:24px 18px 25px!important;
+  }
+  .main-feature .main-portrait-wrap{
+    width:min(100%,250px)!important;
+    max-width:250px!important;
+    height:auto!important;
+    aspect-ratio:3/4!important;
+    margin:0 auto!important;
+    border:4px solid #fff!important;
+    outline:1px solid rgba(35,91,145,.5)!important;
+    box-shadow:0 10px 25px rgba(25,65,105,.14)!important;
+  }
+  .main-feature .main-portrait{object-fit:contain!important}
+  .main-feature-copy{width:100%!important;min-width:0!important}
+  .main-feature-copy h3{font-size:36px!important;line-height:1.05!important}
+  .profile-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .profile-facts>div{min-width:0!important;padding:12px!important}
+  .profile-facts dd{font-size:13px!important;overflow-wrap:anywhere}
+  .character-description-panel{padding:15px!important}
+  .favorites-section .section-wrap{padding-top:72px!important;padding-bottom:76px!important}
+  .favorites-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+  .favorites-grid .favorite-card{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    border-radius:13px!important;overflow:hidden!important;
+    min-height:0!important;
+  }
+  .favorites-grid .favorite-card:before{display:none!important}
+  .favorites-grid .favorite-card:after{right:16px!important;top:13px!important}
+  .favorites-grid .favorite-image-wrap{
+    width:100%!important;min-height:0!important;
+    height:auto!important;aspect-ratio:3/4!important;
+    background:linear-gradient(145deg,#eaf5fc,#c5e2f4)!important;
+  }
+  .favorites-grid .favorite-image{
+    position:absolute!important;inset:0!important;
+    width:100%!important;height:100%!important;
+    object-fit:contain!important;object-position:center!important;
+  }
+  .favorites-grid .favorite-copy{padding:20px!important}
+  .favorites-grid .favorite-copy h3{font-size:25px!important}
+  .favorite-facts{gap:0!important}
+  .collaborations-section{padding-top:72px!important;padding-bottom:80px!important}
+  .collaborations-list{gap:14px!important}
+  .collab-card{
+    grid-template-columns:minmax(0,1fr)!important;
+    min-height:0!important;border-radius:12px!important;overflow:hidden!important;
+  }
+  .collab-image-wrap{min-height:0!important;height:190px!important}
+  .collab-copy{padding:19px!important}
+  .collab-copy h3{font-size:25px!important}
+  footer{
+    display:flex!important;flex-wrap:wrap!important;
+    justify-content:center!important;gap:10px 18px!important;
+    padding:25px 18px!important;text-align:center!important;
+  }
+  footer>span{font-size:8px!important}
+  dialog{width:calc(100% - 24px)!important;max-width:none!important;padding:24px 18px!important}
+}
+@media(max-width:380px){
+  .hero{padding-left:16px!important;padding-right:16px!important}
+  .section-wrap{padding-left:15px!important;padding-right:15px!important}
+  .profile-facts{grid-template-columns:minmax(0,1fr)!important}
+  .main-feature-body{padding-left:14px!important;padding-right:14px!important}
+}
