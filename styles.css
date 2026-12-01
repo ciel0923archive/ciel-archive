@@ -544,3 +544,8 @@ body::after{opacity:.65!important;background-image:
 .hero.has-custom-background:after{content:"";position:absolute;inset:0 50% 0 0;pointer-events:none;background:linear-gradient(90deg,rgba(244,250,255,.92) 0%,rgba(244,250,255,.78) 65%,rgba(244,250,255,.25) 100%)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .hero.has-custom-background .hero-copy,.hero.has-custom-background .hero-bottom{position:relative;z-index:2}
 @media(max-width:760px){.hero.has-custom-background:after{inset:0 0 48% 0;background:linear-gradient(180deg,rgba(244,250,255,.92),rgba(244,250,255,.55))!important}}
+
+
+/* HERO IMAGE QUALITY: reduce enlargement by lowering hero height */
+.hero.has-custom-background{height:560px!important;min-height:560px!important;max-height:560px!important;background-position:center center!important;background-size:cover!important}
+@media(max-width:760px){.hero.has-custom-background{height:480px!important;min-height:480px!important;max-height:480px!important}}
