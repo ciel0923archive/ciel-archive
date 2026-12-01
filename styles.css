@@ -759,3 +759,24 @@ body::after{opacity:.65!important;background-image:
 .hero-copy .text-link{
   text-shadow:none!important;
 }
+
+
+/* Align hero copy to the left */
+.hero,.hero.has-custom-background{
+  justify-content:flex-start!important;
+}
+.hero-copy{
+  width:auto!important;
+  max-width:48%!important;
+  margin:0!important;
+  text-align:left!important;
+}
+.hero-copy .eyebrow,
+.hero-copy h1,
+.hero-copy .hero-desc,
+.hero-copy .text-link{
+  text-align:left!important;
+}
+@media(max-width:760px){
+  .hero-copy{max-width:100%!important}
+}
