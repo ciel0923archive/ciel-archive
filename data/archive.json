@@ -5,11 +5,11 @@
     "background_image": "/ciel-archive/assets/uploads/nocturne_banner.png"
   },
   "main_character": {
-    "name": "",
-    "label": "THE MAIN CHARACTER",
+    "name": "시엘",
+    "label": "Main",
     "description": "",
     "detail": "",
-    "profile_image": "",
+    "profile_image": "/ciel-archive/assets/uploads/profile.png.png",
     "banner_image": ""
   },
   "official_character": {
