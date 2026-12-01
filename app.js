@@ -29,6 +29,20 @@ function renderMain(item = {}) {
   const root = $('#mainCharacterContent');
   const prompt = (item.detail || '').trim();
   const description = (item.description || '').trim();
+  const galleryItems = [
+    { src: item.gallery_portrait_1, kind: 'portrait', alt: '메인 프로필 이미지 1' },
+    { src: item.gallery_portrait_2, kind: 'portrait', alt: '메인 프로필 이미지 2' },
+    { src: item.gallery_portrait_3, kind: 'portrait', alt: '메인 프로필 이미지 3' },
+    { src: item.gallery_landscape_1, kind: 'landscape', alt: '메인 프로필 이미지 4' },
+    { src: item.gallery_landscape_2, kind: 'landscape', alt: '메인 프로필 이미지 5' }
+  ].filter(image => image.src);
+  const galleryHTML = galleryItems.length
+    ? '<section class="main-character-gallery"><div class="main-gallery-top"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div>' +
+      (galleryItems.length > 1 ? '<div class="main-gallery-controls"><button type="button" class="main-gallery-prev" aria-label="이전 그림">‹</button><button type="button" class="main-gallery-next" aria-label="다음 그림">›</button></div>' : '') +
+      '</div><div class="main-gallery-viewport"><div class="main-gallery-track">' +
+      galleryItems.map(image => '<figure class="main-gallery-item ' + image.kind + '">' + imageHTML(image.src, image.alt, 'main-gallery-image') + '</figure>').join('') +
+      '</div></div><p class="main-gallery-hint">← 버튼을 눌러 다른 그림도 감상해 보세요 →</p></section>'
+    : '';
   root.innerHTML = '<article class="main-feature">' +
     '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
       '<span class="feature-index">NO. 01</span><span class="feature-watermark">CIEL</span></div>' +
@@ -52,7 +66,12 @@ function renderMain(item = {}) {
       '<div class="prompt-content" id="mainPromptContent" hidden><div class="profile-panel-heading"><span class="profile-panel-icon">⌘</span><div><span class="profile-panel-en">COPY-READY TEXT</span><h4>캐릭터 프롬프트</h4></div></div>' +
       '<div class="prompt-display" id="mainPromptText">' + (prompt ? escapeHTML(prompt) : '<span class="profile-empty">관리자 페이지에서 캐릭터 프롬프트를 입력해 주세요.</span>') + '</div>' +
       '<div class="prompt-actions"><button class="prompt-copy-button" id="mainPromptCopy" type="button" ' + (prompt ? '' : 'disabled') + '><span>▣</span> 프롬프트 복사</button><span class="prompt-copy-note" id="mainPromptCopyNote">클릭하면 전체 프롬프트가 복사됩니다.</span></div></div></section>' +
-      '</div></div></article>';
+      '</div></div>' + galleryHTML + '</article>';
+  const galleryViewport = $('.main-gallery-viewport');
+  const galleryTrack = $('.main-gallery-track');
+  const galleryStep = () => galleryViewport?.clientWidth || 0;
+  $('.main-gallery-prev')?.addEventListener('click', () => galleryViewport?.scrollBy({ left: -galleryStep(), behavior: 'smooth' }));
+  $('.main-gallery-next')?.addEventListener('click', () => galleryViewport?.scrollBy({ left: galleryStep(), behavior: 'smooth' }));
   const promptToggle = $('#mainPromptToggle');
   const promptContent = $('#mainPromptContent');
   promptToggle?.addEventListener('click', () => {
