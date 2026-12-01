@@ -1,6 +1,6 @@
 backend:
   name: turbo-github
-  turbo_site_id: REPLACE_WITH_YOUR_DECAP_TURBO_SITE_ID
+  turbo_site_id: b285c347-dd21-4074-a2d5-e65eb08c1f84
   branch: main
 
 media_folder: "assets/uploads"
