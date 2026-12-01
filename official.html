@@ -45,7 +45,7 @@
   <script>
     const BASE='/ciel-archive/';
     const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const asset=path=>!path?'':(/^(https?:)?\\/\\//i.test(path)||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+path.replace(/^\\/+/,'')); 
+    const asset=path=>!path?'':(path.startsWith('http')||path.startsWith('//')||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+path.replace(/^\\/+/,'')); 
     fetch(BASE+'data/archive.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
       const item=data.official_character||{};
       const portrait=item.profile_image?'<img class="official-avatar" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.name||'MY OFFICIAL')+'">':'<div class="official-avatar official-avatar-placeholder">MY<br>OFFICIAL</div>';
