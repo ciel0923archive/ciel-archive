@@ -128,7 +128,6 @@ fetch(BASE_PATH + 'data/archive.json')
       heroSection.classList.add('has-custom-background');
     }
     renderMain(data.main_character || {});
-    renderOfficial(data.official_character || {});
     renderFavorites(Array.isArray(data.favorites) ? data.favorites : []);
     renderCollaborations(Array.isArray(data.collaborations) ? data.collaborations : []);
   })
