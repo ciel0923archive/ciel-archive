@@ -994,3 +994,30 @@ body::after{opacity:.65!important;background-image:
     padding:0 24px!important;
   }
 }
+
+
+/* ONLY the horizontal banner inside the MAIN CHARACTER card */
+.main-character-section .main-feature > .main-feature-banner,
+#mainCharacterContent .main-feature-banner{
+  height:220px!important;
+  min-height:220px!important;
+  max-height:220px!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+}
+.main-character-section .main-feature > .main-feature-banner > .feature-banner-image,
+#mainCharacterContent .main-feature-banner > .feature-banner-image{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+@media(max-width:760px){
+ .main-character-section .main-feature > .main-feature-banner,
+ #mainCharacterContent .main-feature-banner{
+   height:160px!important;
+   min-height:160px!important;
+   max-height:160px!important;
+ }
+}
