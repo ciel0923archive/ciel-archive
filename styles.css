@@ -2909,3 +2909,65 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
   margin-right:auto!important;
   background:linear-gradient(90deg,transparent,#245b91,rgba(107,159,204,.8),#245b91,transparent)!important;
 }
+
+/* FINAL COLLABORATION ALIGNMENT — equal outer margins and image-proportioned frames */
+.collaborations-section{
+  position:relative!important;
+  left:auto!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  width:calc(100% - 64px)!important;
+  max-width:1650px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.collaborations-section .collaborations-list{
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:24px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+.collaborations-list .collab-card{
+  min-width:0!important;
+  width:100%!important;
+  height:100%!important;
+}
+.collaborations-list .collab-image-wrap{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:768 / 1280!important;
+  flex:0 0 auto!important;
+  overflow:hidden!important;
+}
+.collaborations-list .collab-carousel,
+.collaborations-list .collab-track,
+.collaborations-list .collab-slide{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+}
+.collaborations-list .collab-slide .collab-image,
+.collaborations-list .collab-image-grid .collab-image{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-width:1050px){
+  .collaborations-section{width:calc(100% - 40px)!important}
+  .collaborations-section .collaborations-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:20px!important;
+  }
+  .collaborations-list .collab-image-wrap{aspect-ratio:768 / 1280!important}
+}
+@media(max-width:560px){
+  .collaborations-section{width:calc(100% - 24px)!important}
+  .collaborations-section .collaborations-list{gap:12px!important}
+}
+
