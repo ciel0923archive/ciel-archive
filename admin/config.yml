@@ -42,6 +42,9 @@ collections:
               - { label: "갤러리 세로 사진 3", name: "gallery_portrait_3", widget: "image", required: false }
               - { label: "갤러리 가로 사진 1", name: "gallery_landscape_1", widget: "image", required: false }
               - { label: "갤러리 가로 사진 2", name: "gallery_landscape_2", widget: "image", required: false }
+              - { label: "추가 갤러리 사진 1", name: "gallery_extra_1", widget: "image", required: false }
+              - { label: "추가 갤러리 사진 2", name: "gallery_extra_2", widget: "image", required: false }
+              - { label: "추가 갤러리 사진 3", name: "gallery_extra_3", widget: "image", required: false }
           - label: "정실 캐릭터"
             name: "official_character"
             widget: "object"
