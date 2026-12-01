@@ -1,38 +1,98 @@
-// Character data is managed from /admin and stored in data/characters.json.
-let characters = [];
-const grid=document.querySelector('#characterGrid');
-const search=document.querySelector('#characterSearch');
-let activeFilter='all';
+// Content is managed in /admin and stored in data/archive.json.
+const BASE_PATH = '/ciel-archive/';
+const $ = (selector) => document.querySelector(selector);
 
-function renderCharacters(){
-  const q=search.value.trim().toLowerCase();
-  const filtered=characters.filter(c=>(activeFilter==='all'||c.category===activeFilter)&&`${c.name} ${c.label} ${c.description}`.toLowerCase().includes(q));
-  grid.innerHTML=filtered.map(c=>{
-    const i=characters.indexOf(c);
-    return `<article class="character-card" data-index="${i}">
-      <div class="character-cover">${c.image?'<img src="'+c.image.replace(/"/g,'&quot;')+'" alt="">':''}<span class="number">0${i+1}</span></div>
-      <div class="character-info"><small>${escapeHTML(c.label)}</small><h3>${escapeHTML(c.name)}</h3><p>${escapeHTML(c.description)}</p></div>
-    </article>`;
-  }).join('')||'<p class="intro-small">검색 결과가 없습니다.</p>';
-  grid.querySelectorAll('.character-card').forEach(card=>card.addEventListener('click',()=>openCharacter(Number(card.dataset.index))));
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
-function escapeHTML(value){
-  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function assetURL(path) {
+  if (!path) return '';
+  const value = String(path).trim();
+  if (/^(https?:)?\/\//i.test(value) || value.startsWith('data:')) return value;
+  if (value.startsWith(BASE_PATH)) return value;
+  return BASE_PATH + value.replace(/^\/+/, '');
 }
-function openCharacter(i){
-  const c=characters[i];
-  document.querySelector('#dialogContent').innerHTML=`<span class="modal-tag">${escapeHTML(c.label)}</span><h2>${escapeHTML(c.name)}</h2>${c.image?`<img src="${escapeHTML(c.image)}" alt="" style="width:100%;max-height:320px;object-fit:cover;margin:12px 0 20px">`:''}<p>${escapeHTML(c.detail).replace(/\n/g,'<br>')}</p>`;
-  document.querySelector('#characterDialog').showModal();
+function imageHTML(path, alt, className) {
+  return path ? '<img class="' + className + '" src="' + escapeHTML(assetURL(path)) + '" alt="' + escapeHTML(alt || '') + '" loading="lazy">' : '';
 }
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelector('.filter.active')?.classList.remove('active');
-  b.classList.add('active');activeFilter=b.dataset.filter;renderCharacters();
-}));
-search.addEventListener('input',renderCharacters);
-document.querySelector('.dialog-close').addEventListener('click',()=>document.querySelector('#characterDialog').close());
-document.querySelector('#characterDialog').addEventListener('click',e=>{if(e.target.id==='characterDialog')e.target.close()});
-document.querySelector('.menu-toggle').addEventListener('click',()=>document.querySelector('.nav').classList.toggle('open'));
-document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav').classList.remove('open')));
-fetch('data/characters.json').then(r=>{if(!r.ok)throw new Error('캐릭터 데이터를 불러오지 못했어요.');return r.json()})
-.then(data=>{characters=Array.isArray(data.characters)?data.characters:[];renderCharacters()})
-.catch(err=>{console.error(err);grid.innerHTML='<p class="intro-small">캐릭터 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
+function openDetail(item, heading) {
+  $('#dialogContent').innerHTML =
+    '<span class="modal-tag">' + escapeHTML(heading || item.label || '') + '</span>' +
+    '<h2>' + escapeHTML(item.name || item.title || '') + '</h2>' +
+    imageHTML(item.profile_image || item.image, item.name || item.title, 'detail-image') +
+    (item.banner_image ? imageHTML(item.banner_image, '', 'detail-banner') : '') +
+    '<div class="detail-copy">' + escapeHTML(item.detail || item.description || '').replace(/\n/g, '<br>') + '</div>' +
+    (item.link ? '<p><a class="text-link" href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener">VIEW PROJECT ↗</a></p>' : '');
+  $('#characterDialog').showModal();
+}
+function renderMain(item = {}) {
+  const root = $('#mainCharacterContent');
+  root.innerHTML = '<article class="main-feature">' +
+    '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
+      '<span class="feature-index">NO. 01</span><span class="feature-watermark">MAIN CHARACTER</span></div>' +
+    '<div class="main-feature-body">' +
+      '<div class="main-portrait-wrap">' + (imageHTML(item.profile_image, item.name, 'main-portrait') || '<div class="image-placeholder">YOUR<br>CHARACTER</div>') + '</div>' +
+      '<div class="main-feature-copy"><p class="feature-label">' + escapeHTML(item.label || 'THE MAIN CHARACTER') + '</p>' +
+      '<h3>' + escapeHTML(item.name || 'Main Character') + '</h3>' +
+      '<p class="feature-description">' + escapeHTML(item.description || '관리자 페이지에서 메인 캐릭터를 소개해 주세요.') + '</p>' +
+      (item.detail ? '<button class="detail-button" id="mainDetailButton">READ PROFILE ↗</button>' : '') +
+      '</div></div></article>';
+  $('#mainDetailButton')?.addEventListener('click', () => openDetail(item, 'MAIN CHARACTER'));
+}
+function renderOfficial(item = {}) {
+  const root = $('#officialContent');
+  root.innerHTML = '<article class="official-card">' +
+    '<div class="official-banner">' + imageHTML(item.banner_image, '', 'official-banner-image') + '<span>MY ONE AND ONLY</span></div>' +
+    '<div class="official-body">' + (imageHTML(item.profile_image, item.name, 'official-portrait') || '<div class="image-placeholder official-placeholder">MY<br>OFFICIAL</div>') +
+    '<div class="official-copy"><p class="feature-label">' + escapeHTML(item.label || 'MY OFFICIAL') + '</p><h3>' + escapeHTML(item.name || 'My Official') + '</h3>' +
+    '<p>' + escapeHTML(item.description || '관리자 페이지에서 정실 캐릭터를 소개해 주세요.') + '</p>' +
+    (item.detail ? '<button class="detail-button" id="officialDetailButton">MORE ABOUT ↗</button>' : '') +
+    '</div></div></article>';
+  $('#officialDetailButton')?.addEventListener('click', () => openDetail(item, 'MY OFFICIAL'));
+}
+function renderFavorites(items = []) {
+  const root = $('#favoritesContent');
+  root.innerHTML = items.length ? items.map((item, index) =>
+    '<article class="favorite-card" data-favorite="' + index + '">' +
+      '<div class="favorite-image-wrap">' + (imageHTML(item.profile_image || item.image, item.name, 'favorite-image') || '<div class="image-placeholder">FAVORITE</div>') +
+      '<span class="favorite-number">0' + (index + 1) + '</span></div>' +
+      '<div class="favorite-copy"><p class="feature-label">' + escapeHTML(item.label || 'MY FAVORITE') + '</p><h3>' + escapeHTML(item.name || 'Favorite Character') + '</h3>' +
+      '<p>' + escapeHTML(item.description || '') + '</p>' +
+      (item.detail ? '<button class="detail-button">READ MORE ↗</button>' : '') + '</div></article>'
+  ).join('') : '<p class="empty-note">관리자 페이지에서 최애 캐릭터 두 명을 등록해 주세요.</p>';
+  root.querySelectorAll('.favorite-card').forEach((card, index) => {
+    card.addEventListener('click', event => {
+      if (event.target.closest('button') || event.target.closest('.favorite-image-wrap')) openDetail(items[index], 'MY FAVORITE');
+    });
+  });
+}
+function renderCollaborations(items = []) {
+  const root = $('#collaborationsContent');
+  root.innerHTML = items.length ? items.map((item, index) =>
+    '<article class="collab-card">' +
+      '<div class="collab-image-wrap">' + (imageHTML(item.banner_image || item.image, item.title, 'collab-image') || '<div class="image-placeholder">COLLABORATION</div>') +
+      '<span class="collab-number">0' + (index + 1) + '</span></div>' +
+      '<div class="collab-copy"><p class="feature-label">' + escapeHTML(item.date || 'COLLABORATION') + '</p><h3>' + escapeHTML(item.title || 'Untitled Collaboration') + '</h3>' +
+      '<p>' + escapeHTML(item.description || '') + '</p>' +
+      (item.link ? '<a class="detail-button link-button" href="' + escapeHTML(item.link) + '" target="_blank" rel="noopener">VIEW PROJECT ↗</a>' : '') +
+      '</div></article>'
+  ).join('') : '<p class="empty-note">함께한 합작이 생기면 관리자 페이지에서 목록을 추가해 주세요.</p>';
+}
+$('#dialogClose')?.addEventListener('click', () => $('#characterDialog').close());
+$('.dialog-close').addEventListener('click', () => $('#characterDialog').close());
+$('#characterDialog').addEventListener('click', event => { if (event.target.id === 'characterDialog') event.target.close(); });
+$('.menu-toggle').addEventListener('click', () => $('.nav').classList.toggle('open'));
+document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => $('.nav').classList.remove('open')));
+
+fetch(BASE_PATH + 'data/archive.json')
+  .then(response => { if (!response.ok) throw new Error('아카이브 데이터를 불러오지 못했어요.'); return response.json(); })
+  .then(data => {
+    renderMain(data.main_character || {});
+    renderOfficial(data.official_character || {});
+    renderFavorites(Array.isArray(data.favorites) ? data.favorites : []);
+    renderCollaborations(Array.isArray(data.collaborations) ? data.collaborations : []);
+  })
+  .catch(error => {
+    console.error(error);
+    $('#mainCharacterContent').innerHTML = '<p class="empty-note">정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>';
+  });
