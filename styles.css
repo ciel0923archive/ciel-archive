@@ -1145,3 +1145,35 @@ body::after{opacity:.65!important;background-image:
   }
   .topbar .top-note{display:none!important}
 }
+
+
+/* CIEL title: smaller, quieter, and more balanced */
+.main-character-section .section-head h2{
+  font-size:clamp(36px,4.2vw,52px)!important;
+  letter-spacing:.06em!important;
+  line-height:1.08!important;
+}
+.main-feature-banner .feature-watermark{
+  right:28px!important;
+  bottom:18px!important;
+  font-size:clamp(16px,2.4vw,26px)!important;
+  letter-spacing:.24em!important;
+  font-weight:500!important;
+  opacity:.82!important;
+}
+.character-description-panel{
+  position:relative!important;
+  padding:28px 32px!important;
+  border-left:3px solid rgba(112,157,184,.58)!important;
+}
+.profile-panel-en{letter-spacing:.18em!important}
+.character-description-text{
+  font-size:14px!important;
+  line-height:2!important;
+  color:#49677c!important;
+}
+@media(max-width:760px){
+ .main-character-section .section-head h2{font-size:36px!important}
+ .main-feature-banner .feature-watermark{font-size:16px!important;right:16px!important;bottom:13px!important}
+ .character-description-panel{padding:21px!important}
+}
