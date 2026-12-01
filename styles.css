@@ -836,3 +836,21 @@ body::after{opacity:.65!important;background-image:
  .character-description-text{font-size:14px!important}
  .prompt-display{font-size:13px!important;padding:16px!important}
 }
+
+
+/* Main character banner image uses the uploaded 640:382 ratio */
+.main-feature-banner{
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:640 / 382!important;
+}
+.main-feature-banner .feature-banner-image{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+@media(max-width:760px){
+  .main-feature-banner{aspect-ratio:640 / 382!important;min-height:0!important}
+}
