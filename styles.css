@@ -675,3 +675,10 @@ body::after{opacity:.65!important;background-image:
 .hero-art:before,.hero-art:after,.hero-art .moon,.hero-art .constellation,.hero-art .hero-caption{display:none!important;content:none!important}
 .hero-bottom{display:none!important}
 @media(max-width:760px){.hero{background:#edf8ff!important}.hero-copy{width:100%!important;max-width:100%!important}.hero-art{left:0!important;top:52%!important;width:100%!important;height:48%!important}}
+
+
+/* REMOVE THE BACKGROUND IMAGE FROM THE TEXT/LEFT SIDE */
+.hero{background:#edf8ff!important;background-image:none!important}
+.hero-left-photo,.hero-left-photo:before,.hero-left-photo:after{display:none!important;content:none!important;background:none!important}
+.hero:before{display:none!important;content:none!important;background:none!important}
+.hero-copy{background:transparent!important}
