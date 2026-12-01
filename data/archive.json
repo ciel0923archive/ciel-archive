@@ -5,8 +5,6 @@
     "background_image": "/ciel-archive/assets/uploads/숲속-상자에-누운-천사-고양이-소녀.webp"
   },
   "main_character": {
-    "gallery_landscape_1": "/ciel-archive/assets/uploads/nai_20261130_210337_2424403003_1.png",
-    "gallery_landscape_2": "/ciel-archive/assets/uploads/from-pixai-2081499107883085701-2.png",
     "profile_image": "/ciel-archive/assets/uploads/profile.png.png",
     "ai": "PixAi / 노벨Ai / 포토샵 / GPT",
     "banner_image": "/ciel-archive/assets/uploads/from-pixai-2079138967030319658-2.png",
@@ -14,8 +12,6 @@
     "detail": "girl, solo, beautiful young woman, cute feminine appearance, fair skin, delicate face, 1.5::large sparkling sky-blue eyes::, clear aqua-blue irises, long eyelashes, slightly droopy eyes, gentle gaze, rosy cheeks, 1.5::subtle faint smile::, 1.8::long voluminous sky-blue hair reaching below the waist::, soft pastel blue, silky texture, glossy highlights, 1.4::pale icy-blue and whitish-blue inner hair::, 1.5::fluffy sky-blue cat ears::, 1.4::coral-pink inner ears::, 1.5::wispy see-through bangs::, long face-framing sidelocks, masterpiece, best quality, highly detailed anime illustration, delicate lineart, glossy shading",
     "platform": "제타 / 리핀 / 티키타 / 리핀 / 캔비",
     "label": "시엘",
-    "gallery_portrait_1": "/ciel-archive/assets/uploads/hx-9v9jamaaaqyh.png",
-    "gallery_portrait_2": "/ciel-archive/assets/uploads/nai_20261130_210417_2481764624_1.png",
     "description": "소통,교류 좋아해요 편하게 다가와주세요!",
     "age": "성인"
   },
@@ -25,7 +21,11 @@
     "description": "#사랑 #남편 #정실 #짱친",
     "detail": "solo, looking at viewer, short hair, simple background, blue eyes, boy, closed mouth, hair between eyes, blue hair, upper body, male focus, parted bangs, eyelashes, messy hair",
     "profile_image": "/ciel-archive/assets/uploads/media_1795793250.png",
-    "banner_image": "/ciel-archive/assets/uploads/asdsadsasaasda.png"
+    "banner_image": "/ciel-archive/assets/uploads/asdsadsasaasda.png",
+    "gallery_portrait_1": "/ciel-archive/assets/uploads/hx-9v9jamaaaqyh.png",
+    "gallery_portrait_2": "/ciel-archive/assets/uploads/nai_20261130_210417_2481764624_1.png",
+    "gallery_landscape_1": "/ciel-archive/assets/uploads/nai_20261130_210337_2424403003_1.png",
+    "gallery_landscape_2": "/ciel-archive/assets/uploads/from-pixai-2081499107883085701-2.png"
   },
   "favorites": [
     {
