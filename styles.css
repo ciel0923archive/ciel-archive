@@ -978,3 +978,19 @@ body::after{opacity:.65!important;background-image:
    aspect-ratio:unset!important;
  }
 }
+
+
+/* COMPACT TOP HERO BANNER — prevent the banner from taking up 720px */
+.hero,.hero.has-custom-background{
+  height:382px!important;
+  min-height:382px!important;
+  max-height:382px!important;
+}
+@media(max-width:760px){
+  .hero,.hero.has-custom-background{
+    height:280px!important;
+    min-height:280px!important;
+    max-height:280px!important;
+    padding:0 24px!important;
+  }
+}
