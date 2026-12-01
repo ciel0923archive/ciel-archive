@@ -854,3 +854,19 @@ body::after{opacity:.65!important;background-image:
 @media(max-width:760px){
   .main-feature-banner{aspect-ratio:640 / 382!important;min-height:0!important}
 }
+
+
+/* NOCTURNE BANNER — remove every darkening layer */
+.hero,.hero.has-custom-background{
+  background-image:var(--hero-photo)!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+.hero:before,.hero:after,.hero.has-custom-background:before,.hero.has-custom-background:after,
+.hero-left-photo,.hero-left-photo:before,.hero-left-photo:after{
+  display:none!important;content:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.hero-copy,.hero-copy *{filter:none!important;-webkit-filter:none!important}
+.hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-desc,.hero-copy .text-link{
+  text-shadow:none!important;
+}
