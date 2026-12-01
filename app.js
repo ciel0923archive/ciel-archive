@@ -35,9 +35,33 @@ function renderMain(item = {}) {
       '<div class="main-feature-copy"><p class="feature-label">' + escapeHTML(item.label || 'THE MAIN CHARACTER') + '</p>' +
       '<h3>' + escapeHTML(item.name || 'Main Character') + '</h3>' +
       '<p class="feature-description">' + escapeHTML(item.description || '관리자 페이지에서 메인 캐릭터를 소개해 주세요.') + '</p>' +
-      (item.detail ? '<button class="detail-button" id="mainDetailButton">READ PROFILE ↗</button>' : '') +
+      (item.detail ? '<div class="prompt-disclosure"><button class="detail-button prompt-toggle" id="mainPromptToggle" type="button" aria-expanded="false">프롬프트 펼치기 ＋</button><div class="prompt-content" id="mainPromptContent" hidden><div class="prompt-text">' + escapeHTML(item.detail) + '</div><button class="prompt-copy-button" id="mainPromptCopy" type="button">프롬프트 복사</button></div></div>' : '') +
       '</div></div></article>';
-  $('#mainDetailButton')?.addEventListener('click', () => openDetail(item, 'MAIN CHARACTER'));
+  const promptToggle = $('#mainPromptToggle');
+  const promptContent = $('#mainPromptContent');
+  promptToggle?.addEventListener('click', () => {
+    const expanded = promptToggle.getAttribute('aria-expanded') === 'true';
+    promptToggle.setAttribute('aria-expanded', String(!expanded));
+    promptToggle.textContent = expanded ? '프롬프트 펼치기 ＋' : '프롬프트 접기 −';
+    promptContent.hidden = expanded;
+  });
+  $('#mainPromptCopy')?.addEventListener('click', async () => {
+    const textToCopy = item.detail || '';
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      $('#mainPromptCopy').textContent = '복사 완료 ✓';
+    } catch (error) {
+      const area = document.createElement('textarea');
+      area.value = textToCopy;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+      $('#mainPromptCopy').textContent = '복사 완료 ✓';
+    }
+  });
 }
 function renderOfficial(item = {}) {
   const root = $('#officialContent');
