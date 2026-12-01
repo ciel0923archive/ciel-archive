@@ -682,3 +682,17 @@ body::after{opacity:.65!important;background-image:
 .hero-left-photo,.hero-left-photo:before,.hero-left-photo:after{display:none!important;content:none!important;background:none!important}
 .hero:before{display:none!important;content:none!important;background:none!important}
 .hero-copy{background:transparent!important}
+
+
+/* MERGE HERO INTO ONE UNIFIED PANEL (remove the two-column split) */
+.hero{display:flex!important;align-items:center!important;justify-content:center!important;background:#edf8ff!important;background-image:none!important;min-height:600px!important;height:calc(100vh - 78px)!important;max-height:850px!important;padding:0 8vw!important}
+.hero:before,.hero:after{display:none!important;content:none!important;background:none!important}
+.hero-left-photo,.hero-left-photo:before,.hero-left-photo:after{display:none!important;content:none!important;background:none!important}
+.hero-art,.hero-art:before,.hero-art:after,.hero-art .moon,.hero-art .constellation,.hero-art .hero-caption{display:none!important;content:none!important;background:none!important}
+.hero-copy{width:100%!important;max-width:100%!important;margin:0 auto!important;text-align:center!important;z-index:5!important;color:#35546c!important}
+.hero-copy .eyebrow{color:#94b5cc!important}
+.hero-copy h1{color:#35546c!important;text-shadow:none!important}
+.hero-copy .hero-desc{color:#7894a9!important;text-shadow:none!important}
+.hero-copy .text-link{color:#789db7!important;border-color:#9fc5d9!important}
+.hero-bottom{display:none!important}
+@media(max-width:760px){.hero{min-height:500px!important;height:auto!important;padding:100px 24px!important}.hero-copy{width:100%!important}}
