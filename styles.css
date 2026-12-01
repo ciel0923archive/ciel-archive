@@ -2717,3 +2717,41 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
   .collaborations-list .collab-copy h3{font-size:17px!important}
   .collaborations-list .collab-copy>p:not(.feature-label){font-size:11px!important}
 }
+
+
+/* FIX: keep both collaboration slides in a horizontal scrolling track */
+.collaborations-list .collab-carousel{
+  position:absolute!important;
+  inset:0!important;
+  overflow:hidden!important;
+}
+.collaborations-list .collab-track{
+  position:absolute!important;
+  inset:0!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  width:100%!important;
+  height:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scroll-snap-type:x mandatory!important;
+  scroll-behavior:smooth!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-x!important;
+}
+.collaborations-list .collab-track::-webkit-scrollbar{display:none!important}
+.collaborations-list .collab-slide{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:0!important;
+  scroll-snap-align:start!important;
+  scroll-snap-stop:always!important;
+  overflow:hidden!important;
+}
