@@ -70,5 +70,7 @@ collections:
               - { label: "합작 이름", name: "title", widget: "string" }
               - { label: "참여 날짜 / 분류", name: "date", widget: "string", required: false }
               - { label: "소개", name: "description", widget: "text", required: false }
-              - { label: "가로 이미지", name: "banner_image", widget: "image", required: false }
-              - { label: "합작 링크", name: "link", widget: "string", required: false }
+              - { label: "사진 1", name: "banner_image", widget: "image", required: false }
+              - { label: "사진 2", name: "second_image", widget: "image", required: false }
+              - { label: "링크 1", name: "link", widget: "string", required: false, hint: "첫 번째 합작 링크 주소를 입력하세요." }
+              - { label: "링크 2", name: "second_link", widget: "string", required: false, hint: "두 번째 합작 링크 주소를 입력하세요." }
