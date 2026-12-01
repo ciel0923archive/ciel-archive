@@ -2530,3 +2530,51 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
     text-align:center!important;
   }
 }
+
+
+/* FINAL HEADER ALIGNMENT OVERRIDE — force the nav to the true center */
+@media (min-width: 761px) {
+  header.topbar {
+    position: sticky !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    overflow: visible !important;
+  }
+  header.topbar > nav.nav {
+    display: flex !important;
+    position: absolute !important;
+    inset: 50% auto auto 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: max-content !important;
+    max-width: calc(100vw - 420px) !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(20px, 3vw, 42px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 30 !important;
+  }
+  header.topbar > nav.nav > a {
+    display: inline-flex !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+}
+@media (max-width: 760px) {
+  header.topbar > nav.nav.open {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  header.topbar > nav.nav.open > a {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
