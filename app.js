@@ -34,12 +34,15 @@ function renderMain(item = {}) {
     { src: item.gallery_portrait_2, kind: 'portrait', alt: '추가 세로 이미지 2' },
     { src: item.gallery_portrait_3, kind: 'portrait', alt: '추가 세로 이미지 3' },
     { src: item.gallery_landscape_1, kind: 'landscape', alt: '추가 가로 이미지 1' },
-    { src: item.gallery_landscape_2, kind: 'landscape', alt: '추가 가로 이미지 2' }
+    { src: item.gallery_landscape_2, kind: 'landscape', alt: '추가 가로 이미지 2' },
+    { src: item.gallery_extra_1, kind: 'portrait', alt: '추가 갤러리 이미지 1' },
+    { src: item.gallery_extra_2, kind: 'portrait', alt: '추가 갤러리 이미지 2' },
+    { src: item.gallery_extra_3, kind: 'portrait', alt: '추가 갤러리 이미지 3' }
   ].filter(image => image.src);
   const galleryHTML = galleryItems.length
-    ? '<section class="main-character-gallery"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div><div class="main-gallery-grid">' +
+    ? '<section class="main-character-gallery"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div><div class="main-gallery-carousel">' +
       galleryItems.map(image => '<figure class="main-gallery-item ' + image.kind + '">' + imageHTML(image.src, image.alt, 'main-gallery-image') + '</figure>').join('') +
-      '</div></section>'
+      '</div><p class="gallery-swipe-note">← 좌우로 넘겨 사진을 더 볼 수 있어요 →</p></section>'
     : '';
   root.innerHTML = '<article class="main-feature">' +
     '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
