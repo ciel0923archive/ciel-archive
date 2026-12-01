@@ -66,6 +66,7 @@ function renderMain(item = {}) {
       '<div class="prompt-content" id="mainPromptContent" hidden><div class="profile-panel-heading"><span class="profile-panel-icon">⌘</span><div><span class="profile-panel-en">COPY-READY TEXT</span><h4>캐릭터 프롬프트</h4></div></div>' +
       '<div class="prompt-display" id="mainPromptText">' + (prompt ? escapeHTML(prompt) : '<span class="profile-empty">관리자 페이지에서 캐릭터 프롬프트를 입력해 주세요.</span>') + '</div>' +
       '<div class="prompt-actions"><button class="prompt-copy-button" id="mainPromptCopy" type="button" ' + (prompt ? '' : 'disabled') + '><span>▣</span> 프롬프트 복사</button><span class="prompt-copy-note" id="mainPromptCopyNote">클릭하면 전체 프롬프트가 복사됩니다.</span></div></div></section>' +
+      '<a class="main-luv3r-link" href="https://blue_ciels.luv3r.me/" target="_blank" rel="noopener noreferrer" aria-label="러버미 바로가기" title="러버미"><span class="main-luv3r-icon">♥</span><span class="main-luv3r-label">러버미</span><span class="main-luv3r-arrow">↗</span></a>' +
       '</div></div>' + galleryHTML + '</article>';
   const galleryViewport = $('.main-gallery-viewport');
   const galleryTrack = $('.main-gallery-track');
