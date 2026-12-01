@@ -2266,3 +2266,49 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
   .collab-copy{padding:10px!important}
   .collab-copy h3{font-size:17px!important}
 }
+
+
+/* COLLABORATIONS — improve heading and card text readability */
+.collaborations-section .section-kicker,
+.collaborations-section .eyebrow{
+  font-size:13px!important;
+  letter-spacing:.2em!important;
+}
+.collaborations-section .section-head h2{
+  font-size:clamp(54px,6.5vw,78px)!important;
+  line-height:1!important;
+}
+.collaborations-section .section-head>p{
+  font-size:14px!important;
+  line-height:1.8!important;
+}
+.collab-copy .feature-label{
+  font-size:12px!important;
+  letter-spacing:.16em!important;
+}
+.collab-copy h3{
+  font-size:30px!important;
+  line-height:1.2!important;
+  margin:10px 0 12px!important;
+}
+.collab-copy>p:not(.feature-label){
+  font-size:14px!important;
+  line-height:1.85!important;
+}
+.collab-links .detail-button{
+  font-size:11px!important;
+}
+@media(max-width:760px){
+  .collaborations-section .section-kicker,
+  .collaborations-section .eyebrow{font-size:11px!important}
+  .collaborations-section .section-head h2{font-size:52px!important}
+  .collaborations-section .section-head>p{font-size:12px!important}
+  .collab-copy .feature-label{font-size:10px!important}
+  .collab-copy h3{font-size:23px!important}
+  .collab-copy>p:not(.feature-label){font-size:11px!important;line-height:1.75!important}
+  .collab-links .detail-button{font-size:10px!important}
+}
+@media(max-width:380px){
+  .collab-copy h3{font-size:20px!important}
+  .collab-copy>p:not(.feature-label){font-size:10px!important}
+}
