@@ -6,7 +6,7 @@
   <title>MY OFFICIAL — NOCTURNE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=collab-full-row-official-details-native-20261202">
+  <link rel="stylesheet" href="styles.css?v=collab-bold-fit-prompt-20261202">
   <style>
 
     .official-detail-disclosure{max-width:680px;margin-top:24px}
@@ -69,7 +69,7 @@
       const portrait=item.profile_image?'<img class="official-avatar" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.name||'MY OFFICIAL')+'">':'<div class="official-avatar official-avatar-placeholder">MY<br>OFFICIAL</div>';
       const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'';
       const description=item.description?esc(item.description).split(String.fromCharCode(10)).join('<br>'):'<span class="official-empty">관리자 페이지에서 정실 캐릭터의 소개를 입력해 주세요.</span>';
-      const detail=item.detail?'<details class="official-detail-disclosure"><summary>상세 설명 보기</summary><div class="official-detail-panel"><div class="official-description">'+esc(item.detail).split(String.fromCharCode(10)).join('<br>')+'</div><div class="official-detail-actions"><button class="official-copy-prompt" type="button">상세 설명 복사 ↗</button><span class="official-copy-status" aria-live="polite"></span></div></div></details>':'';
+      const detail=item.detail?'<details class="official-detail-disclosure"><summary>지누 캐릭터 프롬프트 보기</summary><div class="official-detail-panel"><div class="official-description">'+esc(item.detail).split(String.fromCharCode(10)).join('<br>')+'</div><div class="official-detail-actions"><button class="official-copy-prompt" type="button">프롬프트 복사 ↗</button><span class="official-copy-status" aria-live="polite"></span></div></div></details>':'';
       document.querySelector('#officialPageContent').innerHTML='<article class="official-profile"><div class="official-cover">'+banner+'<span>MY ONE AND ONLY</span></div><div class="official-profile-body">'+portrait+'<div class="official-profile-copy"><p class="feature-label">'+esc(item.label||'MY OFFICIAL')+'</p><h2>'+esc(item.name||'My Official')+'</h2><div class="official-description">'+description+'</div>'+detail+'</div></div></article>';
       const copyPromptButton=document.querySelector('.official-copy-prompt');
       if(copyPromptButton) copyPromptButton.addEventListener('click',async()=>{
