@@ -99,7 +99,12 @@ function renderFavorites(items = []) {
       '<div class="favorite-image-wrap">' + (imageHTML(item.profile_image || item.image, item.name, 'favorite-image') || '<div class="image-placeholder">FAVORITE</div>') +
       '<span class="favorite-number">0' + (index + 1) + '</span></div>' +
       '<div class="favorite-copy"><p class="feature-label">' + escapeHTML(item.label || 'MY FAVORITE') + '</p><h3>' + escapeHTML(item.name || 'Favorite Character') + '</h3>' +
-      '<p>' + escapeHTML(item.description || '') + '</p>' +
+      '<dl class="favorite-facts">' +
+        '<div><dt>이름</dt><dd>' + escapeHTML(item.name || '—') + '</dd></div>' +
+        '<div><dt>플랫폼</dt><dd>' + escapeHTML(item.platform || '—') + '</dd></div>' +
+        '<div><dt>컨셉</dt><dd>' + escapeHTML(item.concept || '—') + '</dd></div>' +
+      '</dl>' +
+      (item.description ? '<p class="favorite-intro">' + escapeHTML(item.description) + '</p>' : '') +
       (item.detail ? '<button class="detail-button">READ MORE ↗</button>' : '') + '</div></article>'
   ).join('') : '<p class="empty-note">관리자 페이지에서 최애 캐릭터 두 명을 등록해 주세요.</p>';
   root.querySelectorAll('.favorite-card').forEach((card, index) => {
