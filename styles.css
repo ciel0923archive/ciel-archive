@@ -2874,3 +2874,39 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
   }
   .collaborations-list .collab-copy{min-height:170px!important}
 }
+
+/* CENTER ONLY the Favorites and Collaboration section headings */
+.favorites-section .section-head,
+.collaborations-section .section-head{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.favorites-section .section-head>div,
+.collaborations-section .section-head>div{
+  width:auto!important;
+  text-align:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.favorites-section .section-head>p,
+.collaborations-section .section-head>p{
+  text-align:center!important;
+  align-self:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.favorites-section .section-head:before,
+.collaborations-section .section-head:before{
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.favorites-section .section-head:after,
+.collaborations-section .section-head:after{
+  margin-left:auto!important;
+  margin-right:auto!important;
+  background:linear-gradient(90deg,transparent,#245b91,rgba(107,159,204,.8),#245b91,transparent)!important;
+}
+
