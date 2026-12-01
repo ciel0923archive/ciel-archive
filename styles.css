@@ -909,3 +909,31 @@ body::after{opacity:.65!important;background-image:
  .main-character-section .section-wrap{padding:22px 18px 54px!important}
  .main-character-section .section-head{margin-bottom:18px!important}
 }
+
+
+/* MAIN CHARACTER PORTRAIT — use the requested 640:382 landscape frame */
+.main-feature .main-feature-body{
+  grid-template-columns:minmax(0,640px) minmax(280px,1fr)!important;
+  align-items:center!important;
+}
+.main-feature .main-portrait-wrap{
+  width:100%!important;
+  max-width:640px!important;
+  height:auto!important;
+  aspect-ratio:640 / 382!important;
+  margin:0!important;
+  position:relative!important;
+  top:auto!important;
+  overflow:hidden!important;
+}
+.main-feature .main-portrait{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+}
+@media(max-width:760px){
+  .main-feature .main-feature-body{grid-template-columns:minmax(0,1fr)!important}
+  .main-feature .main-portrait-wrap{width:100%!important;max-width:640px!important;aspect-ratio:640 / 382!important;margin:0 auto!important}
+}
