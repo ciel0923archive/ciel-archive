@@ -549,3 +549,8 @@ body::after{opacity:.65!important;background-image:
 /* HERO IMAGE QUALITY: reduce enlargement by lowering hero height */
 .hero.has-custom-background{height:560px!important;min-height:560px!important;max-height:560px!important;background-position:center center!important;background-size:cover!important}
 @media(max-width:760px){.hero.has-custom-background{height:480px!important;min-height:480px!important;max-height:480px!important}}
+
+
+/* Preserve original 1024x620 hero image without upscaling */
+.hero.has-custom-background{background-color:#eaf6ff!important;background-image:var(--hero-photo)!important;background-repeat:no-repeat!important;background-position:right center!important;background-size:auto 100%!important}
+@media(max-width:760px){.hero.has-custom-background{background-size:auto 100%!important;background-position:center bottom!important}}
