@@ -611,3 +611,11 @@ body::after{opacity:.65!important;background-image:
 .hero.has-custom-background .hero-copy .text-link{border-color:rgba(235,242,255,.5)!important}
 .hero.has-custom-background .hero-chibi{display:none!important}
 @media(max-width:760px){.hero.has-custom-background:before,.hero.has-custom-background:after{width:100%!important}.hero.has-custom-background:before{filter:blur(4px) brightness(.38)!important}.hero.has-custom-background:after{background:rgba(5,9,24,.48)!important}}
+
+
+/* FIX: use the user's ORIGINAL uploaded portrait on the left hero panel */
+.hero-left-photo{background:none!important;overflow:hidden!important}
+.hero-left-photo:before{content:""!important;position:absolute!important;inset:-12px!important;background:url('/ciel-archive/HX2-yjrbAAAC4Aa.jpg') center center/cover no-repeat!important;filter:blur(5px) brightness(.30)!important;transform:scale(1.04)!important;opacity:1!important}
+.hero-left-photo:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(5,8,22,.40),rgba(5,8,22,.56) 72%,rgba(5,8,22,.12))!important}
+.hero-copy{z-index:4!important}
+.hero-left-photo{z-index:1!important}
