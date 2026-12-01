@@ -2062,3 +2062,11 @@ dialog{box-shadow:0 28px 90px rgba(20,54,86,.3),inset 0 0 0 7px rgba(255,255,255
   .profile-facts{grid-template-columns:minmax(0,1fr)!important}
   .main-feature-body{padding-left:14px!important;padding-right:14px!important}
 }
+
+
+/* Mobile hero face framing: shift the right-side face slightly further left */
+@media(max-width:760px){
+  .hero,.hero.has-custom-background{
+    background-position:center,65% center!important;
+  }
+}
