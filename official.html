@@ -72,8 +72,8 @@
     .official-gallery-viewport{width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
     .official-gallery-viewport::-webkit-scrollbar{display:none!important}
     .official-gallery-track{display:flex!important;align-items:stretch!important;width:max-content!important;gap:16px!important}
-    .official-gallery-item{display:block!important;flex:0 0 auto!important;width:auto!important;height:440px!important;margin:0!important;overflow:hidden!important;aspect-ratio:3/4!important;scroll-snap-align:start!important}
-    .official-gallery-row.landscapes .official-gallery-item{height:440px!important;aspect-ratio:16/9!important}
+    .official-gallery-item{display:block!important;flex:0 0 330px!important;width:330px!important;height:440px!important;margin:0!important;overflow:hidden!important;aspect-ratio:3/4!important;scroll-snap-align:start!important}
+    .official-gallery-row.landscapes .official-gallery-item{flex-basis:782px!important;width:782px!important;height:440px!important;aspect-ratio:16/9!important}
     .official-gallery-item img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
     .official-gallery-controls{position:static!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;margin:4px auto 0!important}
     .official-gallery-controls button{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;padding:0 0 4px!important;border:1px solid rgba(105,158,194,.48)!important;border-radius:50%!important;background:rgba(240,249,255,.95)!important;color:#477fa4!important;font:300 29px/1 var(--serif)!important;cursor:pointer!important}
@@ -81,7 +81,8 @@
       .official-gallery{gap:18px!important}
       .official-gallery-row{gap:9px!important}
       .official-gallery-track{gap:10px!important}
-      .official-gallery-item,.official-gallery-row.landscapes .official-gallery-item{height:280px!important}
+      .official-gallery-item{flex-basis:210px!important;width:210px!important;height:280px!important}
+      .official-gallery-row.landscapes .official-gallery-item{flex-basis:498px!important;width:498px!important;height:280px!important}
       .official-gallery-controls button{flex-basis:38px!important;width:38px!important;height:38px!important}
     }
 </style>
