@@ -3592,3 +3592,38 @@ header.topbar:not(.official-header)>.menu-toggle{display:none!important}
   height:38px!important;
   border-radius:50%!important;
 }
+
+
+/* FIX: landscape navigation must sit below its own image strip, not inherit top-row absolute positioning */
+.main-character-gallery .landscape-row .main-gallery-landscape-controls{
+  position:static!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  display:flex!important;
+  width:100%!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:12px!important;
+  margin:14px auto 0!important;
+  z-index:1!important;
+}
+.main-character-gallery .landscape-row .main-gallery-landscape-controls button{
+  position:static!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  padding:0 0 4px!important;
+  border:1px solid rgba(105,158,194,.48)!important;
+  border-radius:50%!important;
+  background:rgba(240,249,255,.95)!important;
+  color:#477fa4!important;
+  font:300 29px/1 var(--serif)!important;
+  cursor:pointer!important;
+}
