@@ -73,16 +73,20 @@ collections:
               - { label: "캐릭터 프롬프트", name: "detail", widget: "text", required: false }
               - { label: "프로필 이미지 (세로)", name: "profile_image", widget: "image", required: false }
               - { label: "가로 배너 이미지", name: "banner_image", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 1", name: "gallery_portrait_1", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 2", name: "gallery_portrait_2", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 3", name: "gallery_portrait_3", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 4", name: "gallery_portrait_4", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 5", name: "gallery_portrait_5", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 6", name: "gallery_portrait_6", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 7", name: "gallery_portrait_7", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 8", name: "gallery_portrait_8", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 9", name: "gallery_portrait_9", widget: "image", required: false }
-              - { label: "갤러리 세로 사진 10", name: "gallery_portrait_10", widget: "image", required: false }
+              - label: "세로 갤러리"
+                name: "portrait_gallery"
+                widget: "object"
+                fields:
+                  - { label: "세로 사진 1", name: "photo_1", widget: "image", required: false }
+                  - { label: "세로 사진 2", name: "photo_2", widget: "image", required: false }
+                  - { label: "세로 사진 3", name: "photo_3", widget: "image", required: false }
+                  - { label: "세로 사진 4", name: "photo_4", widget: "image", required: false }
+                  - { label: "세로 사진 5", name: "photo_5", widget: "image", required: false }
+                  - { label: "세로 사진 6", name: "photo_6", widget: "image", required: false }
+                  - { label: "세로 사진 7", name: "photo_7", widget: "image", required: false }
+                  - { label: "세로 사진 8", name: "photo_8", widget: "image", required: false }
+                  - { label: "세로 사진 9", name: "photo_9", widget: "image", required: false }
+                  - { label: "세로 사진 10", name: "photo_10", widget: "image", required: false }
               - { label: "갤러리 가로 사진 1", name: "gallery_landscape_1", widget: "image", required: false }
               - { label: "갤러리 가로 사진 2", name: "gallery_landscape_2", widget: "image", required: false }
               - { label: "갤러리 가로 사진 3", name: "gallery_landscape_3", widget: "image", required: false }
