@@ -3577,3 +3577,18 @@ header.topbar:not(.official-header)>.menu-toggle{display:none!important}
     height:280px!important;
   }
 }
+
+
+/* Separate navigation for the landscape gallery row */
+.main-character-gallery .main-gallery-landscape-controls{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:12px!important;
+  margin:14px auto 0!important;
+}
+.main-character-gallery .main-gallery-landscape-controls button{
+  width:38px!important;
+  height:38px!important;
+  border-radius:50%!important;
+}
