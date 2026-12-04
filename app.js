@@ -57,13 +57,12 @@ function renderMain(item = {}) {
     ? '<div class="main-gallery-row ' + kind + '"><span class="main-gallery-row-label">' + label + '</span><div class="main-gallery-viewport"><div class="main-gallery-track">' +
       items.map(image => '<figure class="main-gallery-item ' + image.kind + '">' + imageHTML(image.src, image.alt, 'main-gallery-image') + '</figure>').join('') +
       '</div></div>' +
-      (kind === 'landscape-row' && items.length > 1 ? '<div class="main-gallery-controls main-gallery-landscape-controls"><button type="button" class="main-gallery-landscape-prev" aria-label="가로 사진 이전">‹</button><button type="button" class="main-gallery-landscape-next" aria-label="가로 사진 다음">›</button></div>' : '') +
+      (items.length > 1 ? '<div class="main-gallery-controls ' + (kind === 'portrait-row' ? 'main-gallery-portrait-controls' : 'main-gallery-landscape-controls') + '"><button type="button" class="' + (kind === 'portrait-row' ? 'main-gallery-portrait-prev' : 'main-gallery-landscape-prev') + '" aria-label="' + label + ' 이전">‹</button><button type="button" class="' + (kind === 'portrait-row' ? 'main-gallery-portrait-next' : 'main-gallery-landscape-next') + '" aria-label="' + label + ' 다음">›</button></div>' : '') +
       '</div>'
     : '';
   const galleryHTML = galleryItems.length
-    ? '<section class="main-character-gallery"><div class="main-gallery-top"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div>' +
-      (galleryItems.length > 1 ? '<div class="main-gallery-controls"><button type="button" class="main-gallery-prev" aria-label="이전 그림">‹</button><button type="button" class="main-gallery-next" aria-label="다음 그림">›</button></div>' : '') +
-      '</div>' + renderGalleryRow(portraitItems, 'portrait-row', 'PORTRAIT') + renderGalleryRow(landscapeItems, 'landscape-row', 'LANDSCAPE') + '</section>'
+    ? '<section class="main-character-gallery"><div class="main-gallery-top"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div></div>' +
+      renderGalleryRow(portraitItems, 'portrait-row', 'PORTRAIT') + renderGalleryRow(landscapeItems, 'landscape-row', 'LANDSCAPE') + '</section>'
     : '';
   root.innerHTML = '<article class="main-feature">' +
     '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
@@ -94,8 +93,8 @@ function renderMain(item = {}) {
   const portraitViewport = $('.portrait-row .main-gallery-viewport');
   const landscapeViewport = $('.landscape-row .main-gallery-viewport');
   const galleryStep = viewport => viewport?.clientWidth || 0;
-  $('.main-gallery-prev')?.addEventListener('click', () => portraitViewport?.scrollBy({ left: -galleryStep(portraitViewport), behavior: 'smooth' }));
-  $('.main-gallery-next')?.addEventListener('click', () => portraitViewport?.scrollBy({ left: galleryStep(portraitViewport), behavior: 'smooth' }));
+  $('.main-gallery-portrait-prev')?.addEventListener('click', () => portraitViewport?.scrollBy({ left: -galleryStep(portraitViewport), behavior: 'smooth' }));
+  $('.main-gallery-portrait-next')?.addEventListener('click', () => portraitViewport?.scrollBy({ left: galleryStep(portraitViewport), behavior: 'smooth' }));
   $('.main-gallery-landscape-prev')?.addEventListener('click', () => landscapeViewport?.scrollBy({ left: -galleryStep(landscapeViewport), behavior: 'smooth' }));
   $('.main-gallery-landscape-next')?.addEventListener('click', () => landscapeViewport?.scrollBy({ left: galleryStep(landscapeViewport), behavior: 'smooth' }));
   const promptToggle = $('#mainPromptToggle');
