@@ -30,16 +30,26 @@ function renderMain(item = {}) {
   const prompt = (item.detail || '').trim();
   const description = (item.description || '').trim();
   const galleryItems = [
-    { src: item.gallery_portrait_1, kind: 'portrait', alt: '메인 프로필 이미지 1' },
-    { src: item.gallery_portrait_2, kind: 'portrait', alt: '메인 프로필 이미지 2' },
-    { src: item.gallery_portrait_3, kind: 'portrait', alt: '메인 프로필 이미지 3' },
-    { src: item.gallery_landscape_1, kind: 'landscape', alt: '메인 프로필 이미지 4' },
-    { src: item.gallery_landscape_2, kind: 'landscape', alt: '메인 프로필 이미지 5' },
-    { src: item.gallery_extra_1, kind: 'portrait', alt: '메인 프로필 이미지 6' },
-    { src: item.gallery_extra_2, kind: 'portrait', alt: '메인 프로필 이미지 7' },
-    { src: item.gallery_extra_3, kind: 'portrait', alt: '메인 프로필 이미지 8' },
-    { src: item.gallery_extra_4, kind: 'portrait', alt: '메인 프로필 이미지 9' },
-    { src: item.gallery_extra_5, kind: 'portrait', alt: '메인 프로필 이미지 10' }
+    { src: item.gallery_portrait_1, kind: 'portrait', alt: '메인 세로 프로필 이미지 1' },
+    { src: item.gallery_portrait_2, kind: 'portrait', alt: '메인 세로 프로필 이미지 2' },
+    { src: item.gallery_portrait_3, kind: 'portrait', alt: '메인 세로 프로필 이미지 3' },
+    { src: item.gallery_portrait_4 || item.gallery_extra_1, kind: 'portrait', alt: '메인 세로 프로필 이미지 4' },
+    { src: item.gallery_portrait_5 || item.gallery_extra_2, kind: 'portrait', alt: '메인 세로 프로필 이미지 5' },
+    { src: item.gallery_portrait_6 || item.gallery_extra_3, kind: 'portrait', alt: '메인 세로 프로필 이미지 6' },
+    { src: item.gallery_portrait_7 || item.gallery_extra_4, kind: 'portrait', alt: '메인 세로 프로필 이미지 7' },
+    { src: item.gallery_portrait_8 || item.gallery_extra_5, kind: 'portrait', alt: '메인 세로 프로필 이미지 8' },
+    { src: item.gallery_portrait_9, kind: 'portrait', alt: '메인 세로 프로필 이미지 9' },
+    { src: item.gallery_portrait_10, kind: 'portrait', alt: '메인 세로 프로필 이미지 10' },
+    { src: item.gallery_landscape_1, kind: 'landscape', alt: '메인 가로 프로필 이미지 1' },
+    { src: item.gallery_landscape_2, kind: 'landscape', alt: '메인 가로 프로필 이미지 2' },
+    { src: item.gallery_landscape_3, kind: 'landscape', alt: '메인 가로 프로필 이미지 3' },
+    { src: item.gallery_landscape_4, kind: 'landscape', alt: '메인 가로 프로필 이미지 4' },
+    { src: item.gallery_landscape_5, kind: 'landscape', alt: '메인 가로 프로필 이미지 5' },
+    { src: item.gallery_landscape_6, kind: 'landscape', alt: '메인 가로 프로필 이미지 6' },
+    { src: item.gallery_landscape_7, kind: 'landscape', alt: '메인 가로 프로필 이미지 7' },
+    { src: item.gallery_landscape_8, kind: 'landscape', alt: '메인 가로 프로필 이미지 8' },
+    { src: item.gallery_landscape_9, kind: 'landscape', alt: '메인 가로 프로필 이미지 9' },
+    { src: item.gallery_landscape_10, kind: 'landscape', alt: '메인 가로 프로필 이미지 10' }
   ].filter(image => image.src);
   const portraitItems = galleryItems.filter(image => image.kind === 'portrait');
   const landscapeItems = galleryItems.filter(image => image.kind === 'landscape');
