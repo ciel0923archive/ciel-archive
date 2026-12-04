@@ -56,7 +56,9 @@ function renderMain(item = {}) {
   const renderGalleryRow = (items, kind, label) => items.length
     ? '<div class="main-gallery-row ' + kind + '"><span class="main-gallery-row-label">' + label + '</span><div class="main-gallery-viewport"><div class="main-gallery-track">' +
       items.map(image => '<figure class="main-gallery-item ' + image.kind + '">' + imageHTML(image.src, image.alt, 'main-gallery-image') + '</figure>').join('') +
-      '</div></div></div>'
+      '</div></div>' +
+      (kind === 'landscape-row' && items.length > 1 ? '<div class="main-gallery-controls main-gallery-landscape-controls"><button type="button" class="main-gallery-landscape-prev" aria-label="가로 사진 이전">‹</button><button type="button" class="main-gallery-landscape-next" aria-label="가로 사진 다음">›</button></div>' : '') +
+      '</div>'
     : '';
   const galleryHTML = galleryItems.length
     ? '<section class="main-character-gallery"><div class="main-gallery-top"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div>' +
@@ -89,9 +91,13 @@ function renderMain(item = {}) {
       '<a class="main-luv3r-link" href="https://blue_ciels.luv3r.me/" target="_blank" rel="noopener noreferrer" aria-label="러버미 바로가기" title="러버미"><span class="main-luv3r-icon">♥</span><span class="main-luv3r-label">러버미</span><span class="main-luv3r-arrow">↗</span></a>' +
       '</div></div>' + galleryHTML + '</article>';
   const galleryViewports = $('.main-gallery-viewport');
+  const portraitViewport = $('.portrait-row .main-gallery-viewport');
+  const landscapeViewport = $('.landscape-row .main-gallery-viewport');
   const galleryStep = viewport => viewport?.clientWidth || 0;
-  $('.main-gallery-prev')?.addEventListener('click', () => galleryViewports.forEach(viewport => viewport.scrollBy({ left: -galleryStep(viewport), behavior: 'smooth' })));
-  $('.main-gallery-next')?.addEventListener('click', () => galleryViewports.forEach(viewport => viewport.scrollBy({ left: galleryStep(viewport), behavior: 'smooth' })));
+  $('.main-gallery-prev')?.addEventListener('click', () => portraitViewport?.scrollBy({ left: -galleryStep(portraitViewport), behavior: 'smooth' }));
+  $('.main-gallery-next')?.addEventListener('click', () => portraitViewport?.scrollBy({ left: galleryStep(portraitViewport), behavior: 'smooth' }));
+  $('.main-gallery-landscape-prev')?.addEventListener('click', () => landscapeViewport?.scrollBy({ left: -galleryStep(landscapeViewport), behavior: 'smooth' }));
+  $('.main-gallery-landscape-next')?.addEventListener('click', () => landscapeViewport?.scrollBy({ left: galleryStep(landscapeViewport), behavior: 'smooth' }));
   const promptToggle = $('#mainPromptToggle');
   const promptContent = $('#mainPromptContent');
   promptToggle?.addEventListener('click', () => {
