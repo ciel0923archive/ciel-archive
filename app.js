@@ -34,7 +34,12 @@ function renderMain(item = {}) {
     { src: item.gallery_portrait_2, kind: 'portrait', alt: '메인 프로필 이미지 2' },
     { src: item.gallery_portrait_3, kind: 'portrait', alt: '메인 프로필 이미지 3' },
     { src: item.gallery_landscape_1, kind: 'landscape', alt: '메인 프로필 이미지 4' },
-    { src: item.gallery_landscape_2, kind: 'landscape', alt: '메인 프로필 이미지 5' }
+    { src: item.gallery_landscape_2, kind: 'landscape', alt: '메인 프로필 이미지 5' },
+    { src: item.gallery_extra_1, kind: 'portrait', alt: '메인 프로필 이미지 6' },
+    { src: item.gallery_extra_2, kind: 'portrait', alt: '메인 프로필 이미지 7' },
+    { src: item.gallery_extra_3, kind: 'portrait', alt: '메인 프로필 이미지 8' },
+    { src: item.gallery_extra_4, kind: 'portrait', alt: '메인 프로필 이미지 9' },
+    { src: item.gallery_extra_5, kind: 'portrait', alt: '메인 프로필 이미지 10' }
   ].filter(image => image.src);
   const galleryHTML = galleryItems.length
     ? '<section class="main-character-gallery"><div class="main-gallery-top"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div>' +
