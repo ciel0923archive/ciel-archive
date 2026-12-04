@@ -40,13 +40,23 @@ collections:
               - { label: "갤러리 세로 사진 1", name: "gallery_portrait_1", widget: "image", required: false }
               - { label: "갤러리 세로 사진 2", name: "gallery_portrait_2", widget: "image", required: false }
               - { label: "갤러리 세로 사진 3", name: "gallery_portrait_3", widget: "image", required: false }
+              - { label: "갤러리 세로 사진 4", name: "gallery_portrait_4", widget: "image", required: false }
+              - { label: "갤러리 세로 사진 5", name: "gallery_portrait_5", widget: "image", required: false }
+              - { label: "갤러리 세로 사진 6", name: "gallery_portrait_6", widget: "image", required: false }
+              - { label: "갤러리 세로 사진 7", name: "gallery_portrait_7", widget: "image", required: false }
+              - { label: "갤러리 세로 사진 8", name: "gallery_portrait_8", widget: "image", required: false }
+              - { label: "갤러리 세로 사진 9", name: "gallery_portrait_9", widget: "image", required: false }
+              - { label: "갤러리 세로 사진 10", name: "gallery_portrait_10", widget: "image", required: false }
               - { label: "갤러리 가로 사진 1", name: "gallery_landscape_1", widget: "image", required: false }
               - { label: "갤러리 가로 사진 2", name: "gallery_landscape_2", widget: "image", required: false }
-              - { label: "추가 갤러리 사진 1", name: "gallery_extra_1", widget: "image", required: false }
-              - { label: "추가 갤러리 사진 2", name: "gallery_extra_2", widget: "image", required: false }
-              - { label: "추가 갤러리 사진 3", name: "gallery_extra_3", widget: "image", required: false }
-              - { label: "추가 갤러리 사진 4", name: "gallery_extra_4", widget: "image", required: false }
-              - { label: "추가 갤러리 사진 5", name: "gallery_extra_5", widget: "image", required: false }
+              - { label: "갤러리 가로 사진 3", name: "gallery_landscape_3", widget: "image", required: false }
+              - { label: "갤러리 가로 사진 4", name: "gallery_landscape_4", widget: "image", required: false }
+              - { label: "갤러리 가로 사진 5", name: "gallery_landscape_5", widget: "image", required: false }
+              - { label: "갤러리 가로 사진 6", name: "gallery_landscape_6", widget: "image", required: false }
+              - { label: "갤러리 가로 사진 7", name: "gallery_landscape_7", widget: "image", required: false }
+              - { label: "갤러리 가로 사진 8", name: "gallery_landscape_8", widget: "image", required: false }
+              - { label: "갤러리 가로 사진 9", name: "gallery_landscape_9", widget: "image", required: false }
+              - { label: "갤러리 가로 사진 10", name: "gallery_landscape_10", widget: "image", required: false }
           - label: "정실 캐릭터"
             name: "official_character"
             widget: "object"
