@@ -104,6 +104,8 @@
     const asset=path=>!path?'':(path.startsWith('http')||path.startsWith('//')||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+(path.startsWith('/')?path.slice(1):path));
     fetch(BASE+'data/archive.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
       const item=data.official_character||{};
+      const portraitGallery=item.portrait_gallery||{};
+      for(let i=1;i<=10;i++){if(portraitGallery['photo_'+i])item['gallery_portrait_'+i]=portraitGallery['photo_'+i];}
       const portrait=item.profile_image?'<img class="official-avatar" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.name||'MY OFFICIAL')+'">':'<div class="official-avatar official-avatar-placeholder">MY<br>OFFICIAL</div>';
       const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'';
       const makeGalleryRow=(keys)=>keys.filter(key=>item[key]).map(key=>'<figure class="official-gallery-item"><img src="'+esc(asset(item[key]))+'" alt="'+esc(item.name||'정실 캐릭터')+' 갤러리 이미지" loading="lazy"></figure>').join('');
