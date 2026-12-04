@@ -6,7 +6,7 @@
   <title>MY OFFICIAL — CIEL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=official-gallery-larger-20261202b">
+  <link rel="stylesheet" href="styles.css?v=official-independent-gallery-20261205">
   <style>
 
     .official-detail-disclosure{max-width:680px;margin-top:24px}
@@ -64,7 +64,27 @@
       .official-gallery{padding-left:8px!important;padding-right:8px!important}
       .official-gallery-row{gap:8px!important}
     }
-  </style>
+  
+    /* OFFICIAL GALLERY: two independent horizontal carousels */
+    .official-gallery{display:flex!important;flex-direction:column!important;gap:26px!important}
+    .official-gallery-row{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;min-width:0!important}
+    .official-gallery-row-label{display:block!important;color:#7895aa!important;font:500 9px/1.2 "DM Sans",sans-serif!important;letter-spacing:.2em!important}
+    .official-gallery-viewport{width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+    .official-gallery-viewport::-webkit-scrollbar{display:none!important}
+    .official-gallery-track{display:flex!important;align-items:stretch!important;width:max-content!important;gap:16px!important}
+    .official-gallery-item{display:block!important;flex:0 0 auto!important;width:auto!important;height:440px!important;margin:0!important;overflow:hidden!important;aspect-ratio:3/4!important;scroll-snap-align:start!important}
+    .official-gallery-row.landscapes .official-gallery-item{height:440px!important;aspect-ratio:16/9!important}
+    .official-gallery-item img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+    .official-gallery-controls{position:static!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;margin:4px auto 0!important}
+    .official-gallery-controls button{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;padding:0 0 4px!important;border:1px solid rgba(105,158,194,.48)!important;border-radius:50%!important;background:rgba(240,249,255,.95)!important;color:#477fa4!important;font:300 29px/1 var(--serif)!important;cursor:pointer!important}
+    @media(max-width:650px){
+      .official-gallery{gap:18px!important}
+      .official-gallery-row{gap:9px!important}
+      .official-gallery-track{gap:10px!important}
+      .official-gallery-item,.official-gallery-row.landscapes .official-gallery-item{height:280px!important}
+      .official-gallery-controls button{flex-basis:38px!important;width:38px!important;height:38px!important}
+    }
+</style>
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
@@ -85,14 +105,25 @@
       const item=data.official_character||{};
       const portrait=item.profile_image?'<img class="official-avatar" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.name||'MY OFFICIAL')+'">':'<div class="official-avatar official-avatar-placeholder">MY<br>OFFICIAL</div>';
       const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'';
-      const makeGalleryRow=(keys,kind)=>keys.filter(key=>item[key]).map(key=>'<div class="official-gallery-item"><img src="'+esc(asset(item[key]))+'" alt="'+esc(item.name||'정실 캐릭터')+' 갤러리 이미지" loading="lazy"></div>').join('');
-      const portraitItems=makeGalleryRow(['gallery_portrait_1','gallery_portrait_2','gallery_portrait_3'],'portrait');
-      const landscapeItems=makeGalleryRow(['gallery_landscape_1','gallery_landscape_2'],'landscape');
-      const gallery=(portraitItems||landscapeItems)?'<div class="official-gallery">'+(portraitItems?'<div class="official-gallery-row portraits">'+portraitItems+'</div>':'')+(landscapeItems?'<div class="official-gallery-row landscapes">'+landscapeItems+'</div>':'')+'</div>':'';
+      const makeGalleryRow=(keys)=>keys.filter(key=>item[key]).map(key=>'<figure class="official-gallery-item"><img src="'+esc(asset(item[key]))+'" alt="'+esc(item.name||'정실 캐릭터')+' 갤러리 이미지" loading="lazy"></figure>').join('');
+      const portraitKeys=Array.from({length:10},(_,i)=>'gallery_portrait_'+(i+1));
+      const landscapeKeys=Array.from({length:10},(_,i)=>'gallery_landscape_'+(i+1));
+      const legacyPortraitKeys=['gallery_extra_1','gallery_extra_2','gallery_extra_3','gallery_extra_4','gallery_extra_5'];
+      const portraitHTML=makeGalleryRow(portraitKeys.map((key,i)=>item[key]||(i>=3&&i<=7?item[legacyPortraitKeys[i-3]]:'')));
+      const landscapeHTML=makeGalleryRow(landscapeKeys);
+      const rowHTML=(items,kind,label)=>items?'<section class="official-gallery-row '+kind+'"><span class="official-gallery-row-label">'+label+'</span><div class="official-gallery-viewport"><div class="official-gallery-track">'+items+'</div></div><div class="official-gallery-controls"><button type="button" aria-label="'+label+' 이전">‹</button><button type="button" aria-label="'+label+' 다음">›</button></div></section>':'';
+      const gallery=(portraitHTML||landscapeHTML)?'<div class="official-gallery">'+rowHTML(portraitHTML,'portraits','PORTRAIT')+rowHTML(landscapeHTML,'landscapes','LANDSCAPE')+'</div>':'';
 
       const description=item.description?esc(item.description).split(String.fromCharCode(10)).join('<br>'):'<span class="official-empty">관리자 페이지에서 정실 캐릭터의 소개를 입력해 주세요.</span>';
       const detail=item.detail?'<details class="official-detail-disclosure"><summary>캐릭터 프롬프트 보기</summary><div class="official-detail-panel"><div class="official-description">'+esc(item.detail).split(String.fromCharCode(10)).join('<br>')+'</div><div class="official-detail-actions"><button class="official-copy-prompt" type="button">프롬프트 복사 ↗</button><span class="official-copy-status" aria-live="polite"></span></div></div></details>':'';
       document.querySelector('#officialPageContent').innerHTML='<article class="official-profile"><div class="official-cover">'+banner+'<span>MY ONE AND ONLY</span></div><div class="official-profile-body">'+portrait+'<div class="official-profile-copy"><p class="feature-label">'+esc(item.label||'MY OFFICIAL')+'</p><h2>'+esc(item.name||'My Official')+'</h2><div class="official-description">'+description+'</div>'+detail+'</div></div>'+gallery+'</article>';
+      document.querySelectorAll('.official-gallery-row').forEach(row=>{
+        const viewport=row.querySelector('.official-gallery-viewport');
+        const buttons=row.querySelectorAll('.official-gallery-controls button');
+        const step=()=>viewport?.clientWidth||0;
+        buttons[0]?.addEventListener('click',()=>viewport?.scrollBy({left:-step(),behavior:'smooth'}));
+        buttons[1]?.addEventListener('click',()=>viewport?.scrollBy({left:step(),behavior:'smooth'}));
+      });
       const copyPromptButton=document.querySelector('.official-copy-prompt');
       if(copyPromptButton) copyPromptButton.addEventListener('click',async()=>{
         const status=document.querySelector('.official-copy-status');
