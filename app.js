@@ -41,12 +41,17 @@ function renderMain(item = {}) {
     { src: item.gallery_extra_4, kind: 'portrait', alt: '메인 프로필 이미지 9' },
     { src: item.gallery_extra_5, kind: 'portrait', alt: '메인 프로필 이미지 10' }
   ].filter(image => image.src);
+  const portraitItems = galleryItems.filter(image => image.kind === 'portrait');
+  const landscapeItems = galleryItems.filter(image => image.kind === 'landscape');
+  const renderGalleryRow = (items, kind, label) => items.length
+    ? '<div class="main-gallery-row ' + kind + '"><span class="main-gallery-row-label">' + label + '</span><div class="main-gallery-viewport"><div class="main-gallery-track">' +
+      items.map(image => '<figure class="main-gallery-item ' + image.kind + '">' + imageHTML(image.src, image.alt, 'main-gallery-image') + '</figure>').join('') +
+      '</div></div></div>'
+    : '';
   const galleryHTML = galleryItems.length
     ? '<section class="main-character-gallery"><div class="main-gallery-top"><div class="gallery-heading"><span>✧</span><h4>GALLERY</h4></div>' +
       (galleryItems.length > 1 ? '<div class="main-gallery-controls"><button type="button" class="main-gallery-prev" aria-label="이전 그림">‹</button><button type="button" class="main-gallery-next" aria-label="다음 그림">›</button></div>' : '') +
-      '</div><div class="main-gallery-viewport"><div class="main-gallery-track">' +
-      galleryItems.map(image => '<figure class="main-gallery-item ' + image.kind + '">' + imageHTML(image.src, image.alt, 'main-gallery-image') + '</figure>').join('') +
-      '</div></div></section>'
+      '</div>' + renderGalleryRow(portraitItems, 'portrait-row', 'PORTRAIT') + renderGalleryRow(landscapeItems, 'landscape-row', 'LANDSCAPE') + '</section>'
     : '';
   root.innerHTML = '<article class="main-feature">' +
     '<div class="main-feature-banner">' + imageHTML(item.banner_image, '', 'feature-banner-image') +
@@ -73,11 +78,10 @@ function renderMain(item = {}) {
       '<div class="prompt-actions"><button class="prompt-copy-button" id="mainPromptCopy" type="button" ' + (prompt ? '' : 'disabled') + '><span>▣</span> 프롬프트 복사</button><span class="prompt-copy-note" id="mainPromptCopyNote">클릭하면 전체 프롬프트가 복사됩니다.</span></div></div></section>' +
       '<a class="main-luv3r-link" href="https://blue_ciels.luv3r.me/" target="_blank" rel="noopener noreferrer" aria-label="러버미 바로가기" title="러버미"><span class="main-luv3r-icon">♥</span><span class="main-luv3r-label">러버미</span><span class="main-luv3r-arrow">↗</span></a>' +
       '</div></div>' + galleryHTML + '</article>';
-  const galleryViewport = $('.main-gallery-viewport');
-  const galleryTrack = $('.main-gallery-track');
-  const galleryStep = () => galleryViewport?.clientWidth || 0;
-  $('.main-gallery-prev')?.addEventListener('click', () => galleryViewport?.scrollBy({ left: -galleryStep(), behavior: 'smooth' }));
-  $('.main-gallery-next')?.addEventListener('click', () => galleryViewport?.scrollBy({ left: galleryStep(), behavior: 'smooth' }));
+  const galleryViewports = $('.main-gallery-viewport');
+  const galleryStep = viewport => viewport?.clientWidth || 0;
+  $('.main-gallery-prev')?.addEventListener('click', () => galleryViewports.forEach(viewport => viewport.scrollBy({ left: -galleryStep(viewport), behavior: 'smooth' })));
+  $('.main-gallery-next')?.addEventListener('click', () => galleryViewports.forEach(viewport => viewport.scrollBy({ left: galleryStep(viewport), behavior: 'smooth' })));
   const promptToggle = $('#mainPromptToggle');
   const promptContent = $('#mainPromptContent');
   promptToggle?.addEventListener('click', () => {
