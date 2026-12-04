@@ -49,7 +49,15 @@
     "description": "#사랑 #남편 #정실 #짱친",
     "gallery_portrait_4": "/ciel-archive/assets/uploads/nai_20261202_233901_1602260113_1.png",
     "gallery_portrait_5": "/ciel-archive/assets/uploads/hynmnx9buaaqxne.png",
-    "gallery_portrait_6": "/ciel-archive/assets/uploads/from-pixai-2079138967030319658-22.png"
+    "gallery_portrait_6": "/ciel-archive/assets/uploads/from-pixai-2079138967030319658-22.png",
+    "portrait_gallery": {
+      "photo_1": "/ciel-archive/assets/uploads/hx-9v9jamaaaqyh.png",
+      "photo_2": "/ciel-archive/assets/uploads/nai_20261130_200427_1721588639_1.png",
+      "photo_3": "/ciel-archive/assets/uploads/nai_20261130_210307_2222508958_1.png",
+      "photo_4": "/ciel-archive/assets/uploads/nai_20261202_233901_1602260113_1.png",
+      "photo_5": "/ciel-archive/assets/uploads/hynmnx9buaaqxne.png",
+      "photo_6": "/ciel-archive/assets/uploads/from-pixai-2079138967030319658-22.png"
+    }
   },
   "favorites": [
     {
