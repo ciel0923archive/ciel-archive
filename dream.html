@@ -48,7 +48,8 @@ const BASE='/ciel-archive/';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const asset=path=>!path?'':(/^(https?:)?\/\//i.test(path)||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+path.replace(/^\/+/,'')); 
 fetch(BASE+'data/dream.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
-const pairs=[data.ivan_ines,data.seo_yiro_yurim].filter(Boolean);\nconst startDate=new Date(2026,10,8);const today=new Date();const dayCount=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,10,8))/86400000);const dday=dayCount>=0?'D+'+dayCount:'D'+dayCount;
+const pairs=[data.ivan_ines,data.seo_yiro_yurim].filter(Boolean);
+const today=new Date();const dayCount=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,10,8))/86400000);const dday=dayCount>=0?'D+'+dayCount:'D'+dayCount;
 document.querySelector('#dreamGrid').innerHTML=pairs.map((item,index)=>{
 const left=item.character_images?.left?'<img src="'+esc(asset(item.character_images.left))+'" alt="왼쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 01</span>';
 const right=item.character_images?.right?'<img src="'+esc(asset(item.character_images.right))+'" alt="오른쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 02</span>';
