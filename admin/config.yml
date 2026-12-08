@@ -139,6 +139,11 @@ collections:
               - { label: "상세 설정 / 스토리", name: "detail", widget: "text", required: false }
               - { label: "왼쪽 인물 이미지", name: "left_image", widget: "image", required: false }
               - { label: "오른쪽 인물 이미지", name: "right_image", widget: "image", required: false }
+              - { label: "왼쪽 위 대사", name: "dialogue_1", widget: "text", required: false }
+              - { label: "왼쪽 아래 대사", name: "dialogue_2", widget: "text", required: false }
+              - { label: "오른쪽 위 대사", name: "dialogue_3", widget: "text", required: false }
+              - { label: "오른쪽 아래 대사", name: "dialogue_4", widget: "text", required: false }
+              - { label: "하단 가로 배너 이미지", name: "banner_image", widget: "image", required: false }
               - { label: "외부 스토리 링크", name: "link", widget: "string", required: false }
           - label: "서이로 × 차유림"
             name: "seo_yiro_yurim"
@@ -150,4 +155,9 @@ collections:
               - { label: "상세 설정 / 스토리", name: "detail", widget: "text", required: false }
               - { label: "왼쪽 인물 이미지", name: "left_image", widget: "image", required: false }
               - { label: "오른쪽 인물 이미지", name: "right_image", widget: "image", required: false }
+              - { label: "왼쪽 위 대사", name: "dialogue_1", widget: "text", required: false }
+              - { label: "왼쪽 아래 대사", name: "dialogue_2", widget: "text", required: false }
+              - { label: "오른쪽 위 대사", name: "dialogue_3", widget: "text", required: false }
+              - { label: "오른쪽 아래 대사", name: "dialogue_4", widget: "text", required: false }
+              - { label: "하단 가로 배너 이미지", name: "banner_image", widget: "image", required: false }
               - { label: "외부 스토리 링크", name: "link", widget: "string", required: false }
