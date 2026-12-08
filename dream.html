@@ -1,68 +1,58 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#eaf6fd"><meta name="description" content="CIEL — Dream Archive">
-  <title>DREAM — CIEL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=dream-pair-layout-20261208">
-  <style>
-    .dream-page{min-height:calc(100vh - 78px);padding:82px 24px 120px;background:linear-gradient(180deg,#e4f3fb 0%,#f5f9fc 55%,#fff 100%)}
-    .dream-inner{max-width:900px;margin:0 auto}
-    .dream-heading{text-align:center;margin-bottom:58px}
-    .dream-heading .section-kicker{letter-spacing:.24em}
-    .dream-heading h1{font:400 clamp(58px,9vw,92px)/1 var(--serif);color:#486a83;margin:18px 0 14px}
-    .dream-heading h1 span{color:#8bb8d4}
-    .dream-heading p{font-size:11px;letter-spacing:.08em;color:#7893a7}
-    .dream-list{display:flex;flex-direction:column;gap:76px}
-    .dream-pair{width:100%;text-align:center}
-    .dream-pair-title{font:500 clamp(27px,4vw,40px)/1.2 var(--serif);color:#3f6078;margin:0 0 25px}
-    .dream-pair-subtitle{font:500 9px var(--sans);letter-spacing:.23em;color:#80abc8;margin-bottom:22px}
-    .dream-people{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;gap:16px;max-width:690px;margin:0 auto 28px}
-    .dream-person{height:340px;overflow:hidden;background:linear-gradient(145deg,#d8ebf7,#f4f8fc);border:1px solid rgba(119,169,202,.34);box-shadow:0 14px 38px rgba(75,133,171,.09);display:grid;place-items:center}
-    .dream-person img{width:100%;height:100%;object-fit:cover;display:block}
-    .dream-person-placeholder{font:italic 16px var(--serif);letter-spacing:.12em;color:#8db3ce}
-    .dream-heart{font-size:34px;color:#8bb8d4;line-height:1}
-    .dream-story{max-width:820px;min-height:150px;margin:0 auto;padding:27px 34px;text-align:left;background:rgba(255,255,255,.86);border:1px solid rgba(119,169,202,.34);box-shadow:0 14px 38px rgba(75,133,171,.07)}
-    .dream-story-label{font:500 9px var(--sans);letter-spacing:.2em;color:#80abc8;margin-bottom:13px}
-    .dream-description{font-size:12px;line-height:2;color:#7890a2;white-space:pre-line}
-    .dream-detail-text{margin-top:14px;padding-top:14px;border-top:1px solid rgba(119,169,202,.2);font-size:12px;line-height:2;color:#71899b;white-space:pre-line}
-    .dream-link{display:inline-flex;margin-top:17px;color:#6696b7;font-size:10px;letter-spacing:.13em;border-bottom:1px solid #a9cce2;padding-bottom:5px}
-    .dream-divider{width:70px;height:1px;background:#b9d6e8;margin:0 auto}
-    .dream-empty{text-align:center;padding:50px 20px;color:#8aa3b5;font-size:12px}
-    .dream-back{display:inline-flex;margin-top:55px;padding-bottom:9px;border-bottom:1px solid #9bcce9;color:#548fb5;font-size:9px;letter-spacing:.18em}
-    @media(max-width:620px){
-      .dream-page{padding:62px 16px 85px}
-      .dream-list{gap:52px}
-      .dream-people{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;margin-bottom:18px}
-      .dream-person{height:230px}
-      .dream-heart{font-size:25px}
-      .dream-story{padding:21px 19px;min-height:125px}
-    }
-  </style>
-</head>
-<body>
-  <div class="stars" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
-  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✧</span><span>CIEL</span></a><nav class="nav"><a href="index.html">HOME</a><a href="official.html">MY OFFICIAL</a></nav><a class="official-icon-link" href="index.html" aria-label="메인으로" title="HOME">⌂</a></header>
-  <main class="dream-page"><div class="dream-inner">
-    <header class="dream-heading"><div class="section-kicker">A LITTLE WORLD OF TWO</div><h1>Dream<span>.</span></h1><p>함께하는 두 사람의 이야기와 순간을 모아두는 공간</p></header>
-    <div class="dream-list" id="dreamGrid"><p class="dream-empty">DREAM ARCHIVE를 불러오는 중...</p></div>
-    <a class="dream-back" href="index.html">← BACK TO ARCHIVE</a>
-  </div></main>
-  <footer><a class="brand" href="index.html"><span class="brand-mark">✧</span><span>CIEL</span></a><span>DESIGNED AS A PERSONAL ARCHIVE</span><span>© 2026 CIEL</span></footer>
-  <script>
-    const BASE='/ciel-archive/';
-    const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const asset=path=>!path?'':(/^(https?:)?\/\//i.test(path)||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+path.replace(/^\/+/,'')); 
-    fetch(BASE+'data/dream.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
-      const pairs=[data.ivan_ines,data.seo_yiro_yurim].filter(Boolean);
-      document.querySelector('#dreamGrid').innerHTML=pairs.map((item,index)=>{
-        const left=item.left_image?'<img src="'+esc(asset(item.left_image))+'" alt="왼쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 01</span>';
-        const right=item.right_image?'<img src="'+esc(asset(item.right_image))+'" alt="오른쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 02</span>';
-        const story='<div class="dream-story"><div class="dream-story-label">STORY & PROFILE</div><p class="dream-description">'+esc(item.description||'')+'</p>'+(item.detail?'<div class="dream-detail-text">'+esc(item.detail)+'</div>':'')+(item.link?'<a class="dream-link" href="'+esc(item.link)+'" target="_blank" rel="noopener noreferrer">OPEN STORY ↗</a>':'')+'</div>';
-        return '<section class="dream-pair"><div class="dream-pair-subtitle">'+esc(item.subtitle||('DREAM PAIR 0'+(index+1)))+'</div><h2 class="dream-pair-title">'+esc(item.title||'Untitled Pair')+'</h2><div class="dream-people"><div class="dream-person">'+left+'</div><span class="dream-heart" aria-hidden="true">♥</span><div class="dream-person">'+right+'</div></div>'+story+'</section>'+(index<pairs.length-1?'<div class="dream-divider"></div>':'');
-      }).join('')||'<p class="dream-empty">아직 등록된 드림 캐릭터가 없어요.</p>';
-    }).catch(()=>{document.querySelector('#dreamGrid').innerHTML='<p class="dream-empty">정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
-  </script>
-</body></html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf6fd"><title>DREAM — CIEL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=dream-dialogue-banner-20261208">
+<style>
+.dream-page{min-height:calc(100vh - 78px);padding:82px 24px 120px;background:linear-gradient(180deg,#e4f3fb 0%,#f5f9fc 55%,#fff 100%)}
+.dream-inner{max-width:1160px;margin:0 auto}.dream-heading{text-align:center;margin-bottom:58px}
+.dream-heading .section-kicker{letter-spacing:.24em}.dream-heading h1{font:400 clamp(58px,9vw,92px)/1 var(--serif);color:#486a83;margin:18px 0 14px}
+.dream-heading h1 span{color:#8bb8d4}.dream-heading p{font-size:11px;letter-spacing:.08em;color:#7893a7}
+.dream-list{display:flex;flex-direction:column;gap:76px}.dream-pair{width:100%;text-align:center}
+.dream-pair-title{font:500 clamp(27px,4vw,40px)/1.2 var(--serif);color:#3f6078;margin:0 0 28px}
+.dream-pair-subtitle{font:500 9px var(--sans);letter-spacing:.23em;color:#80abc8;margin-bottom:20px}
+.dream-stage{display:grid;grid-template-columns:minmax(125px,1fr) minmax(190px,1.45fr) 42px minmax(190px,1.45fr) minmax(125px,1fr);grid-template-rows:1fr 1fr;align-items:center;gap:16px;margin:0 auto 26px;max-width:1120px}
+.dream-person{height:340px;overflow:hidden;background:linear-gradient(145deg,#d8ebf7,#f4f8fc);border:1px solid rgba(119,169,202,.34);box-shadow:0 14px 38px rgba(75,133,171,.09);display:grid;place-items:center}
+.dream-person.left{grid-column:2;grid-row:1 / span 2}.dream-person.right{grid-column:4;grid-row:1 / span 2}
+.dream-person img{width:100%;height:100%;object-fit:cover;display:block}.dream-person-placeholder{font:italic 16px var(--serif);letter-spacing:.12em;color:#8db3ce}
+.dream-heart{grid-column:3;grid-row:1 / span 2;font-size:32px;color:#8bb8d4;line-height:1}
+.dream-dialogue{min-height:92px;padding:15px 13px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.9);border:1px solid rgba(119,169,202,.38);box-shadow:0 10px 26px rgba(75,133,171,.07);font-size:11px;line-height:1.9;color:#68849a;white-space:pre-line;overflow-wrap:anywhere}
+.dream-dialogue.d1{grid-column:1;grid-row:1}.dream-dialogue.d2{grid-column:1;grid-row:2}.dream-dialogue.d3{grid-column:5;grid-row:1}.dream-dialogue.d4{grid-column:5;grid-row:2}
+.dream-banner{width:100%;height:330px;overflow:hidden;background:linear-gradient(135deg,#d4eaf7,#f4f8fc);border:1px solid rgba(119,169,202,.34);box-shadow:0 14px 38px rgba(75,133,171,.08);margin:0 auto}
+.dream-banner img{display:block;width:100%;height:100%;object-fit:cover}.dream-banner-placeholder{height:100%;display:grid;place-items:center;font:italic 16px var(--serif);letter-spacing:.18em;color:#8db3ce}
+.dream-caption,.dream-detail-text{max-width:820px;margin:16px auto 0;font-size:12px;line-height:2;color:#7890a2;white-space:pre-line}
+.dream-detail-text{margin-top:10px;color:#71899b}.dream-link{display:inline-flex;margin-top:15px;color:#6696b7;font-size:10px;letter-spacing:.13em;border-bottom:1px solid #a9cce2;padding-bottom:5px}
+.dream-divider{width:70px;height:1px;background:#b9d6e8;margin:0 auto}.dream-empty{text-align:center;padding:50px 20px;color:#8aa3b5;font-size:12px}
+.dream-back{display:inline-flex;margin-top:55px;padding-bottom:9px;border-bottom:1px solid #9bcce9;color:#548fb5;font-size:9px;letter-spacing:.18em}
+@media(max-width:850px){.dream-stage{grid-template-columns:minmax(90px,1fr) minmax(145px,1.4fr) 30px minmax(145px,1.4fr) minmax(90px,1fr);gap:9px}.dream-person{height:290px}.dream-dialogue{min-height:82px;padding:11px 8px;font-size:10px}.dream-banner{height:280px}}
+@media(max-width:620px){.dream-page{padding:62px 14px 85px}.dream-list{gap:52px}.dream-pair-title{margin-bottom:20px}
+.dream-stage{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);grid-template-rows:auto auto auto;gap:9px;margin-bottom:17px}
+.dream-person{height:230px}.dream-person.left{grid-column:1;grid-row:1}.dream-person.right{grid-column:3;grid-row:1}
+.dream-heart{grid-column:2;grid-row:1;font-size:22px}.dream-dialogue.d1{grid-column:1;grid-row:2}.dream-dialogue.d2{grid-column:1;grid-row:3}
+.dream-dialogue.d3{grid-column:3;grid-row:2}.dream-dialogue.d4{grid-column:3;grid-row:3}
+.dream-dialogue{min-height:72px;font-size:10px;padding:9px 7px}.dream-banner{height:235px}}
+</style></head><body>
+<div class="stars" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✧</span><span>CIEL</span></a><nav class="nav"><a href="index.html">HOME</a><a href="official.html">MY OFFICIAL</a></nav><a class="official-icon-link" href="index.html" aria-label="메인으로" title="HOME">⌂</a></header>
+<main class="dream-page"><div class="dream-inner"><header class="dream-heading"><div class="section-kicker">A LITTLE WORLD OF TWO</div><h1>Dream<span>.</span></h1><p>함께하는 두 사람의 이야기와 순간을 모아두는 공간</p></header><div class="dream-list" id="dreamGrid"><p class="dream-empty">DREAM ARCHIVE를 불러오는 중...</p></div><a class="dream-back" href="index.html">← BACK TO ARCHIVE</a></div></main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">✧</span><span>CIEL</span></a><span>DESIGNED AS A PERSONAL ARCHIVE</span><span>© 2026 CIEL</span></footer>
+<script>
+const BASE='/ciel-archive/';
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const asset=path=>!path?'':(/^(https?:)?\/\//i.test(path)||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+path.replace(/^\/+/,'')); 
+fetch(BASE+'data/dream.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+const pairs=[data.ivan_ines,data.seo_yiro_yurim].filter(Boolean);
+document.querySelector('#dreamGrid').innerHTML=pairs.map((item,index)=>{
+const left=item.left_image?'<img src="'+esc(asset(item.left_image))+'" alt="왼쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 01</span>';
+const right=item.right_image?'<img src="'+esc(asset(item.right_image))+'" alt="오른쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 02</span>';
+const dialogue=(value,cls)=>'<div class="dream-dialogue '+cls+'">'+(value?esc(value):'')+'</div>';
+const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="'+esc(item.title||'Dream banner')+'">':'<div class="dream-banner-placeholder">PAIR BANNER IMAGE</div>';
+const caption=item.description?'<p class="dream-caption">'+esc(item.description)+'</p>':'';
+const detail=item.detail?'<p class="dream-detail-text">'+esc(item.detail)+'</p>':'';
+const link=item.link?'<a class="dream-link" href="'+esc(item.link)+'" target="_blank" rel="noopener noreferrer">OPEN STORY ↗</a>':'';
+return '<section class="dream-pair"><div class="dream-pair-subtitle">'+esc(item.subtitle||('DREAM PAIR 0'+(index+1)))+'</div><h2 class="dream-pair-title">'+esc(item.title||'Untitled Pair')+'</h2><div class="dream-stage">'+dialogue(item.dialogue_1,'d1')+dialogue(item.dialogue_2,'d2')+'<div class="dream-person left">'+left+'</div><span class="dream-heart" aria-hidden="true">♥</span><div class="dream-person right">'+right+'</div>'+dialogue(item.dialogue_3,'d3')+dialogue(item.dialogue_4,'d4')+'</div><div class="dream-banner">'+banner+'</div>'+caption+detail+link+'</section>'+(index<pairs.length-1?'<div class="dream-divider"></div>':'');
+}).join('')||'<p class="dream-empty">아직 등록된 드림 캐릭터가 없어요.</p>';
+}).catch(()=>{document.querySelector('#dreamGrid').innerHTML='<p class="dream-empty">정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
+</script></body></html>
