@@ -15,8 +15,8 @@
     .dream-heading h1{font:400 clamp(58px,9vw,92px)/1 var(--serif);color:#486a83;margin:18px 0 14px}
     .dream-heading h1 span{color:#8bb8d4}
     .dream-heading p{font-size:11px;letter-spacing:.08em;color:#7893a7}
-    .dream-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-    .dream-card{min-width:0;overflow:hidden;border:1px solid rgba(119,169,202,.34);background:rgba(255,255,255,.82);box-shadow:0 18px 50px rgba(75,133,171,.09)}
+    .dream-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;max-width:820px;margin:0 auto}
+    .dream-card{width:100%;min-width:0;overflow:hidden;border:1px solid rgba(119,169,202,.34);background:rgba(255,255,255,.82);box-shadow:0 18px 50px rgba(75,133,171,.09)}
     .dream-cover{height:260px;position:relative;overflow:hidden;background:linear-gradient(135deg,#d4eaf7,#f4f8fc);display:grid;place-items:center}
     .dream-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .dream-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(47,83,108,.38),transparent 70%)}
@@ -36,7 +36,7 @@
     .dream-link{display:inline-flex;margin-top:18px;color:#6696b7;font-size:10px;letter-spacing:.13em;border-bottom:1px solid #a9cce2;padding-bottom:5px}
     .dream-empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:#8aa3b5;font-size:12px}
     .dream-back{display:inline-flex;margin-top:44px;padding-bottom:9px;border-bottom:1px solid #9bcce9;color:#548fb5;font-size:9px;letter-spacing:.18em}
-    @media(max-width:720px){.dream-page{padding:65px 17px 85px}.dream-grid{grid-template-columns:1fr;gap:20px}.dream-cover{height:220px}.dream-copy{padding:23px}.dream-heading{margin-bottom:35px}}
+    @media(max-width:720px){.dream-page{padding:65px 17px 85px}.dream-grid{grid-template-columns:minmax(0,1fr);gap:22px}.dream-cover{height:220px}.dream-copy{padding:23px}.dream-heading{margin-bottom:35px}}
   </style>
 </head>
 <body>
