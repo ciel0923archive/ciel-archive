@@ -1,9 +1,7 @@
 {
   "ivan_ines": {
-    "left_image": "/ciel-archive/assets/uploads/from-pixai-2080191242842901592-2.jpg",
-    "dialogue_1": "\" 이네스 내 가이드, 사랑해 \"",
     "sticky_notes": {
-      "left_top": "",
+      "left_top": "\" 이네스 내 가이드, 사랑해 \"",
       "left_bottom": "",
       "right_top": "",
       "right_bottom": ""
@@ -12,8 +10,8 @@
       "image": ""
     },
     "character_images": {
-      "left": "",
-      "right": ""
+      "left": "/ciel-archive/assets/uploads/from-pixai-2080191242842901592-2.jpg",
+      "right": "/ciel-archive/assets/uploads/from-pixai-2086950322749092402-1.png"
     },
     "story": {
       "description": "두 사람의 이야기를 이곳에 기록해 주세요.",
@@ -21,7 +19,6 @@
       "link": ""
     },
     "subtitle": "DREAM PAIR 01",
-    "right_image": "/ciel-archive/assets/uploads/from-pixai-2086950322749092402-1.png",
     "title": "이반 × 이네스"
   },
   "seo_yiro_yurim": {
