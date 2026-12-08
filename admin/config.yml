@@ -124,3 +124,30 @@ collections:
               - { label: "사진 2", name: "second_image", widget: "image", required: false }
               - { label: "링크 1", name: "link", widget: "string", required: false, hint: "첫 번째 합작 링크 주소를 입력하세요." }
               - { label: "링크 2", name: "second_link", widget: "string", required: false, hint: "두 번째 합작 링크 주소를 입력하세요." }
+      - name: "dream_content"
+        label: "Dream 캐릭터"
+        file: "data/dream.json"
+        format: "json"
+        fields:
+          - label: "이반 × 이네스"
+            name: "ivan_ines"
+            widget: "object"
+            fields:
+              - { label: "페이지 표시 이름", name: "title", widget: "string", default: "이반 × 이네스" }
+              - { label: "영문 소제목", name: "subtitle", widget: "string", required: false, default: "DREAM PAIR 01" }
+              - { label: "소개", name: "description", widget: "text", required: false }
+              - { label: "상세 설정 / 스토리", name: "detail", widget: "text", required: false }
+              - { label: "대표 배너 이미지", name: "banner_image", widget: "image", required: false }
+              - { label: "프로필 이미지", name: "profile_image", widget: "image", required: false }
+              - { label: "외부 스토리 링크", name: "link", widget: "string", required: false }
+          - label: "서이로 × 차유림"
+            name: "seo_yiro_yurim"
+            widget: "object"
+            fields:
+              - { label: "페이지 표시 이름", name: "title", widget: "string", default: "서이로 × 차유림" }
+              - { label: "영문 소제목", name: "subtitle", widget: "string", required: false, default: "DREAM PAIR 02" }
+              - { label: "소개", name: "description", widget: "text", required: false }
+              - { label: "상세 설정 / 스토리", name: "detail", widget: "text", required: false }
+              - { label: "대표 배너 이미지", name: "banner_image", widget: "image", required: false }
+              - { label: "프로필 이미지", name: "profile_image", widget: "image", required: false }
+              - { label: "외부 스토리 링크", name: "link", widget: "string", required: false }
