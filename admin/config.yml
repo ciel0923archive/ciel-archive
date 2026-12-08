@@ -125,39 +125,71 @@ collections:
               - { label: "링크 1", name: "link", widget: "string", required: false, hint: "첫 번째 합작 링크 주소를 입력하세요." }
               - { label: "링크 2", name: "second_link", widget: "string", required: false, hint: "두 번째 합작 링크 주소를 입력하세요." }
       - name: "dream_content"
-        label: "Dream 캐릭터"
+        label: "DREAM 캐릭터"
         file: "data/dream.json"
         format: "json"
         fields:
-          - label: "이반 × 이네스"
+          - label: "01 · 이반 × 이네스"
             name: "ivan_ines"
             widget: "object"
             fields:
-              - { label: "페이지 표시 이름", name: "title", widget: "string", default: "이반 × 이네스" }
+              - { label: "커플 이름", name: "title", widget: "string", default: "이반 × 이네스" }
               - { label: "영문 소제목", name: "subtitle", widget: "string", required: false, default: "DREAM PAIR 01" }
-              - { label: "소개", name: "description", widget: "text", required: false }
-              - { label: "상세 설정 / 스토리", name: "detail", widget: "text", required: false }
-              - { label: "왼쪽 인물 이미지", name: "left_image", widget: "image", required: false }
-              - { label: "오른쪽 인물 이미지", name: "right_image", widget: "image", required: false }
-              - { label: "왼쪽 위 대사", name: "dialogue_1", widget: "text", required: false }
-              - { label: "왼쪽 아래 대사", name: "dialogue_2", widget: "text", required: false }
-              - { label: "오른쪽 위 대사", name: "dialogue_3", widget: "text", required: false }
-              - { label: "오른쪽 아래 대사", name: "dialogue_4", widget: "text", required: false }
-              - { label: "하단 가로 배너 이미지", name: "banner_image", widget: "image", required: false }
-              - { label: "외부 스토리 링크", name: "link", widget: "string", required: false }
-          - label: "서이로 × 차유림"
+              - label: "① 인물 사진"
+                name: "character_images"
+                widget: "object"
+                fields:
+                  - { label: "왼쪽 인물 사진", name: "left", widget: "image", required: false }
+                  - { label: "오른쪽 인물 사진", name: "right", widget: "image", required: false }
+              - label: "② 포스트잇 대사"
+                name: "sticky_notes"
+                widget: "object"
+                fields:
+                  - { label: "왼쪽 위 포스트잇", name: "left_top", widget: "text", required: false }
+                  - { label: "왼쪽 아래 포스트잇", name: "left_bottom", widget: "text", required: false }
+                  - { label: "오른쪽 위 포스트잇", name: "right_top", widget: "text", required: false }
+                  - { label: "오른쪽 아래 포스트잇", name: "right_bottom", widget: "text", required: false }
+              - label: "③ 하단 배너 이미지"
+                name: "banner"
+                widget: "object"
+                fields:
+                  - { label: "가로 배너 사진", name: "image", widget: "image", required: false }
+              - label: "④ 소개 및 스토리"
+                name: "story"
+                widget: "object"
+                fields:
+                  - { label: "짧은 소개", name: "description", widget: "text", required: false }
+                  - { label: "상세 설정 / 스토리", name: "detail", widget: "text", required: false }
+                  - { label: "외부 스토리 링크", name: "link", widget: "string", required: false }
+          - label: "02 · 서이로 × 차유림"
             name: "seo_yiro_yurim"
             widget: "object"
             fields:
-              - { label: "페이지 표시 이름", name: "title", widget: "string", default: "서이로 × 차유림" }
+              - { label: "커플 이름", name: "title", widget: "string", default: "서이로 × 차유림" }
               - { label: "영문 소제목", name: "subtitle", widget: "string", required: false, default: "DREAM PAIR 02" }
-              - { label: "소개", name: "description", widget: "text", required: false }
-              - { label: "상세 설정 / 스토리", name: "detail", widget: "text", required: false }
-              - { label: "왼쪽 인물 이미지", name: "left_image", widget: "image", required: false }
-              - { label: "오른쪽 인물 이미지", name: "right_image", widget: "image", required: false }
-              - { label: "왼쪽 위 대사", name: "dialogue_1", widget: "text", required: false }
-              - { label: "왼쪽 아래 대사", name: "dialogue_2", widget: "text", required: false }
-              - { label: "오른쪽 위 대사", name: "dialogue_3", widget: "text", required: false }
-              - { label: "오른쪽 아래 대사", name: "dialogue_4", widget: "text", required: false }
-              - { label: "하단 가로 배너 이미지", name: "banner_image", widget: "image", required: false }
-              - { label: "외부 스토리 링크", name: "link", widget: "string", required: false }
+              - label: "① 인물 사진"
+                name: "character_images"
+                widget: "object"
+                fields:
+                  - { label: "왼쪽 인물 사진", name: "left", widget: "image", required: false }
+                  - { label: "오른쪽 인물 사진", name: "right", widget: "image", required: false }
+              - label: "② 포스트잇 대사"
+                name: "sticky_notes"
+                widget: "object"
+                fields:
+                  - { label: "왼쪽 위 포스트잇", name: "left_top", widget: "text", required: false }
+                  - { label: "왼쪽 아래 포스트잇", name: "left_bottom", widget: "text", required: false }
+                  - { label: "오른쪽 위 포스트잇", name: "right_top", widget: "text", required: false }
+                  - { label: "오른쪽 아래 포스트잇", name: "right_bottom", widget: "text", required: false }
+              - label: "③ 하단 배너 이미지"
+                name: "banner"
+                widget: "object"
+                fields:
+                  - { label: "가로 배너 사진", name: "image", widget: "image", required: false }
+              - label: "④ 소개 및 스토리"
+                name: "story"
+                widget: "object"
+                fields:
+                  - { label: "짧은 소개", name: "description", widget: "text", required: false }
+                  - { label: "상세 설정 / 스토리", name: "detail", widget: "text", required: false }
+                  - { label: "외부 스토리 링크", name: "link", widget: "string", required: false }
