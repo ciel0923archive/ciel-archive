@@ -53,7 +53,7 @@
     const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const asset=path=>!path?'':(/^(https?:)?\/\//i.test(path)||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+path.replace(/^\/+/,'')); 
     fetch(BASE+'data/dream.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
-      const pairs=Array.isArray(data.pairs)?data.pairs:[];
+      const pairs=[data.ivan_ines,data.seo_yiro_yurim].filter(Boolean);
       document.querySelector('#dreamGrid').innerHTML=pairs.map((item,index)=>{
         const cover=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="">':'<span class="dream-cover-placeholder">DREAM PAIR</span>';
         const portrait=item.profile_image?'<img class="dream-profile-image" src="'+esc(asset(item.profile_image))+'" alt="'+esc(item.title||'Dream pair')+'">':'';
