@@ -13,12 +13,12 @@
 .dream-list{display:flex;flex-direction:column;gap:76px}.dream-pair{width:100%;text-align:center}
 .dream-pair-title{font:500 clamp(27px,4vw,40px)/1.2 var(--serif);color:#3f6078;margin:0 0 8px}.dream-pair-date{font:400 11px var(--sans);letter-spacing:.13em;color:#8aa9bd;margin:0 0 28px}
 .dream-pair-subtitle{font:500 9px var(--sans);letter-spacing:.23em;color:#80abc8;margin-bottom:20px}
-.dream-stage{display:grid;grid-template-columns:minmax(145px,1fr) minmax(230px,1.6fr) 46px minmax(230px,1.6fr) minmax(145px,1fr);grid-template-rows:1fr 1fr;align-items:center;gap:20px;margin:0 auto 30px;max-width:1280px}
+.dream-stage{display:grid;grid-template-columns:minmax(185px,1.25fr) minmax(220px,1.45fr) 46px minmax(220px,1.45fr) minmax(185px,1.25fr);grid-template-rows:1fr 1fr;align-items:center;gap:20px;margin:0 auto 30px;max-width:1280px}
 .dream-person{height:420px;overflow:hidden;background:linear-gradient(145deg,#d8ebf7,#f4f8fc);border:1px solid rgba(119,169,202,.34);box-shadow:0 14px 38px rgba(75,133,171,.09);display:grid;place-items:center}
 .dream-person.left{grid-column:2;grid-row:1 / span 2}.dream-person.right{grid-column:4;grid-row:1 / span 2}
 .dream-person img{width:100%;height:100%;object-fit:cover;display:block}.dream-person-placeholder{font:italic 16px var(--serif);letter-spacing:.12em;color:#8db3ce}
 .dream-heart{grid-column:3;grid-row:1 / span 2;font-size:32px;color:#8bb8d4;line-height:1}
-.dream-dialogue{position:relative;min-height:145px;padding:26px 19px 21px;display:flex;align-items:center;justify-content:center;border:0;font-family:'Noto Sans KR',sans-serif;font-size:17px;line-height:1.8;color:#665f52;white-space:pre-line;overflow-wrap:anywhere;box-shadow:2px 7px 13px rgba(66,76,85,.17),inset 0 0 22px rgba(255,255,255,.24);transform-origin:center;z-index:2}
+.dream-dialogue{position:relative;min-height:145px;padding:26px 19px 21px;display:flex;align-items:center;justify-content:center;border:0;font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:500;line-height:1.8;color:#51483e;white-space:pre-line;overflow-wrap:anywhere;box-shadow:2px 7px 13px rgba(66,76,85,.17),inset 0 0 22px rgba(255,255,255,.24);transform-origin:center;z-index:2}
 .dream-dialogue:before{content:'';position:absolute;top:-7px;left:50%;width:48px;height:15px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,255,255,.48);box-shadow:0 1px 2px rgba(70,70,70,.06)}
 .dream-dialogue:after{content:'';position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,rgba(255,255,255,0) 49%,rgba(90,80,65,.12) 50%,rgba(255,255,255,.72) 53%);opacity:.7}
 .dream-dialogue.d1{grid-column:1;grid-row:1;background:#fff0a8;transform:rotate(-5deg) translate(5px,5px)}
@@ -31,7 +31,7 @@
 .dream-detail-text{margin-top:10px;color:#71899b}.dream-link{display:inline-flex;margin-top:15px;color:#6696b7;font-size:10px;letter-spacing:.13em;border-bottom:1px solid #a9cce2;padding-bottom:5px}
 .dream-divider{width:70px;height:1px;background:#b9d6e8;margin:0 auto}.dream-empty{text-align:center;padding:50px 20px;color:#8aa3b5;font-size:12px}
 .dream-back{display:inline-flex;margin-top:55px;padding-bottom:9px;border-bottom:1px solid #9bcce9;color:#548fb5;font-size:9px;letter-spacing:.18em}
-@media(max-width:850px){.dream-stage{grid-template-columns:minmax(95px,1fr) minmax(155px,1.45fr) 30px minmax(155px,1.45fr) minmax(95px,1fr);gap:10px}.dream-person{height:350px}.dream-dialogue{min-height:118px;padding:19px 11px;font-size:13px}.dream-banner{height:auto}}
+@media(max-width:850px){.dream-stage{grid-template-columns:minmax(120px,1.15fr) minmax(145px,1.35fr) 30px minmax(145px,1.35fr) minmax(120px,1.15fr);gap:10px}.dream-person{height:350px}.dream-dialogue{min-height:118px;padding:19px 11px;font-size:13px}.dream-banner{height:auto}}
 @media(max-width:620px){.dream-page{padding:62px 14px 85px}.dream-list{gap:52px}.dream-pair-title{margin-bottom:20px}
 .dream-stage{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);grid-template-rows:auto auto auto;gap:9px;margin-bottom:17px}
 .dream-person{height:270px}.dream-person.left{grid-column:1;grid-row:1}.dream-person.right{grid-column:3;grid-row:1}
