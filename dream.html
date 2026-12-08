@@ -11,7 +11,7 @@
 .dream-heading .section-kicker{letter-spacing:.24em}.dream-heading h1{font:400 clamp(58px,9vw,92px)/1 var(--serif);color:#486a83;margin:18px 0 14px}
 .dream-heading h1 span{color:#8bb8d4}.dream-heading p{font-size:11px;letter-spacing:.08em;color:#7893a7}
 .dream-list{display:flex;flex-direction:column;gap:76px}.dream-pair{width:100%;text-align:center}
-.dream-pair-title{font:500 clamp(27px,4vw,40px)/1.2 var(--serif);color:#3f6078;margin:0 0 28px}
+.dream-pair-title{font:500 clamp(27px,4vw,40px)/1.2 var(--serif);color:#3f6078;margin:0 0 8px}.dream-pair-date{font:400 11px var(--sans);letter-spacing:.13em;color:#8aa9bd;margin:0 0 28px}
 .dream-pair-subtitle{font:500 9px var(--sans);letter-spacing:.23em;color:#80abc8;margin-bottom:20px}
 .dream-stage{display:grid;grid-template-columns:minmax(145px,1fr) minmax(230px,1.6fr) 46px minmax(230px,1.6fr) minmax(145px,1fr);grid-template-rows:1fr 1fr;align-items:center;gap:20px;margin:0 auto 30px;max-width:1280px}
 .dream-person{height:420px;overflow:hidden;background:linear-gradient(145deg,#d8ebf7,#f4f8fc);border:1px solid rgba(119,169,202,.34);box-shadow:0 14px 38px rgba(75,133,171,.09);display:grid;place-items:center}
@@ -48,7 +48,7 @@ const BASE='/ciel-archive/';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const asset=path=>!path?'':(/^(https?:)?\/\//i.test(path)||path.startsWith('data:')||path.startsWith(BASE)?path:BASE+path.replace(/^\/+/,'')); 
 fetch(BASE+'data/dream.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
-const pairs=[data.ivan_ines,data.seo_yiro_yurim].filter(Boolean);
+const pairs=[data.ivan_ines,data.seo_yiro_yurim].filter(Boolean);\nconst startDate=new Date(2026,10,8);const today=new Date();const dayCount=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,10,8))/86400000);const dday=dayCount>=0?'D+'+dayCount:'D'+dayCount;
 document.querySelector('#dreamGrid').innerHTML=pairs.map((item,index)=>{
 const left=item.character_images?.left?'<img src="'+esc(asset(item.character_images.left))+'" alt="왼쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 01</span>';
 const right=item.character_images?.right?'<img src="'+esc(asset(item.character_images.right))+'" alt="오른쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 02</span>';
@@ -57,7 +57,7 @@ const banner=item.banner?.image?'<img src="'+esc(asset(item.banner.image))+'" al
 const caption=item.story?.description?'<p class="dream-caption">'+esc(item.story.description)+'</p>':'';
 const detail=item.story?.detail?'<p class="dream-detail-text">'+esc(item.story.detail)+'</p>':'';
 const link=item.story?.link?'<a class="dream-link" href="'+esc(item.story.link)+'" target="_blank" rel="noopener noreferrer">OPEN STORY ↗</a>':'';
-return '<section class="dream-pair"><div class="dream-pair-subtitle">'+esc(item.subtitle||('DREAM PAIR 0'+(index+1)))+'</div><h2 class="dream-pair-title">'+esc(item.title||'Untitled Pair')+'</h2><div class="dream-stage">'+dialogue(item.sticky_notes?.left_top,'d1')+dialogue(item.sticky_notes?.left_bottom,'d2')+'<div class="dream-person left">'+left+'</div><span class="dream-heart" aria-hidden="true">♥</span><div class="dream-person right">'+right+'</div>'+dialogue(item.sticky_notes?.right_top,'d3')+dialogue(item.sticky_notes?.right_bottom,'d4')+'</div><div class="dream-banner">'+banner+'</div>'+caption+detail+link+'</section>'+(index<pairs.length-1?'<div class="dream-divider"></div>':'');
+return '<section class="dream-pair"><div class="dream-pair-subtitle">'+esc(item.subtitle||('DREAM PAIR 0'+(index+1)))+'</div><h2 class="dream-pair-title">'+esc(item.title||'Untitled Pair')+'</h2><p class="dream-pair-date">2026.11.08 START&nbsp; · &nbsp;'+dday+'</p><div class="dream-stage">'+dialogue(item.sticky_notes?.left_top,'d1')+dialogue(item.sticky_notes?.left_bottom,'d2')+'<div class="dream-person left">'+left+'</div><span class="dream-heart" aria-hidden="true">♥</span><div class="dream-person right">'+right+'</div>'+dialogue(item.sticky_notes?.right_top,'d3')+dialogue(item.sticky_notes?.right_bottom,'d4')+'</div><div class="dream-banner">'+banner+'</div>'+caption+detail+link+'</section>'+(index<pairs.length-1?'<div class="dream-divider"></div>':'');
 }).join('')||'<p class="dream-empty">아직 등록된 드림 캐릭터가 없어요.</p>';
 }).catch(()=>{document.querySelector('#dreamGrid').innerHTML='<p class="dream-empty">정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
 </script></body></html>
