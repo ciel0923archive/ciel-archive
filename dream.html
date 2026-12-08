@@ -50,14 +50,14 @@ const asset=path=>!path?'':(/^(https?:)?\/\//i.test(path)||path.startsWith('data
 fetch(BASE+'data/dream.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
 const pairs=[data.ivan_ines,data.seo_yiro_yurim].filter(Boolean);
 document.querySelector('#dreamGrid').innerHTML=pairs.map((item,index)=>{
-const left=item.left_image?'<img src="'+esc(asset(item.left_image))+'" alt="왼쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 01</span>';
-const right=item.right_image?'<img src="'+esc(asset(item.right_image))+'" alt="오른쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 02</span>';
+const left=item.character_images?.left?'<img src="'+esc(asset(item.character_images.left))+'" alt="왼쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 01</span>';
+const right=item.character_images?.right?'<img src="'+esc(asset(item.character_images.right))+'" alt="오른쪽 인물">':'<span class="dream-person-placeholder">CHARACTER 02</span>';
 const dialogue=(value,cls)=>'<div class="dream-dialogue '+cls+'">'+(value?esc(value):'')+'</div>';
-const banner=item.banner_image?'<img src="'+esc(asset(item.banner_image))+'" alt="'+esc(item.title||'Dream banner')+'">':'<div class="dream-banner-placeholder">PAIR BANNER IMAGE</div>';
-const caption=item.description?'<p class="dream-caption">'+esc(item.description)+'</p>':'';
-const detail=item.detail?'<p class="dream-detail-text">'+esc(item.detail)+'</p>':'';
-const link=item.link?'<a class="dream-link" href="'+esc(item.link)+'" target="_blank" rel="noopener noreferrer">OPEN STORY ↗</a>':'';
-return '<section class="dream-pair"><div class="dream-pair-subtitle">'+esc(item.subtitle||('DREAM PAIR 0'+(index+1)))+'</div><h2 class="dream-pair-title">'+esc(item.title||'Untitled Pair')+'</h2><div class="dream-stage">'+dialogue(item.dialogue_1,'d1')+dialogue(item.dialogue_2,'d2')+'<div class="dream-person left">'+left+'</div><span class="dream-heart" aria-hidden="true">♥</span><div class="dream-person right">'+right+'</div>'+dialogue(item.dialogue_3,'d3')+dialogue(item.dialogue_4,'d4')+'</div><div class="dream-banner">'+banner+'</div>'+caption+detail+link+'</section>'+(index<pairs.length-1?'<div class="dream-divider"></div>':'');
+const banner=item.banner?.image?'<img src="'+esc(asset(item.banner.image))+'" alt="'+esc(item.title||'Dream banner')+'">':'<div class="dream-banner-placeholder">PAIR BANNER IMAGE</div>';
+const caption=item.story?.description?'<p class="dream-caption">'+esc(item.story.description)+'</p>':'';
+const detail=item.story?.detail?'<p class="dream-detail-text">'+esc(item.story.detail)+'</p>':'';
+const link=item.story?.link?'<a class="dream-link" href="'+esc(item.story.link)+'" target="_blank" rel="noopener noreferrer">OPEN STORY ↗</a>':'';
+return '<section class="dream-pair"><div class="dream-pair-subtitle">'+esc(item.subtitle||('DREAM PAIR 0'+(index+1)))+'</div><h2 class="dream-pair-title">'+esc(item.title||'Untitled Pair')+'</h2><div class="dream-stage">'+dialogue(item.sticky_notes?.left_top,'d1')+dialogue(item.sticky_notes?.left_bottom,'d2')+'<div class="dream-person left">'+left+'</div><span class="dream-heart" aria-hidden="true">♥</span><div class="dream-person right">'+right+'</div>'+dialogue(item.sticky_notes?.right_top,'d3')+dialogue(item.sticky_notes?.right_bottom,'d4')+'</div><div class="dream-banner">'+banner+'</div>'+caption+detail+link+'</section>'+(index<pairs.length-1?'<div class="dream-divider"></div>':'');
 }).join('')||'<p class="dream-empty">아직 등록된 드림 캐릭터가 없어요.</p>';
 }).catch(()=>{document.querySelector('#dreamGrid').innerHTML='<p class="dream-empty">정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
 </script></body></html>
